@@ -131,34 +131,47 @@
   height: calc(var(--block) * 5);
 }
 
-/* Below 1024 px the app's preferences sit in their own row above the logo. */
+/* The page header is teleported into #topbar by the app. Its height is reserved so the hero doesn't jump when the app mounts. */
+#topbar {
+  min-height: 4rem;
+  padding-top: var(--space-2);
+}
+
+#topbar .top {
+  padding-inline: 0 var(--space-1);
+  border-color: transparent;
+  background: transparent;
+}
+
+@media (min-width: 45rem) {
+  #topbar {
+    min-height: 4.5rem;
+  }
+}
+
+.page:has(.layout.editing) #topbar {
+  display: none;
+}
+
+/* The hero fills the first screen below the header: the headline and the app, centered, with room around them. */
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   gap: var(--space-6);
-  padding-block: calc(var(--space-4) + 2.5rem + var(--space-5)) var(--space-7);
+  min-height: calc(100svh - 4.5rem);
+  padding-block: var(--space-6) var(--space-7);
 }
 
 .hero {
   display: grid;
-  gap: var(--space-4);
-  align-content: start;
+  gap: var(--space-5);
+  align-content: center;
 }
 
-.hero .logo {
-  display: block;
-  width: min(100%, 34rem);
-  height: auto;
-  margin-bottom: var(--space-5);
-  color: var(--kit-black);
-}
-
-:root.dark .hero .logo {
-  color: var(--kit-white);
-}
-
-/* With an image open the editor's own header carries the logo, so the hero steps out of the flow and stays for assistive technology. */
+/* With an image open the editor's own header comes first, so the hero steps out of the flow and stays for assistive technology. */
 .hero-grid:has(.layout.editing) {
+  min-height: 0;
   padding-top: var(--space-4);
 }
 
@@ -170,13 +183,9 @@
   clip-path: inset(50%);
 }
 
-.hero-grid:has(.layout.editing) .hero .logo {
-  display: none;
-}
-
 .hero h1 {
-  max-width: 17ch;
-  font-size: var(--step-3);
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 1.6rem + 3vw, 4.5rem);
   line-height: 1.06;
   letter-spacing: -0.03em;
 }
@@ -680,17 +689,6 @@
 }
 
 /* Use-case pages. */
-.hero .brand {
-  justify-self: start;
-  color: var(--text);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.hero .brand:hover {
-  text-decoration: underline;
-}
-
 .hero .note {
   color: var(--text-muted);
 }
@@ -819,8 +817,7 @@
   .hero-grid {
     grid-template-columns: repeat(12, 1fr);
     column-gap: var(--space-5);
-    align-items: start;
-    padding-top: var(--space-7);
+    align-items: center;
   }
 
   .hero {

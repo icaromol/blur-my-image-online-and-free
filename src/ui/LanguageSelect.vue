@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { chooseLocale, useTranslation } from "../i18n";
 import { isLocale, localeIds, SUPPORTED_LOCALES } from "../i18n/locales";
-import AppIcon from "./AppIcon.vue";
-import { chevronDown, language } from "./icons";
-
-defineProps<{ iconOnly?: boolean }>();
 
 const { t, locale } = useTranslation();
 
@@ -19,79 +15,31 @@ async function onChange(event: Event) {
 </script>
 
 <template>
-  <div class="language" :class="{ 'icon-only': iconOnly }" data-tip-below :data-tip="iconOnly ? t('language.label') : undefined">
+  <div class="language" data-tip-below :data-tip="t('language.label')">
     <label class="visually-hidden" for="language">{{ t("language.label") }}</label>
-    <AppIcon :icon="language" class="globe" />
     <select id="language" :value="locale" @change="onChange">
-      <option v-for="id in localeIds" :key="id" :value="id">{{ SUPPORTED_LOCALES[id] }}</option>
+      <option v-for="id in localeIds" :key="id" :value="id" :lang="id" :title="SUPPORTED_LOCALES[id]">{{ id.toUpperCase() }}</option>
     </select>
-    <AppIcon :icon="chevronDown" class="chevron" />
   </div>
 </template>
 
 <style scoped>
 .language {
-  position: relative;
   display: flex;
-  align-items: center;
 }
 
 select {
-  padding-right: 32px;
-  padding-left: 36px;
   appearance: none;
+  min-width: 36px;
+  padding: 6px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
 }
 
-.globe,
-.chevron {
-  position: absolute;
-  color: var(--text-muted);
-  pointer-events: none;
-}
-
-.globe {
-  left: 10px;
-}
-
-.chevron {
-  right: 8px;
-  width: 16px;
-  height: 16px;
-}
-
-@media (min-width: 720px) {
-  .icon-only::after,
-  .icon-only::before {
-    display: none;
-  }
-}
-
-/* Closed, the select shows only the globe; the open list still names every language. */
-@media (max-width: 719px) {
-  .icon-only select {
-    width: 44px;
-    padding: 0;
-    border-color: transparent;
-    background: transparent;
-    color: transparent;
-  }
-
-  .icon-only select option {
-    color: var(--text);
-  }
-
-  .icon-only .globe {
-    left: 12px;
-  }
-
-  .icon-only .chevron {
-    display: none;
-  }
-}
-
-@media (max-width: 719px) and (forced-colors: active) {
-  .icon-only select {
-    forced-color-adjust: none;
+@media (pointer: coarse), (max-width: 719px) {
+  select {
+    min-width: 44px;
   }
 }
 </style>

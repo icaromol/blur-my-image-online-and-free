@@ -19,11 +19,13 @@
     "choose": "Escolher uma imagem",
     "chooseAnother": "Abrir outra imagem",
     "hint": "ou solte em qualquer lugar da página, ou cole com Ctrl+V",
+    "info": "Avisos de privacidade",
     "fileLabel": "Arquivo de imagem",
     "urlLabel": "URL da imagem",
     "urlPlaceholder": "Cole o link de uma imagem",
     "load": "Carregar",
-    "loading": "Carregando…"
+    "loading": "Carregando…",
+    "linkNotice": "Links são buscados pelo nosso servidor. Arquivos que você abre, solta ou cola nunca saem do seu navegador."
   },
   "toolbar": {
     "effect": "Efeito",

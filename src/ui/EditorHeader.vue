@@ -11,7 +11,7 @@ const repository = "https://github.com/icaromol/blur-my-image-online-and-free";
   <header class="top">
     <div class="logo" role="img" aria-label="Blur My Image" />
     <ThemeSelect />
-    <LanguageSelect icon-only />
+    <LanguageSelect />
     <!-- biome-ignore lint/a11y/useAnchorContent: the mark is the content; aria-label names the link, because a text child would be read twice next to the tip. -->
     <a class="github" :href="repository" rel="noopener" :aria-label="t('app.github')" data-tip-below :data-tip="t('app.github')">
       <svg viewBox="0 0 16 16" aria-hidden="true">
