@@ -6,14 +6,6 @@ Newest first. Each decision says what was decided, why, who decided and what it 
 
 Each question carries a recommendation and the default in force, so work doesn't wait on an answer. Ícaro overrides by saying so; no reply needed to keep the default.
 
-### Q-029 — The initial JavaScript budget has 0.17 kB left: what happens when the landing's editor needs more?
-
-After BMI-144 the initial JS (`dist/assets/index-*.js`, the `size-limit` entry "Initial JS" in `package.json`) is 44.83 of 45 kB, per the Orquestrador's gate (BLU-103; PM didn't rerun it). BMI-097's copy is static HTML and doesn't count, but BMI-098 (the editor's layout) and BMI-099 (the pages) add Vue markup that likely does. BMI-144's rule is already in their criteria: the worker stops at the limit and brings the measured numbers; no control or section is dropped to fit.
-
-Recommendation: the worker first measures what moving the editor's panels into the lazy chunk (the one that already loads the engine after an image arrives) saves, since a visitor without an image doesn't need them; if that is not enough, raise "Initial JS" to the measured size plus 2 kB, in the same PR, with the numbers in its description. Default in force: **the budget stays at 45 kB**, and an item that doesn't fit stops as `Blocked` on this question with its numbers. Nothing is cut either way.
-
-**BMI-098's numbers (2026-11-24, Dev UI in BLU-154, 05:54:57Z; PM didn't rerun them):** with the Designer's spec and the 17 v1 icons, `pnpm size` is red: **initial 46.67 kB (limit 45), total 196.03 kB (limit 195)**, against a baseline of 44.84 / 194.19 (brotli). The lazy chunk this question recommended trying first was measured and doesn't help any more: with the editor in a lazy chunk the real initial load is 46.73 kB and the total 198.36 kB, because the shared Vue chunk and the icons the always-present link field uses land in the first load anyway. Dev UI also found that the `dist/assets/index-*.js` glob under-counts the real initial load (it leaves out the preload helper, about 0.7 kB on the baseline) and would read 3.5 kB once Vue splits into a shared chunk. Recommendation for BMI-098: keep the simple build and raise the limits in `package.json` to **47 kB initial and 197 kB total**, in BMI-098's PR, with the numbers in its description. Default while he hasn't answered: **the editor doesn't merge**, and no control or icon is removed to fit. It is `status.md` "Blocked" 21.
-
 ### Q-001 — Localized URLs for SEO?
 
 Default in force: **detection only** (built in BMI-041). `resolveLocale()` can take a URL source in front of it later.
@@ -27,6 +19,14 @@ Recommendation: decide together with the SEO work before launch (BMI-050), with 
 Default in force: **English only**, as the marketing skill says. The app itself is bilingual.
 
 Recommendation: launch in English; once the app has real visits, add Portuguese posts and a Portuguese listing aimed at Brazilian communities, scoped by `marketing-strategist`. Keeps launch effort on one language.
+
+### Q-031 — Does the sister redaction product change D-033's BMI-104 (solid box in this editor)?
+
+Recommendation: no. BMI-104 stays in `Later`; revisit when the sister product (D-052) ships and has real users. **Default in force: BMI-104 stays as it is.** Raised 2026-11-28 (BLU-248).
+
+### Q-030 — Docs and README after the notices were removed (BMI-150)?
+
+BLU-234 (`d45e7d3`) removed the blur notice, the link notice and the "no metadata" line from the UI, but the README and `docs/` still describe them (BMI-079's privacy text, among others). The privacy claims themselves are unchanged; only the wording that points to those notices is stale. Recommendation: one task for PM to fix `docs/`, another for the README. Default in force: **nothing is touched, and no scope is cut.**
 
 ### Q-027 — Buy a domain for the MCP (`mcp.<domain>`)?
 
@@ -59,6 +59,66 @@ Recommendation: before any Docker image is published or pulled by anyone else, a
 The URL is now `https://blurmyimage.vercel.app` (200), set by Ícaro as the project's main domain on 2026-11-22, per `-aa`; the earlier `https://blur-my-image.vercel.app` answers 307 to it (PM read both with a plain `GET`). The README, the repo website field and the bug form get it only when Ícaro says (D-016). Not blocking.
 
 ## Decisions
+
+### D-052 — A sister open-source product does the redaction; the "Blur is not redaction" section will link to it; BMI-104 stays as it is (2026-11-28)
+
+Ícaro asked in BLU-245 for a **separate open-source product, in its own Vercel application**, that protects confidential information in images: it recognizes passwords, keys and text that must be hidden and covers it with a bar (several cover types). It is outside this repo and this editor's scope; BLU-245 tracks building it.
+**What changes here:** the home's section `## Blur is not redaction` (`docs/marketing/landing/home.md`) today tells the reader to use a solid box in another editor. When the sister product has a name and a public URL, that section points to it (BMI-151). The FAQ "Can blurred text be read?" points to it too, if the Copywriter finds that it fits; that is a copy call, not new scope.
+**What does not change:** BMI-104 (a solid box in this editor) stays in `Later` exactly as D-033 left it. No status change, nothing cut. The sister product is a different product; it does not replace BMI-104 and does not remove it.
+**Open, with default (Q-031):** does the sister product make BMI-104 unnecessary? Recommendation: no, keep BMI-104 in `Later` and revisit when the sister product ships. **Default in force: BMI-104 stays as is.** Ícaro overrides by saying so.
+**Why:** Ícaro's direction; the section should send readers to a tool that really hides text instead of to "another editor".
+**Decided by:** Ícaro, directly (BLU-245), relayed to PM in BLU-248.
+**Affects:** BMI-151 (new), BMI-104 (relation noted, no change), `home.md` section "Blur is not redaction" (no text changes until the product has name and URL).
+
+### D-051 — The privacy section of the home is shortened and the full check gets its own page (2026-11-28)
+
+**Decision:** Ícaro asked (BLU-237) that "What stays on your device" be short on the home and that the full step-by-step test, with results and what works or not, move to its own page. Nothing is removed; the content moves. Recorded as BMI-149.
+**Why:** the section was long for a home; the full check is for those who want to verify.
+**Decided by:** Ícaro, directly (BLU-237), recorded from BLU-243.
+**Affects:** BMI-149 (new), BMI-147 (same section, D-049 wording; order set in BMI-149), BMI-099 (the page's build), BMI-148 (`index.html`).
+
+### D-050 — Section 3 of the home becomes three collapsible cells (2026-11-28)
+
+**Decision:** Ícaro asked (BLU-235) that section 3 ("Blur part of an image in three steps") be three cells, each with a short summary and a "Read more" disclosure, with no repeated title. Presentation only; nothing is removed, the full text stays and opens on "Read more".
+**Why:** the section read as long and repeated its heading; summaries make the home scan faster.
+**Decided by:** Ícaro, directly (BLU-235), recorded from BLU-239.
+**Affects:** BMI-097 section 3 criterion (and BMI-148's home). Order: BLU-236 (copy, en and pt-BR) first, then the UI task, a child of BLU-235. Both locales must carry the new strings.
+
+### D-049 — Analytics enters; the privacy text says what is true (2026-11-28)
+
+**Decision:** Ícaro, directly in BLU-21 on 2026-11-28: the product needs analytics (Vercel Web Analytics, PR #35) to know how the tool is used. Page views are not sensitive data. What never leaves the browser is the image and what was done with it. His suggested line: "Seu trabalho não sai do navegador. Suas imagens continuam privadas." (en draft: "Your work stays in your browser. Your images stay private.", for `copywriter` and his reading of the `pt-BR`.)
+Honest wording that follows: images and edits stay on the device; the hosted site counts anonymous usage statistics (page views, and speed if Speed Insights is built); nothing about the image, its name or its URL is sent. The README's "No analytics cookies, no tracking pixels" stays only if Vercel's documentation or a preview test confirms it. "No tracking", "no analytics", "we collect nothing" and "no data leaves your device" are banned about the hosted site. "Image files you open, drop or paste never leave your device" stays true and stays.
+**Answered 2026-11-28 (BLU-229, direct):** (1) analytics stays **hosted site only**, as D-029 says: nothing changes in D-029, BMI-082 or the privacy e2e. (2) The `pt-BR` line: he left it to PM ("what do you think, can it improve? if not, keep"). PM keeps his sentence and adds the honest half, because the sentence alone says nothing about the count: **pt-BR** "Seu trabalho não sai do navegador. Suas imagens continuam privadas. Só contamos visitas, de forma anônima." **en** "Your work stays in your browser. Your images stay private. We only count visits, anonymously." The link exception stays in the link notice. Applies to the hosted site's notice; clones and Docker carry no count line.
+**Why:** he needs usage numbers; the old texts promised more than the hosted site now does.
+**Decided by:** Ícaro, directly (BLU-21), relayed in BLU-229.
+**Affects:** supersedes nothing in D-029 (hosted-only, off by default, Docker and clones free of it) except where PR #35 differs; PR #35 must follow D-029 (hosted only, off by default); if it installs for every build, it needs changes. BMI-082, new BMI-147 (text and privacy policy). The text inventory is in BMI-147.
+
+### D-048 — PR #27 merged with the Firefox and WebKit job red; the failure on `main` becomes an open question (2026-11-27)
+
+**Decision**, PM's bookkeeping in BLU-216 (from BLU-21), open to Ícaro's veto. Ícaro merged PR #27 (`6c4968c`) with `E2E (Firefox, WebKit)` failing, which carried BMI-097 and BMI-098 to `main`; PM marks both `Done` because the code is merged and the Definition of Done's merge condition holds, and states in the items and in `status.md` ("Blocked" 24) that the e2e job is red on `main`. PR #29 (stacked) and PR #28 are recorded with the SHAs above; PR #30 stays pending until `v0.4.0` exists.
+**Why:** status follows the code on `main`, and hiding a red job would make the log untrue.
+**Decided by:** PM; the merge itself is Ícaro's.
+**Affects:** BMI-097, BMI-098, `status.md` "Blocked" 24, BMI-099's start.
+
+### D-047 — The JavaScript budget is raised to 50 kB initial and 199 kB total for the editor's layout; Q-029 closed (2026-11-24)
+
+**Decision**, Ícaro's, directly: on the question card "Bundle budget for the editor layout (BMI-098)" in BLU-154 (interaction `70f5ca0e`), he chose **"Raise to 50 kB initial / 199 kB total"** (the recommended option), resolved by him on the board at 06:04:48Z. PM read the card and its answer through the Paperclip API (BLU-168). The card's question, Dev UI's: *"The editor built to the Designer's spec, with its top row (logo, theme, language, GitHub), puts the initial JS at 49.22 kB (limit 45) and the total at 198.58 kB (limit 195); before it was 44.84 and 194.19. The logo alone is about 2.1 kB. No control or icon was dropped."* The other options were to drop the repeated logo from the editor's row and keep the limits near today's, or lazy chunks for the editor and its header with a total near 202 kB.
+**How it is carried out:** the two `limit` values of the `size-limit` entries in `package.json` become `50 kB` ("Initial JS") and `199 kB` ("All JS except the WebP encoder") in BMI-098's change (Dev UI, BLU-154, 06:11:20Z, on `feat/editor-layout`). After the card Dev UI drew the editor's logo from a static file (`public/logo-horizontal.svg`) instead of a path in the JS, and reports `pnpm size` green at **47.15 of 50 kB initial and 196.51 of 199 kB total**, with `pnpm check`, 330 unit tests, the build and 122 Chromium e2e passing (PM didn't rerun them). `docs/quality.md` "Performance" gets the new limits and the reason in BMI-098's change too, next to `package.json`, so it never disagrees with the limits CI applies. The limits change on `main` when BMI-098's PR merges; until then `main` keeps 45 and 195 kB.
+**Why:** the editor's layout Ícaro asked for (D-045: icons, the tool rail, the right panel, the top row) doesn't fit 45 kB with every control kept, and the lazy chunk was measured twice: no gain the first time (46.73 vs 46.67), and with the top row 47.45 vs 49.22, still over 45 and with a total near 202 kB; Ícaro chose the simple build. The new limits sit about 2.5 to 3 kB above the measured sizes, so later growth is still a decision.
+**Decided by:** Ícaro, directly on the card. Nothing is cut: every control and icon of BMI-098 stays.
+**Resolves Q-029**, kept here for the record:
+
+**Q-029 — The initial JavaScript budget has 0.17 kB left: what happens when the landing's editor needs more?**
+
+After BMI-144 the initial JS (`dist/assets/index-*.js`, the `size-limit` entry "Initial JS" in `package.json`) is 44.83 of 45 kB, per the Orquestrador's gate (BLU-103; PM didn't rerun it). BMI-097's copy is static HTML and doesn't count, but BMI-098 (the editor's layout) and BMI-099 (the pages) add Vue markup that likely does. BMI-144's rule is already in their criteria: the worker stops at the limit and brings the measured numbers; no control or section is dropped to fit.
+
+Recommendation: the worker first measures what moving the editor's panels into the lazy chunk (the one that already loads the engine after an image arrives) saves, since a visitor without an image doesn't need them; if that is not enough, raise "Initial JS" to the measured size plus 2 kB, in the same PR, with the numbers in its description. Default in force: **the budget stays at 45 kB**, and an item that doesn't fit stops as `Blocked` on this question with its numbers. Nothing is cut either way.
+
+**BMI-098's numbers (2026-11-24, Dev UI in BLU-154, 05:54:57Z; PM didn't rerun them):** with the Designer's spec and the 17 v1 icons, `pnpm size` is red: **initial 46.67 kB (limit 45), total 196.03 kB (limit 195)**, against a baseline of 44.84 / 194.19 (brotli). The lazy chunk this question recommended trying first was measured and doesn't help any more: with the editor in a lazy chunk the real initial load is 46.73 kB and the total 198.36 kB, because the shared Vue chunk and the icons the always-present link field uses land in the first load anyway. Dev UI also found that the `dist/assets/index-*.js` glob under-counts the real initial load (it leaves out the preload helper, about 0.7 kB on the baseline) and would read 3.5 kB once Vue splits into a shared chunk. Recommendation for BMI-098: keep the simple build and raise the limits in `package.json` to **47 kB initial and 197 kB total**, in BMI-098's PR, with the numbers in its description. Default while he hasn't answered: **the editor doesn't merge**, and no control or icon is removed to fit. It is `status.md` "Blocked" 21.
+
+After this decision, BMI-099 (the pages) keeps its own budget criterion: if it doesn't fit 50 / 199, its worker stops with the numbers and the budget comes back to Ícaro.
+
+**Affects:** `package.json` (`size-limit`) and `docs/quality.md` "Performance", both in BMI-098's change; BMI-098 (its budget criterion is met by the new limits), BMI-099 (its budget criterion now measures against 50 / 199), `status.md` "Blocked" 16 and 21.
 
 ### D-046 — Parallel work: two code writers in the ui lane, and the builds don't wait for Ícaro's review of the renders (2026-11-24)
 
