@@ -12,6 +12,7 @@ import { type Command, globalCommandFor } from "./shortcuts";
 import ThemeSelect from "./ThemeSelect.vue";
 
 const { t, locale } = useTranslation();
+const hostedAnalytics = __HOSTED_ANALYTICS__;
 const editor = useEditor();
 const { tool, hasImage, loading, error, notice } = editor;
 const canvas = shallowRef<HTMLCanvasElement | null>(null);
@@ -172,6 +173,8 @@ onBeforeUnmount(() => {
       </template>
     </EditorWorkspace>
 
+    <p v-if="hostedAnalytics" class="privacy-line">{{ t("app.privacy") }}</p>
+
     <div v-if="dragging" class="drop-overlay" aria-hidden="true">{{ t("app.dropOverlay") }}</div>
   </div>
 </template>
@@ -199,6 +202,12 @@ onBeforeUnmount(() => {
 .tagline {
   margin: 0;
   color: var(--text-muted);
+}
+
+.privacy-line {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
 }
 
 .drop-overlay {

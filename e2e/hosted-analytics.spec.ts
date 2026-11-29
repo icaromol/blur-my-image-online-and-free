@@ -65,3 +65,19 @@ test("the hosted build adds only the analytics script and sends nothing about th
   ).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+const LINE = {
+  en: "Your work stays in your browser. Your images stay private. We only count visits, anonymously.",
+  "pt-BR":
+    "Seu trabalho não sai do navegador. Suas imagens continuam privadas. Só contamos visitas, de forma anônima.",
+};
+
+for (const [locale, text] of Object.entries(LINE)) {
+  test.describe(`browser in ${locale}`, () => {
+    test.use({ locale });
+    test("the hosted build shows the privacy line", async ({ page }) => {
+      await page.goto("/");
+      await expect(page.getByText(text, { exact: true })).toBeVisible();
+    });
+  });
+}
