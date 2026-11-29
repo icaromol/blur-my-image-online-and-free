@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.4.0...v0.5.0) (2026-11-29)
+
+
+### Features
+
+* add vercel web analytics ([#35](https://github.com/icaromol/blur-my-image-online-and-free/issues/35)) ([eea1e5c](https://github.com/icaromol/blur-my-image-online-and-free/commit/eea1e5c7424314cd7cca2fe5181cc00c819c8984))
+* **ui:** add the three use-case pages with the editor, robots.txt and a real 404 ([#31](https://github.com/icaromol/blur-my-image-online-and-free/issues/31)) ([f629021](https://github.com/icaromol/blur-my-image-online-and-free/commit/f6290218d6b8bb98c8d6a0891b1d4d7c85afb6ef))
+* **ui:** drop the blur and link notices and shorten the export hint ([#36](https://github.com/icaromol/blur-my-image-online-and-free/issues/36)) ([9bb14c9](https://github.com/icaromol/blur-my-image-online-and-free/commit/9bb14c91d8018cbb30c9d629b3a864fdf6aaad8d))
+
+
+### Bug Fixes
+
+* **hosting:** redirect only the page folders to their trailing-slash form, not /api/image ([#34](https://github.com/icaromol/blur-my-image-online-and-free/issues/34)) ([cbb9fa4](https://github.com/icaromol/blur-my-image-online-and-free/commit/cbb9fa443c1679d660921e9a057a654eda5d3d14))
+
 ## [0.4.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.3.0...v0.4.0) (2026-11-24)
 
 
