@@ -37,7 +37,7 @@ const effectIcons: Record<EffectId, string> = { gaussian: effectGaussian, pixela
       </div>
     </div>
 
-    <div class="group" role="radiogroup" aria-labelledby="rail-effect" aria-describedby="effects-warning">
+    <div class="group" role="radiogroup" aria-labelledby="rail-effect">
       <p id="rail-effect" class="caption">{{ t("toolbar.effect") }}</p>
       <div class="tool-cards">
         <label v-for="id in effectIds" :key="id" class="tool-card" :class="{ selected: effect === id }">

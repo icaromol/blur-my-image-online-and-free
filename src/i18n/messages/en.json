@@ -22,8 +22,7 @@
     "urlLabel": "Image URL",
     "urlPlaceholder": "Paste an image link",
     "load": "Load",
-    "loading": "Loading…",
-    "linkNotice": "Links are fetched through our server. Files you open, drop or paste never leave your browser."
+    "loading": "Loading…"
   },
   "toolbar": {
     "effect": "Effect",
@@ -54,14 +53,13 @@
     },
     "motion": {
       "label": "Motion"
-    },
-    "warning": "Blur and pixelate don't reliably hide text. For anything secret, cover it with a solid box in another editor, or leave it out."
+    }
   },
   "export": {
     "legend": "Export",
     "format": "Format",
     "download": "Download",
-    "hint": "Original resolution. No metadata, no watermark."
+    "hint": "Maximum quality, no watermark."
   },
   "notice": {
     "downscaled": "This image is {width} × {height} px, larger than your graphics card can handle ({max} px per side). It was scaled down to {scaledWidth} × {scaledHeight} px, and the download will be that size."
