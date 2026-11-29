@@ -22,8 +22,7 @@
     "urlLabel": "URL da imagem",
     "urlPlaceholder": "Cole o link de uma imagem",
     "load": "Carregar",
-    "loading": "Carregando…",
-    "linkNotice": "Links são buscados pelo nosso servidor. Arquivos que você abre, solta ou cola nunca saem do seu navegador."
+    "loading": "Carregando…"
   },
   "toolbar": {
     "effect": "Efeito",
@@ -54,14 +53,13 @@
     },
     "motion": {
       "label": "Movimento"
-    },
-    "warning": "Desfoque e pixelização não escondem texto de forma confiável. Para algo secreto, cubra com uma tarja preta em outro editor ou deixe de fora."
+    }
   },
   "export": {
     "legend": "Exportar",
     "format": "Formato",
     "download": "Baixar",
-    "hint": "Resolução original. Sem metadados, sem marca d'água."
+    "hint": "Máxima qualidade e sem marca d'água."
   },
   "notice": {
     "downscaled": "Esta imagem tem {width} × {height} px, maior do que sua placa de vídeo consegue processar ({max} px por lado). Ela foi reduzida para {scaledWidth} × {scaledHeight} px, e o arquivo baixado terá esse tamanho."

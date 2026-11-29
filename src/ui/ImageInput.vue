@@ -59,7 +59,6 @@ function onSubmit() {
           :placeholder="t('input.urlPlaceholder')"
           autocomplete="off"
           :disabled="loading"
-          aria-describedby="image-url-notice"
         />
       </span>
       <button
@@ -73,7 +72,6 @@ function onSubmit() {
         <AppIcon v-else :icon="loadIcon" />
       </button>
     </form>
-    <p id="image-url-notice" class="url-notice">{{ t("input.linkNotice") }}</p>
   </section>
 </template>
 
@@ -175,11 +173,5 @@ function onSubmit() {
   .spinner {
     animation-duration: 3s;
   }
-}
-
-.url-notice {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.9rem;
 }
 </style>

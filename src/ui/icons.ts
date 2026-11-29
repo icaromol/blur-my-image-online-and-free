@@ -20,8 +20,6 @@ export const angle =
   '<path d="M4 19h16"/><path d="M4 19 16 6"/><path d="M10.5 19a6.5 6.5 0 0 0-2.1-4.8"/>';
 export const brushSize =
   '<circle cx="6.5" cy="15.5" r="2"/><circle cx="15.5" cy="12" r="5.5"/>';
-export const warning =
-  '<path d="M10.3 4.2 2.7 17.5a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5V14"/><path d="M12 17.3h.01"/>';
 export const format =
   '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>';
 export const download =
