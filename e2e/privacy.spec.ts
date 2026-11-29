@@ -99,3 +99,9 @@ test("the WebAssembly WebP encoder also runs under the CSP", async ({
   expect(file.suggestedFilename()).toMatch(/\.webp$/);
   expect(errors).toEqual([]);
 });
+
+test("the default build shows no visit-count line", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByLabel("Language")).toBeVisible();
+  await expect(page.getByText("We only count visits")).toHaveCount(0);
+});
