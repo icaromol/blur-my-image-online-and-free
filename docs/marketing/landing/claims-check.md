@@ -33,7 +33,7 @@ Every factual claim in the landing copy, with where it appears and what proves i
 
 How to read the tables. "README:78" is line 78 of `README.md`. Code paths are repo-relative. Claim numbers are stable; a removed claim keeps its number and is marked **Removed**. Advice sentences ("paint a little past the edge") are judgments, not facts, and are not listed.
 
-Files: H = `home.md`, P = `use-blur-license-plate.md`, S = `use-pixelate-screenshot.md`, F = `use-blur-face.md`, SD = `structured-data.md`.
+Files: PC = `privacy-check.md`, H = `home.md`, P = `use-blur-license-plate.md`, S = `use-pixelate-screenshot.md`, F = `use-blur-face.md`, SD = `structured-data.md`.
 
 ## Product behavior
 
@@ -61,27 +61,27 @@ Files: H = `home.md`, P = `use-blur-license-plate.md`, S = `use-pixelate-screens
 | # | Claim | Where | Proof |
 | --- | --- | --- | --- |
 | 17 | "Image files you open, drop or paste never leave your device." (exact) | H privacy, FAQ (wording close), meta; P, S, F hero | `docs/product/decisions.md`, decision D-010 (the privacy wording); README:3; `index.html`:6 |
-| 18 | The browser decodes, edits and exports; no upload step, no server-side storage | H privacy; F | README:77 |
-| 19 | The notice "Links are fetched through our server. Files you open, drop or paste never leave your browser." (exact) | H privacy; P; S; F | `en.json`:20; README:78 |
+| 18 | The browser decodes, edits and exports; no upload step, no server-side storage | H privacy (restored by BLU-328); F | README:77 |
+| 19 | **Removed (BLU-328).** The notice "Links are fetched through our server. Files you open, drop or paste never leave your browser." (exact) | none. S, PC and H no longer quote it. P and F still do and must be fixed | The app no longer shows it: `input.linkNotice` was removed from `en.json` and `pt-BR.json` in d45e7d3. README:78 and :82 still say it does; the PM decides whether the README or the app changes |
 | 20 | For an https link, the browser first asks the image's own server; if that allows it, the image comes straight to the browser. An http:// link always goes through the proxy | H privacy, FAQ; S | README:103; `src/input/url.ts`:54-55, 68-91. The CSP `connect-src 'self' https:` (`security-headers.ts`:11-12; the comment says "anything else goes through the same-origin proxy") blocks a direct http fetch, so `fetch` throws and `url.ts`:77-81 falls through to the proxy. Reviewer-verified |
 | 21 | If the image's server refuses, or the link is http://, the image passes once through our proxy, which streams the bytes back and doesn't keep a copy of the image | H privacy; P; S; F | README:78, 103, 111; `src/input/url.ts`:89-109. The half "our code logs nothing" is **removed** (D-032) |
 | 22 | **Removed (D-032).** Vercel keeps a runtime log for one hour (method, path and query, status, user agent, IP) | none | README:78, which keeps the statement |
 | 23 | Exported files carry no EXIF: GPS coordinates, timestamps, camera model dropped | H privacy, FAQ "Does the downloaded file keep location data?"; P; S; F | README:79; `e2e/exif.spec.ts`:132 (EXIF, GPS and XMP dropped, per the reviewer for PNG, JPG and WebP) |
-| 24 | The page's security policy allows requests to other https sites, so the check shows behavior, not a lock | H "Check it yourself" | `security-headers.ts`:12 (`connect-src 'self' https:`) |
+| 24 | The page's security policy allows requests to other https sites, so the check shows behavior, not a lock | PC "What this check cannot show" | `security-headers.ts`:12 (`connect-src 'self' https:`) |
 | 25 | **Removed.** `e2e/privacy.spec.ts` as the automated version of the check | none | `e2e/privacy.spec.ts`:38-63 |
-| 26 | Files from the site's own address can show in the Network tab | H "Check it yourself" | `src/ui/editor.ts`:65-70; `src/engine/load-renderer.ts`:6 (code loaded after first paint); `src/ui/App.vue`:103 |
-| 27 | A clean Network tab covers only the session in which you checked | H "Check it yourself" | Logical limit; research.md section 2 |
+| 26 | Files from the site's own address can show in the Network tab | PC Test 1 | `src/ui/editor.ts`:65-70; `src/engine/load-renderer.ts`:6 (code loaded after first paint); `src/ui/App.vue`:103 |
+| 27 | A clean Network tab covers only the session in which you checked | PC "What this check cannot show"; H step 3 ("That covers only your session") | Logical limit; research.md section 2 |
 | 28 | **Removed.** "It must be an http or https link to an image" | none | `en.json`:65, 76 |
 | 29 | Direct-fetch cap 100 MiB, 104,857,600 bytes | H FAQ | `src/input/url.ts`:18, 60; `src/input/url.test.ts`:180 |
 | 30 | Proxy cap 4,400,000 bytes, about 4.2 MiB (4,400,000 / 1,048,576 = 4.196) | H FAQ | `server/proxy/config.ts`:9; README:108 |
 | 31 | Which cap applies depends on whether the browser can fetch the file directly or the link goes through the proxy | H FAQ | `src/input/url.ts`:68-109; see #20 |
 | 32 | Over the limit, loading stops; download the image and open the file instead. No error text is quoted, because BMI-087 (not yet committed) changes the generic message | H FAQ | `src/input/url.ts`:25, 41-45 (direct: declared size or stream over the cap raises `too_large`); `server/proxy/app.ts`:76 (stream cut at the cap), :205 (413 `too_large`). Whatever message the user then sees, loading does not complete. The advice to download and open the file is the app's own for `too_large` (`en.json`:77) |
 | 53 | Ctrl+V with a link copied loads the link | H FAQ paste | README:18 |
-| 54 | Entries starting with `blob:` are the browser handing the finished file to your downloads | H "Check it yourself" | `src/export/download.ts`:7 |
-| 55 | Browser extensions can add requests of their own | H "Check it yourself" | General browser behavior, supplied by the reviewer; no repo source. The earlier "a private window usually keeps them out" is out of the home copy |
+| 54 | Entries starting with `blob:` are the browser handing the finished file to your downloads | PC Test 1 ("in some browsers"; not seen in Chromium) | `src/export/download.ts`:7 |
+| 55 | Browser extensions can add requests of their own | PC "Set up once" and "What this check cannot show" | General browser behavior, supplied by the reviewer; no repo source. "A private window usually keeps them out" is out of H and PC. PC says only "leave extensions off there", which is an instruction, not a claim |
 | 56 | **Removed (D-032).** Like any host, Vercel sees your IP address on every request to the site | none | General hosting fact |
 | 57 | There is no paid version | H FAQ cost | README:3 ("Free"); no paid tier in README, backlog or D-029 |
-| 60 | The README has a privacy section with the full details | H exception | README:75 (`## Privacy`), link anchor `#privacy` |
+| 60 | The README has a privacy section with the full details | H "The exception: links" (link restored by BLU-328) | README:75 (`## Privacy`), link anchor `#privacy` |
 | 61 | The static copy sits in `index.html` outside the element the app mounts in, so a crawler reads it without JavaScript | notes in H | D-032; seo.md section 3 (`index.html` is one `<div id="app">`, copy added outside it). A design instruction for BMI-085, not a product claim |
 
 ## Source, license, cost
@@ -150,6 +150,21 @@ The study is PoPETs 2016, Hill, Zhou, Saul and Shacham (`crysp.petsymposium.org/
 | 77 | MCP card: "By design, from devs to devs." (Ícaro's words); an MCP server for agents is in development and not available yet ("in development" is Ícaro's word, D-043 in BLU-21, and not a fact verified in the repository: the spec says "Nothing is implemented", and the default of Q-028 is the spec only); the privacy notes on the page cover the web app only; link to the public spec | H section 4 | D-037 (direction decided, scope not closed); `docs/product/specs/mcp-for-agents.md` ("Only this outline exists. Nothing is implemented"), public on `main` (the repository is public). No tool, date or privacy rule for the MCP is stated (D-037: the web app's promise and the MCP's stay apart). The spec's non-goal "no claim on the landing about the MCP before the privacy statement exists" is raised for the PM in `home.md`, PM note 7. When the MCP page exists, the link changes to it and this row is re-checked |
 | 78 | GitHub card: "Ask for a feature or report a bug", "Pull requests are welcome too.", "New features have to be about blurring an image.", link to the repository's issues | H section 4 | README:200 ("Issues and pull requests are welcome"); README:206 ("New features need to fit the one-job scope above"); README:9-32 (the one job). Same source as #34 |
 
+## The privacy check page (BLU-242, BLU-328)
+
+Results from BLU-241 (`.local/privacy-check/results.md`, 2026-11-28, Chromium only). Home "Check it yourself" now has three short steps and links to PC.
+
+| # | Claim | Where | Proof |
+| --- | --- | --- | --- |
+| 79 | A paste is read by the browser from the clipboard and asks no server for anything | PC Test 2 | `src/ui/App.vue`:97-102 (paste handler on `window`); BLU-241 test 2 (simulated paste) |
+| 80 | Test 4: an https link to a server that allows it makes one GET to the image's host and none to `/api/image` | PC Test 4 | README:103; `src/input/url.ts`:68-91; BLU-241 test 4 with `placehold.co` |
+| 81 | Test 5: a refused https link shows a GET to the image's host that fails with CORS (`net::ERR_FAILED` in Chromium), then a GET to `/api/image` whose address ends with the link | PC Test 5 | README:82; `src/input/url.ts`:77-109; BLU-241 test 5 with `gstatic.com`. Chromium only |
+| 82 | Test 6: an http:// link makes one GET to `/api/image`, no direct request; the Console logs one message about the blocked fetch | PC Test 6 | README:82, #20; BLU-241 test 6 |
+| 83 | Loading the editor makes about 19 requests, all GET to this site, about 0.7 MB, with no fonts, third-party hosts or images | PC Results | BLU-241. Re-run when analytics land (D-049): `/_vercel/insights/` will appear |
+| 84 | Safari calls the tool Web Inspector, with a Network tab; right-click on the column header adds Method and Domain | PC intro, "Set up once" | General browser knowledge, **no repo source and not run** (the Safari run did not finish). Verify or remove |
+| 85 | Exported-file check: properties (Details on Windows, Get Info on a Mac) or an EXIF viewer, look for GPS | PC Test 7 | Claim is #23 (`e2e/exif.spec.ts`:132). The viewer steps are general. **Not run** in BLU-241. Windows Details shows GPS only for formats that carry it |
+| 86 | Verified for Chromium only; Firefox, Safari, real extensions, real clipboard and real drag were not run | PC Results | BLU-241 results |
+
 ## Claims deliberately left out
 
 | Left out | Why |
@@ -187,7 +202,7 @@ The study is PoPETs 2016, Hill, Zhou, Saul and Shacham (`crysp.petsymposium.org/
 
 ## Things to re-check later
 
-1. **BMI-082 (hosted metrics).** "Check it yourself" says no request should carry the image and avoids "no POST" for that reason. Re-read it when metrics are built.
+1. **BMI-082 (hosted metrics).** "Check it yourself" (H and PC) says no request should carry the image and avoids "no POST" for that reason. Re-read it when metrics are built.
 2. **The two link caps (#29, #30)** are constants in code.
 3. **The repository** stays public and MIT (#33).
 4. **The app's warning and README:58** were corrected (D-033, BMI-088). If they change again, re-read #37, #42 and #63.
