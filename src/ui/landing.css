@@ -122,6 +122,11 @@
   shape-rendering: crispEdges;
 }
 
+.g5x3 {
+  width: calc(var(--block) * 5);
+  height: calc(var(--block) * 3);
+}
+
 .g7x5 {
   height: calc(var(--block) * 5);
 }
@@ -339,7 +344,7 @@
   mask-image: linear-gradient(to left, #000, transparent);
 }
 
-/* How it works: one track, three cells, long text in the same columns. */
+/* How it works: one track, three cells, each with its own open-in-place text. */
 .stepper {
   display: grid;
   margin: 0 0 var(--space-6);
@@ -380,13 +385,13 @@
   width: calc(var(--block) * 4);
 }
 
-.stepper strong {
+.stepper li > strong {
   font-size: var(--step-2);
   line-height: 1.1;
   letter-spacing: -0.025em;
 }
 
-.stepper li span {
+.stepper li > span {
   color: var(--text-muted);
 }
 
@@ -394,18 +399,39 @@
   display: none;
 }
 
-.steps-long {
-  display: grid;
-  gap: var(--space-2) var(--space-5);
-  max-width: var(--measure);
+/* Each step opens its full text in place, without JavaScript. */
+.step-more {
+  margin-top: var(--space-2);
 }
 
-.steps-long h3 {
-  margin-top: var(--space-4);
+.step-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent);
+  font-family: var(--font-ui-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
 }
 
-.steps-long h3:first-child {
-  margin-top: 0;
+.step-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.step-more[open] .step-arrow {
+  rotate: 180deg;
+}
+
+.step-more p {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+}
+
+.step-more p strong {
+  color: var(--text);
 }
 
 /* Use it your way: index rows. */
@@ -870,19 +896,6 @@
     grid-column: 1 / -1;
   }
 
-  .steps-long {
-    max-width: none;
-    grid-template-rows: auto auto;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    padding-inline: var(--space-5);
-    column-gap: calc(var(--space-5) * 2);
-  }
-
-  .steps-long h3 {
-    margin-top: 0;
-  }
-
   .ways li {
     grid-template-columns: calc(var(--block) * 9) minmax(0, 5fr) minmax(0, 7fr);
     column-gap: var(--space-5);
@@ -948,5 +961,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .faq summary::after {
     transition: background-size 0.15s;
+  }
+
+  .step-more .step-arrow {
+    transition: rotate 0.15s;
   }
 }

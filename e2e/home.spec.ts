@@ -52,6 +52,28 @@ test.describe("without JavaScript", () => {
       "Blur part of an image in three steps",
     );
   });
+
+  test("each step opens and closes its Read more text", async ({ page }) => {
+    await page.goto("/");
+    const steps = page.locator("ol.stepper > li");
+    for (const [index, full] of [
+      [0, "Whatever your browser can decode opens"],
+      [1, "brings back the original pixels"],
+      [2, "keeps the original resolution"],
+    ] as const) {
+      const step = steps.nth(index);
+      const more = step.locator("details.step-more");
+      const summary = more.locator("summary");
+      await expect(more).not.toHaveAttribute("open", /.*/);
+      await expect(step.getByText(full)).not.toBeVisible();
+      await summary.click();
+      await expect(more).toHaveAttribute("open", /.*/);
+      await expect(step.getByText(full)).toBeVisible();
+      await summary.click();
+      await expect(more).not.toHaveAttribute("open", /.*/);
+      await expect(step.getByText(full)).not.toBeVisible();
+    }
+  });
 });
 
 test("the head tags are the home's own", async ({ page }) => {
