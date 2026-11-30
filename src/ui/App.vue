@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watchEffect } from "vue";
 import { errorKey, useTranslation } from "../i18n";
 import { readClipboard } from "../input/clipboard";
 import EditorHeader from "./EditorHeader.vue";
@@ -7,9 +7,7 @@ import EditorMessages from "./EditorMessages.vue";
 import EditorWorkspace from "./EditorWorkspace.vue";
 import { useEditor } from "./editor";
 import ImageInput from "./ImageInput.vue";
-import LanguageSelect from "./LanguageSelect.vue";
 import { type Command, globalCommandFor } from "./shortcuts";
-import ThemeSelect from "./ThemeSelect.vue";
 
 const { t, locale } = useTranslation();
 const hostedAnalytics = __HOSTED_ANALYTICS__;
@@ -26,6 +24,8 @@ const tipsOff = ref(false);
 const showTips = () => {
   tipsOff.value = false;
 };
+// The page-level header is teleported out of .layout, so the switch lives on the body.
+watchEffect(() => document.body.classList.toggle("tips-off", tipsOff.value));
 
 async function reveal() {
   await nextTick();
@@ -151,15 +151,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="root" class="layout" :class="{ editing: hasImage, 'tips-off': tipsOff }" :lang="locale">
-    <div v-if="!hasImage" class="topbar">
-      <p class="tagline">{{ t("app.tagline") }}</p>
-      <div class="preferences">
-        <LanguageSelect />
-        <ThemeSelect />
-      </div>
-    </div>
-    <EditorHeader v-else />
+  <div ref="root" class="layout" :class="{ editing: hasImage }" :lang="locale">
+    <!-- On the page the header sits above the hero, outside the app's column; with an image open it joins the editor. -->
+    <Teleport to="#topbar" :disabled="hasImage">
+      <EditorHeader :lang="locale" />
+    </Teleport>
 
     <ImageInput v-if="!hasImage" :compact="false" :loading="loading" @file="openFile" @url="openUrl" @invalid="error = $event" />
 
@@ -185,24 +181,6 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
-}
-
-.topbar {
-  display: contents;
-}
-
-.preferences {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--gutter);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.tagline {
-  margin: 0;
-  color: var(--text-muted);
 }
 
 .privacy-line {

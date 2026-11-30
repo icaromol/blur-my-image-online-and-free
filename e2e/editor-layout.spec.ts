@@ -242,17 +242,11 @@ for (const [locale, names] of [
         .toEqual({ text: `"${names.theme}"`, opacity: "1" });
     });
 
-    test("the language control has a tip on a phone and none beside its name", async ({
+    test("the language control has a tip, because it shows only a code", async ({
       page,
     }) => {
       await openAnyLocale(page);
       const wrapper = page.locator("#app header .language");
-      const display = () =>
-        wrapper.evaluate((el) => getComputedStyle(el, "::after").display);
-      expect(await display()).toBe("none");
-
-      await page.setViewportSize(layouts.phone);
-      await expect.poll(display).not.toBe("none");
       await wrapper.hover();
       await expect
         .poll(() => tooltipOf(wrapper))
@@ -534,17 +528,23 @@ for (const locale of ["en", "pt-BR"]) {
   });
 }
 
-test("with an image open the hero's logo is gone and the h1 stays for assistive technology", async ({
+test("the home has no logo in its hero, the header above it has one, and the h1 stays", async ({
   page,
 }) => {
-  await expect(page.locator(".hero .logo")).toBeVisible();
+  await expect(page.locator(".hero .logo")).toHaveCount(0);
+  await expect(
+    page
+      .locator("#topbar")
+      .getByRole("img", { name: "Blur My Image", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await openImage(page, "edge");
-  await expect(page.locator(".hero .logo")).toBeHidden();
+  await expect(page.locator("#topbar")).toBeHidden();
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   expect((await box(page.locator("#app header"))).y).toBeLessThan(32);
 });
 
-test("in forced colors the editor's logo keeps its color and the phone language shows only its globe", async ({
+test("in forced colors the logo keeps its color", async ({
   page,
   browserName,
 }) => {
@@ -560,15 +560,6 @@ test("in forced colors the editor's logo keeps its color and the phone language 
   expect(
     await logo.evaluate((el) => getComputedStyle(el).backgroundColor),
   ).not.toBe("rgba(0, 0, 0, 0)");
-  const select = page.locator("#app header select");
-  if (browserName !== "webkit") {
-    expect(
-      await select.evaluate((el) => getComputedStyle(el).forcedColorAdjust),
-    ).toBe("none");
-  }
-  expect(await select.evaluate((el) => getComputedStyle(el).color)).toBe(
-    "rgba(0, 0, 0, 0)",
-  );
 });
 
 test("the editor's top row has the logo, the theme, the language and the GitHub link", async ({
@@ -577,7 +568,7 @@ test("the editor's top row has the logo, the theme, the language and the GitHub 
   await openImage(page, "edge");
   const header = page.locator("#app header");
   await expect(
-    header.getByRole("img", { name: "Blur My Image" }),
+    header.getByRole("img", { name: "Blur My Image", exact: true }),
   ).toBeVisible();
   await expect(header.getByRole("button", { name: "Theme" })).toBeVisible();
   await expect(header.getByLabel("Language")).toBeVisible();
@@ -592,35 +583,12 @@ test("the editor's top row has the logo, the theme, the language and the GitHub 
   await expect(github).toHaveAttribute("rel", "noopener");
 });
 
-test("on a phone the language shows only its globe but keeps its name and every language", async ({
+test("the language offers EN and PT-BR as plain text, with no icon", async ({
   page,
 }) => {
-  await page.setViewportSize(layouts.phone);
-  await openImage(page, "edge");
-  const language = page
-    .locator("#app")
-    .locator("header")
-    .getByLabel("Language");
-  expect((await box(language)).width).toBe(44);
-  await expect(language.locator("option")).toHaveText([
-    "English",
-    "Português (Brasil)",
-  ]);
-});
-
-test("on the home the phone language keeps its bordered select and has no tip", async ({
-  page,
-}) => {
-  await page.setViewportSize(layouts.phone);
-  const wrapper = page.locator("#app .language");
-  await expect(wrapper).toBeVisible();
-  await expect(wrapper).not.toHaveAttribute("data-tip");
-  expect((await box(wrapper.locator("select"))).width).toBeGreaterThan(44);
-  expect(
-    await wrapper
-      .locator("select")
-      .evaluate((el) => getComputedStyle(el).borderTopColor),
-  ).not.toBe("rgba(0, 0, 0, 0)");
+  const language = page.locator("#topbar").getByLabel("Language");
+  await expect(language.locator("option")).toHaveText(["EN", "PT-BR"]);
+  await expect(page.locator("#topbar .language svg")).toHaveCount(0);
 });
 
 test("the editor's logo is a static file drawn in the theme's text color", async ({
@@ -629,7 +597,7 @@ test("the editor's logo is a static file drawn in the theme's text color", async
   await openImage(page, "edge");
   const logo = page
     .locator("#app header")
-    .getByRole("img", { name: "Blur My Image" });
+    .getByRole("img", { name: "Blur My Image", exact: true });
   const mask = await logo.evaluate(
     (el) =>
       getComputedStyle(el).maskImage || getComputedStyle(el).webkitMaskImage,

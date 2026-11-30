@@ -34,6 +34,5 @@ export const load = '<path d="M4 12h15"/><path d="m13 6 6 6-6 6"/>';
 export const themeLight =
   '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>';
 export const themeDark = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>';
-export const language =
-  '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>';
-export const chevronDown = '<path d="m6 9 6 6 6-6"/>';
+export const info =
+  '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.7h.01"/>';

@@ -403,7 +403,7 @@ test("the keyboard goes from the hero into the app without a trap", async ({
   await page.goto("/");
   await expect(page.getByText("Choose an image")).toBeVisible();
   const reached: string[] = [];
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 12; i++) {
     await page.keyboard.press("Tab");
     reached.push(
       await page.evaluate(
@@ -444,14 +444,73 @@ test("the logo follows the app's theme class, not the system alone", async ({
 }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
-  const logo = page.locator(".hero .logo");
+  const logo = page.locator("#topbar .logo");
+  const color = () =>
+    logo.evaluate((el) => getComputedStyle(el).backgroundColor);
 
   await page.evaluate(() => localStorage.setItem("theme", "dark"));
   await page.reload();
-  await expect(logo).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect.poll(color).toBe("rgb(242, 243, 245)");
 
   await page.evaluate(() => localStorage.setItem("theme", "light"));
   await page.emulateMedia({ colorScheme: "dark" });
   await page.reload();
-  await expect(logo).toHaveCSS("color", "rgb(15, 17, 21)");
+  await expect.poll(color).toBe("rgb(15, 17, 21)");
+});
+
+test("the header keeps the editor layout: the logo on the left, the theme, the language and GitHub on the right", async ({
+  page,
+}) => {
+  await page.setViewportSize(laptop);
+  await page.goto("/");
+  const header = page.locator("#topbar header");
+  const at = async (
+    name: string,
+    role: "img" | "link" | "button" | "combobox",
+  ) =>
+    (await header.getByRole(role, { name, exact: true }).boundingBox()) ?? {
+      x: -1,
+      width: 0,
+    };
+  const logo = await at("Blur My Image", "img");
+  const theme = await at("Theme", "button");
+  const language = await at("Language", "combobox");
+  const github = await at("Blur My Image on GitHub", "link");
+  expect(logo.x).toBeLessThan(theme.x);
+  expect(theme.x).toBeLessThan(language.x);
+  expect(language.x).toBeLessThan(github.x);
+  expect(github.x + github.width).toBeGreaterThan(laptop.width - 120);
+  expect(theme.x).toBeGreaterThan(laptop.width / 2);
+  await expect(page.locator("#topbar header")).toHaveAttribute("lang", "en");
+});
+
+test("the hero fills the first screen and has no logo", async ({ page }) => {
+  await page.setViewportSize(laptop);
+  await page.goto("/");
+  await expect(page.getByText("Choose an image")).toBeVisible();
+  await expect(page.locator(".hero .logo, .hero svg")).toHaveCount(0);
+  const grid = await page.locator(".hero-grid").boundingBox();
+  expect(grid?.height).toBeGreaterThanOrEqual(laptop.height - 80);
+});
+
+test("Choose an image is an icon button that swaps its tones on hover", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const action = page.locator(".drop-zone .action");
+  await expect(action.locator("svg")).toBeVisible();
+  await expect(action).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(action).toHaveCSS("color", "rgb(15, 17, 21)");
+  await page.locator(".drop-zone").hover();
+  await expect(action).toHaveCSS("background-color", "rgb(15, 17, 21)");
+  await expect(action).toHaveCSS("color", "rgb(255, 255, 255)");
+});
+
+test("the link field and its button carry icons", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".url-field svg")).toBeVisible();
+  await page.getByLabel("Image URL").fill("https://example.com/a.png");
+  await expect(
+    page.getByRole("button", { name: "Load", exact: true }).locator("svg"),
+  ).toBeVisible();
 });

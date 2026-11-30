@@ -19,11 +19,13 @@
     "choose": "Choose an image",
     "chooseAnother": "Open another image",
     "hint": "or drop it anywhere, or paste it with Ctrl+V",
+    "info": "Privacy notes",
     "fileLabel": "Image file",
     "urlLabel": "Image URL",
     "urlPlaceholder": "Paste an image link",
     "load": "Load",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "linkNotice": "Links are fetched through our server. Files you open, drop or paste never leave your browser."
   },
   "toolbar": {
     "effect": "Effect",
