@@ -1,5 +1,5 @@
 export type GlobalCommand = "undo" | "redo";
-export type CanvasCommand = "brush" | "eraser" | "smaller" | "larger";
+export type CanvasCommand = "brush" | "spray" | "eraser" | "smaller" | "larger";
 export type Command = GlobalCommand | CanvasCommand;
 
 type Key = Pick<
@@ -48,6 +48,8 @@ export function canvasCommandFor(event: Key): CanvasCommand | null {
   switch (event.key.toLowerCase()) {
     case "b":
       return "brush";
+    case "s":
+      return "spray";
     case "e":
       return "eraser";
     case "[":

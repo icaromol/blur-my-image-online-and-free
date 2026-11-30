@@ -102,11 +102,12 @@ test("the effects sit in the rail: one effect is selected next to the tool", asy
 test("every rail card shows an icon with its label", async ({ page }) => {
   await openImage(page, "edge");
   const cards = applyGroup(page).getByRole("button");
-  await expect(cards).toHaveCount(3);
+  await expect(cards).toHaveCount(4);
   await expect(cards.nth(0)).toHaveAccessibleName(/^Brush$/);
-  await expect(cards.nth(1)).toHaveAccessibleName(/^Eraser$/);
-  await expect(cards.nth(2)).toHaveAccessibleName(/^Blur entire image$/);
-  await expect(cards.nth(2)).toHaveText("Entire image");
+  await expect(cards.nth(1)).toHaveAccessibleName(/^Spray$/);
+  await expect(cards.nth(2)).toHaveAccessibleName(/^Eraser$/);
+  await expect(cards.nth(3)).toHaveAccessibleName(/^Blur entire image$/);
+  await expect(cards.nth(3)).toHaveText("Entire image");
   for (const card of await cards.all()) {
     await expect(card.locator("svg")).toHaveCount(1);
     await expect(card).not.toHaveText("");
@@ -319,7 +320,7 @@ test("the keyboard order follows the layout: tools and effects, image, undo and 
   await paint(page, [20, HEIGHT / 2], [80, HEIGHT / 2]);
   await page.getByRole("button", { name: "Brush" }).focus();
   const order: string[] = [];
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 7; i++) {
     await page.keyboard.press("Tab");
     order.push(
       await page.evaluate(() => {
@@ -336,6 +337,7 @@ test("the keyboard order follows the layout: tools and effects, image, undo and 
     );
   }
   expect(order).toEqual([
+    "Spray",
     "Eraser",
     "Blur entire image",
     "radio:gaussian",

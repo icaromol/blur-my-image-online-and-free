@@ -65,6 +65,7 @@ function onPaste(event: ClipboardEvent) {
 function runCommand(command: Command) {
   switch (command) {
     case "brush":
+    case "spray":
     case "eraser":
       tool.value = command;
       break;

@@ -3,7 +3,7 @@ import { type EffectId, effectIds } from "../engine/effect-catalog";
 import { useTranslation } from "../i18n";
 import AppIcon from "./AppIcon.vue";
 import type { Tool } from "./editor";
-import { blurEntire, effectGaussian, effectMotion, effectPixelate, toolBrush, toolEraser } from "./icons";
+import { blurEntire, effectGaussian, effectMotion, effectPixelate, toolBrush, toolEraser, toolSpray } from "./icons";
 
 const { t } = useTranslation();
 defineEmits<{ blurEntire: [] }>();
@@ -24,6 +24,11 @@ const effectIcons: Record<EffectId, string> = { gaussian: effectGaussian, pixela
           <kbd data-key="B" aria-hidden="true" />
           <AppIcon :icon="toolBrush" />
           {{ t("toolbar.brush") }}
+        </button>
+        <button type="button" class="tool-card" :aria-pressed="tool === 'spray'" :aria-label="t('toolbar.spray')" aria-keyshortcuts="S" :data-tip="t('toolbar.sprayTitle', { key: 'S' })" @click="tool = 'spray'">
+          <kbd data-key="S" aria-hidden="true" />
+          <AppIcon :icon="toolSpray" />
+          {{ t("toolbar.spray") }}
         </button>
         <button type="button" class="tool-card" :aria-pressed="tool === 'eraser'" :aria-label="t('toolbar.eraser')" aria-keyshortcuts="E" :data-tip="t('toolbar.eraserTitle', { key: 'E' })" @click="tool = 'eraser'">
           <kbd data-key="E" aria-hidden="true" />
@@ -189,7 +194,7 @@ kbd {
   }
 
   .tool-cards {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .tool-card {
