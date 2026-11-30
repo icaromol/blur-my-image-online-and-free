@@ -1,6 +1,6 @@
 # Status
 
-Updated: 2026-11-29
+Updated: 2026-11-30
 
 ## Milestone: v1
 
@@ -28,7 +28,7 @@ Order set by PM (D-039, D-044, open to Ícaro's veto). Each item on its own bran
 | 12 | BMI-097 | The home: static copy, sections 1 to 4, title, no layout shift (from BMI-085) | ui → Dev UI | `Done` (`6c4968c`, PR #27, 2026-11-24; D-045, D-046; `E2E (Firefox, WebKit)` red at the merge, "Blocked" 24) |
 | 13 | BMI-098 | The editor's layout: side menu, right panel, every control kept (from BMI-085) | ui → Dev UI | `Done` (`6c4968c`, PR #27 carrying PR #29, 2026-11-24; D-047: limits 50 / 199 kB on `main`) |
 | 14 | BMI-099 | The three use-case pages, each with the editor (from BMI-085) | ui → Dev UI | `Done` (`f629021`, PR #31, 2026-11-28; PR #34 `cbb9fa4` fixed the trailing-slash redirect) |
-| 15 | BMI-148 | The home's topbar and hero (Ícaro, BLU-230): logo, theme, language, GitHub; bigger hero; info-icon notices; icon buttons | ui → Dev UI | `In progress` (BLU-232, worktree `.local/wt/home-topbar`, branch `feat/home-topbar`) |
+| 15 | BMI-148 | The home's topbar and hero (Ícaro, BLU-230): logo, theme, language, GitHub; bigger hero; info-icon notices; icon buttons | ui → Dev UI | `Review` (PR #41, `feat/home-topbar`, `89ccfa9`; E2E (Firefox, WebKit) red on CI, see log) |
 | 16 | BMI-082 | Hosted-only metrics: Vercel Web Analytics behind a hosted-only build flag, page views only, no image data (D-029, D-049) | quality → Dev Quality | `Done` (`eea1e5c`, PR #35, 2026-11-29) |
 | 17 | BMI-150 | Drop the blur and link notices and shorten the export hint (`en`, `pt-BR`) | ui → Dev UI | `Done` (`9bb14c9`, PR #36, 2026-11-29) |
 
@@ -84,6 +84,10 @@ Each item carries a recommendation and the default that holds if he doesn't answ
 Decisions relayed by other sessions (D-004, D-006 to D-019, D-033 to D-037) stay in force unless Ícaro objects. D-039, D-040 and D-044 are PM's and open to his veto; D-044 point 2 rested on a default relayed by the Orquestrador, and Ícaro then merged BMI-095's PR #20 himself. D-041 is Ícaro's, read by PM in BLU-21; only its placement of BMI-144 and its reading of `main` are PM's. D-042 is Ícaro's, from his answers to the question card in BLU-21 read by PM; only its split of critique change 9 between BMI-084 and BMI-085 is PM's. D-043 is Ícaro's, from his comment and his answers to the question card in BLU-21 read by PM; only its readings named there (the section 3 heading, BMI-129's place among the post-v1 items, the list of controls kept) are PM's. D-045 is Ícaro's, from his two comments in BLU-21 at 05:21Z and 05:26Z read by PM; the order of work and the PR #27 default are the Orquestrador's, and the readings named there are PM's. D-046 follows Ícaro's direction at 05:30Z in BLU-21, read by PM; its mechanism (two ui writers, the builds in parallel with the renders) is the Orquestrador's, relayed, and open to his veto.
 
 ## Log
+
+### 2026-11-30 (BLU-377)
+
+- **BMI-148 moved to `Review` on PR #41 (BLU-377).** The home's topbar and hero are committed on `feat/home-topbar` (`89ccfa9`) and pushed, with **PR #41** open against `main` as a draft and `MERGEABLE` (PM read `gh pr view 41` and `git show 89ccfa9`). The commit re-adds the three parts of PR #35 that the rebase had dropped from `src/ui/App.vue`: `const hostedAnalytics = __HOSTED_ANALYTICS__` (line 13), the `<p v-if="hostedAnalytics" class="privacy-line">` line (line 172) and the `.privacy-line {` CSS (line 185). **The merge of PR #41 is Ícaro's decision; nothing is `Done` until it lands on `main`.** The local gate the worker reported (check, 328 tests, build, 188 e2e) is not what CI shows: on `89ccfa9` the **`E2E (Firefox, WebKit)`** job is **red** — `e2e/link-notice.spec.ts:46`, WebKit, "a tap elsewhere closes them" — the tooltip's `opacity` stays `1` instead of `0` after the outside tap (failed on both attempts; Verify, Changed paths, E2E (Chromium), Dependency review, CodeRabbit and Vercel are green, Docker skipped by its filter). Recorded as a blocker for the merge, not a cut: the worker or the Revisor must fix the WebKit outside-tap close before Ícaro merges. `dispatch.md` is the Orquestrador's and was not touched.
 
 ### 2026-11-29 (BLU-349)
 
