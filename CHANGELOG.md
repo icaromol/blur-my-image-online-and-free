@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.5.0...v0.6.0) (2026-11-30)
+
+
+### Features
+
+* **ui:** add the spray tool with a soft radial-gradient mask ([958c8b4](https://github.com/icaromol/blur-my-image-online-and-free/commit/958c8b4c6ff27d092dd958246f28c9900d5f92c1))
+* **ui:** open each how-it-works step in place with a Read more disclosure ([#42](https://github.com/icaromol/blur-my-image-online-and-free/issues/42)) ([3ae780d](https://github.com/icaromol/blur-my-image-online-and-free/commit/3ae780dfe8ed2770e1ca570f1328ff95a4b22b8c))
+* **ui:** put the logo, theme, language and GitHub in a header above the home hero ([#41](https://github.com/icaromol/blur-my-image-online-and-free/issues/41)) ([c11fd83](https://github.com/icaromol/blur-my-image-online-and-free/commit/c11fd83c88fbd2f5d620e1a64bcfaaa30c480bda))
+
 ## [0.5.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.4.0...v0.5.0) (2026-11-29)
 
 
