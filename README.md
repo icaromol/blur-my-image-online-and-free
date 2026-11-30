@@ -23,6 +23,7 @@ Accepted formats are whatever your browser can decode: PNG, JPEG, WebP, GIF (fir
 
 - **Blur entire image** applies the current effect to every pixel.
 - **Brush** paints the effect onto only the areas you drag over.
+- **Spray** paints the effect with a soft, feathered edge: strongest in the center of the stroke and fading to zero at the edge.
 - **Eraser** removes the effect from an area and brings back the original pixels.
 
 The tools and the three effects sit in a column of cards on the left of the image, with the undo and redo arrows under it. The intensity, angle, brush size, format, Download and a way to open another image are in a panel: on the right on a wide screen, under the image in two columns on a tablet, and under the image in one column on a phone, where the cards become two rows above the image.
@@ -60,6 +61,7 @@ Controls:
 - **Intensity** is a 1 to 100 slider. It maps to a radius (or block size, for Pixelate) proportional to the image's shorter side, so the same setting looks the same on a 600 px screenshot and a 6000 px photo.
 - **Angle** (Motion only) sets the streak direction, 0 to 180 degrees.
 - **Brush size** is adjustable from the right panel or with `[` and `]`.
+- **Softness** (Spray only) sets how wide the feathered edge is, 0 to 100. Each stroke keeps the softness it had when you painted it.
 
 ### Blur is not redaction
 
@@ -73,12 +75,13 @@ Shortcuts follow Photoshop's defaults where one exists.
 | --- | --- |
 | `Ctrl/Cmd+V` | Paste an image or image URL |
 | `B` | Brush |
+| `S` | Spray |
 | `E` | Eraser |
 | `[` / `]` | Smaller / larger brush |
 | `Ctrl/Cmd+Z` | Undo |
 | `Ctrl/Cmd+Shift+Z` | Redo |
 
-`B`, `E`, `[` and `]` work while the image has keyboard focus: click it or move to it with `Tab`. Single-key shortcuts that fire anywhere get in the way of screen reader and speech input users ([WCAG 2.1.4](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html)). The `Ctrl/Cmd` shortcuts work anywhere on the page, except `Ctrl/Cmd+Z` inside a text field, which undoes typing there.
+`B`, `S`, `E`, `[` and `]` work while the image has keyboard focus: click it or move to it with `Tab`. Single-key shortcuts that fire anywhere get in the way of screen reader and speech input users ([WCAG 2.1.4](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html)). The `Ctrl/Cmd` shortcuts work anywhere on the page, except `Ctrl/Cmd+Z` inside a text field, which undoes typing there.
 
 ## Privacy
 

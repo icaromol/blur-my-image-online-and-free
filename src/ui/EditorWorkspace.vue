@@ -5,7 +5,7 @@ import EditorCanvas from "./EditorCanvas.vue";
 import EffectSettings from "./EffectSettings.vue";
 import ExportControls from "./ExportControls.vue";
 import { type Editor, MAX_BRUSH, MIN_BRUSH } from "./editor";
-import { brushSize as brushSizeIcon, redo, undo } from "./icons";
+import { brushSize as brushSizeIcon, effectGaussian, redo, undo } from "./icons";
 import SliderCard from "./SliderCard.vue";
 import type { CanvasCommand, Command } from "./shortcuts";
 import ToolRail from "./ToolRail.vue";
@@ -14,7 +14,7 @@ const props = defineProps<{ editor: Editor; canvas: HTMLCanvasElement }>();
 defineEmits<{ command: [command: Command | CanvasCommand] }>();
 
 const { t, n } = useTranslation();
-const { settings, tool, brushSize, format, canUndo, canRedo } = props.editor;
+const { settings, tool, brushSize, softness, format, canUndo, canRedo } = props.editor;
 </script>
 
 <template>
@@ -61,6 +61,18 @@ const { settings, tool, brushSize, format, canUndo, canRedo } = props.editor;
             :max="MAX_BRUSH"
             keyshortcuts="[ ]"
             :title="t('toolbar.brushSizeTitle', { smaller: '[', larger: ']' })"
+          />
+        </div>
+        <div v-if="tool === 'spray'" class="box">
+          <SliderCard
+            id="softness"
+            v-model="softness"
+            :icon="effectGaussian"
+            :label="t('toolbar.softness')"
+            :value="n(softness)"
+            :min="0"
+            :max="100"
+            :title="t('toolbar.softnessTitle')"
           />
         </div>
       </div>

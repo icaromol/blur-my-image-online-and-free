@@ -18,7 +18,7 @@ import type { ImageSize } from "../image-size";
 import { decodeImage } from "../input/decode";
 import { fetchImage } from "../input/url";
 
-export type Tool = "brush" | "eraser";
+export type Tool = "brush" | "spray" | "eraser";
 
 export const MIN_BRUSH = 4;
 export const MAX_BRUSH = 400;
@@ -48,6 +48,7 @@ export function useEditor() {
   });
   const tool = ref<Tool>("brush");
   const brushSize = ref(40);
+  const softness = ref(50);
   const format = ref<ExportFormat>("png");
 
   const fileName = ref("");
@@ -177,11 +178,20 @@ export function useEditor() {
   function beginStroke(point: Point, diameter: number): void {
     if (!hasImage.value) return;
     activeStroke = { diameter, points: [point] };
-    history.push(
-      tool.value === "eraser"
-        ? { kind: "erase", stroke: activeStroke }
-        : { kind: "brush", settings: { ...settings }, stroke: activeStroke },
-    );
+    if (tool.value === "spray") {
+      activeStroke.softness = softness.value / 100;
+      history.push({
+        kind: "spray",
+        settings: { ...settings },
+        stroke: activeStroke,
+      });
+    } else {
+      history.push(
+        tool.value === "eraser"
+          ? { kind: "erase", stroke: activeStroke }
+          : { kind: "brush", settings: { ...settings }, stroke: activeStroke },
+      );
+    }
     commit();
   }
 
@@ -244,6 +254,7 @@ export function useEditor() {
     settings,
     tool,
     brushSize,
+    softness,
     format,
     fileName,
     hasImage,

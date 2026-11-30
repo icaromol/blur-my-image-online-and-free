@@ -14,6 +14,7 @@ import {
 import type { ImageSize } from "../image-size";
 import { effectFilters } from "./effects";
 import type { Operation, Stroke } from "./history";
+import { clampSoftness, dabPositions, gradientProfile } from "./soft-stroke";
 
 interface Targets {
   // Input of the operation being edited.
@@ -27,6 +28,7 @@ interface Targets {
 }
 
 const MASK_COLOR = 0xffffff;
+const DAB_TEXTURE_SIZE = 256;
 
 // Renders an operation list. Each operation blurs the current result and composites it back
 // through its mask. The last operation's base, source and mask stay cached, so a brush stroke
@@ -39,6 +41,7 @@ export class Renderer {
   private operations: readonly Operation[] = [];
   private rendered: readonly Operation[] = [];
   private drawnPoints = new WeakMap<Stroke, number>();
+  private readonly dabTextures = new Map<number, Texture>();
 
   private constructor(private readonly app: Application<WebGLRenderer>) {
     app.stage.addChild(this.display);
@@ -194,26 +197,79 @@ export class Renderer {
     }
     const scene = new Container();
     const maskSprite = new Sprite(mask);
-    top.mask = maskSprite;
+    top.setMask({ mask: maskSprite, channel: "alpha" });
     scene.addChild(new Sprite(base), top, maskSprite);
     this.draw(scene, result);
   }
 
   private drawMask(operation: Operation): void {
     if (!this.targets || operation.mask === "whole") return;
+    const container = new Container();
     const graphics = new Graphics();
+    let hasGraphics = false;
     for (const stroke of operation.mask) {
       const drawn = this.drawnPoints.get(stroke) ?? 0;
       if (drawn >= stroke.points.length) continue;
-      drawStroke(graphics, stroke, drawn);
+      const softness = clampSoftness(stroke.softness ?? 0);
+      if (softness > 0) {
+        this.stampSoftStroke(container, stroke, drawn, softness);
+      } else {
+        drawStroke(graphics, stroke, drawn);
+        hasGraphics = true;
+      }
       this.drawnPoints.set(stroke, stroke.points.length);
     }
+    if (hasGraphics) container.addChild(graphics);
     this.app.renderer.render({
-      container: graphics,
+      container,
       target: this.targets.mask,
       clear: false,
     });
-    graphics.destroy();
+    container.destroy({ children: true });
+  }
+
+  private stampSoftStroke(
+    container: Container,
+    stroke: Stroke,
+    from: number,
+    softness: number,
+  ): void {
+    const texture = this.dabTexture(softness);
+    for (const point of dabPositions(stroke.points, from, stroke.diameter)) {
+      const dab = new Sprite(texture);
+      dab.anchor.set(0.5);
+      dab.width = stroke.diameter;
+      dab.height = stroke.diameter;
+      dab.position.set(point.x, point.y);
+      container.addChild(dab);
+    }
+  }
+
+  private dabTexture(softness: number): Texture {
+    const cached = this.dabTextures.get(softness);
+    if (cached) return cached;
+    const canvas = document.createElement("canvas");
+    canvas.width = DAB_TEXTURE_SIZE;
+    canvas.height = DAB_TEXTURE_SIZE;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("No 2D context for the soft brush");
+    const radius = DAB_TEXTURE_SIZE / 2;
+    const gradient = context.createRadialGradient(
+      radius,
+      radius,
+      0,
+      radius,
+      radius,
+      radius,
+    );
+    for (const stop of gradientProfile(softness)) {
+      gradient.addColorStop(stop.offset, `rgba(255, 255, 255, ${stop.alpha})`);
+    }
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, DAB_TEXTURE_SIZE, DAB_TEXTURE_SIZE);
+    const texture = Texture.from(canvas);
+    this.dabTextures.set(softness, texture);
+    return texture;
   }
 
   private draw(
@@ -234,6 +290,8 @@ export class Renderer {
   private releaseImage(): void {
     if (this.targets)
       for (const texture of Object.values(this.targets)) texture.destroy(true);
+    for (const texture of this.dabTextures.values()) texture.destroy(true);
+    this.dabTextures.clear();
     this.targets = null;
     this.original?.destroy(true);
     this.original = null;

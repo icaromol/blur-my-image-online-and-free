@@ -1,5 +1,7 @@
 export const toolBrush =
   '<path d="M19.1 3.4a1.9 1.9 0 0 1 2.7 2.7L13 14.9 10.3 12.2z"/><path d="M9.4 13.1c-2.4-.2-4.4 1.4-4.4 3.9 0 1.4-.7 2.6-2 3.4 3.9.7 8.3-.6 8.9-4.6"/>';
+export const toolSpray =
+  '<path d="M9.5 8.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z"/><path d="M10.5 8.5v-3h2.5v3"/><path d="M15 5.5h2.5M15 8.5h3M15 11.5h2.5"/>';
 export const toolEraser =
   '<path d="M14.3 4.2a1.6 1.6 0 0 1 2.2 0l3.3 3.3a1.6 1.6 0 0 1 0 2.2L10.4 19H7.1l-3-3a1.6 1.6 0 0 1 0-2.2z"/><path d="m8.6 9.8 5.6 5.6"/><path d="M10.4 19H20"/>';
 export const blurEntire =

@@ -9,12 +9,19 @@ export interface Point {
 export interface Stroke {
   diameter: number;
   points: Point[];
+  // 0 or absent is a hard edge; 1 is fully feathered.
+  softness?: number;
 }
 
 export type Action =
   | { kind: "whole"; settings: EffectSettings }
   | { kind: "brush"; settings: EffectSettings; stroke: Stroke }
+  | { kind: "spray"; settings: EffectSettings; stroke: Stroke }
   | { kind: "erase"; stroke: Stroke };
+
+function strokeSoftness(stroke: Stroke | undefined): number {
+  return stroke?.softness ?? 0;
+}
 
 export type Mask = "whole" | readonly Stroke[];
 
@@ -34,11 +41,12 @@ export function toOperations(actions: readonly Action[]): Operation[] {
         settings: action.settings,
         mask: "whole",
       });
-    } else if (action.kind === "brush") {
+    } else if (action.kind === "brush" || action.kind === "spray") {
       if (
         last?.kind === "effect" &&
         last.mask !== "whole" &&
-        sameSettings(last.settings, action.settings)
+        sameSettings(last.settings, action.settings) &&
+        strokeSoftness(last.mask.at(-1)) === strokeSoftness(action.stroke)
       ) {
         operations[operations.length - 1] = {
           ...last,

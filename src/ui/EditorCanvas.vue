@@ -66,7 +66,7 @@ function onUp(event: PointerEvent) {
       tabindex="0"
       role="application"
       :aria-label="t('canvas.label')"
-      aria-keyshortcuts="B E [ ]"
+      aria-keyshortcuts="B S E [ ]"
       @keydown="onKeydown"
       @pointerdown="onDown"
       @pointermove="onMove"
