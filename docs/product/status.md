@@ -85,6 +85,10 @@ Decisions relayed by other sessions (D-004, D-006 to D-019, D-033 to D-037) stay
 
 ## Log
 
+### 2026-11-30 (BLU-384)
+
+- **BMI-097's section 3 (BLU-235, D-050) recorded as `Review` on PR #42 (BLU-384).** The three collapsible "Read more" cells are committed as **`2bda47c`** (`feat(ui): open each how-it-works step in place with a Read more disclosure`) on `feat/home-steps-read-more`, opened as **PR #42** (`MERGEABLE`, not a draft) and **stacked on PR #41** (`feat/home-topbar`, draft, based on `main`) — PM read both with `gh pr view` and the commit with `git log`. The copy (summaries plus full text, `en` and `pt-BR`) is committed on `docs/privacy-copy` (PR #40). **Not `Done`:** the merge is Ícaro's decision and waits on #41. Code review is BLU-383. Nothing was cut; the full step text stays and reads without JavaScript.
+
 ### 2026-11-30 (BLU-377)
 
 - **BMI-148 moved to `Review` on PR #41 (BLU-377).** The home's topbar and hero are committed on `feat/home-topbar` (`89ccfa9`) and pushed, with **PR #41** open against `main` as a draft and `MERGEABLE` (PM read `gh pr view 41` and `git show 89ccfa9`). The commit re-adds the three parts of PR #35 that the rebase had dropped from `src/ui/App.vue`: `const hostedAnalytics = __HOSTED_ANALYTICS__` (line 13), the `<p v-if="hostedAnalytics" class="privacy-line">` line (line 172) and the `.privacy-line {` CSS (line 185). **The merge of PR #41 is Ícaro's decision; nothing is `Done` until it lands on `main`.** The local gate the worker reported (check, 328 tests, build, 188 e2e) is not what CI shows: on `89ccfa9` the **`E2E (Firefox, WebKit)`** job is **red** — `e2e/link-notice.spec.ts:46`, WebKit, "a tap elsewhere closes them" — the tooltip's `opacity` stays `1` instead of `0` after the outside tap (failed on both attempts; Verify, Changed paths, E2E (Chromium), Dependency review, CodeRabbit and Vercel are green, Docker skipped by its filter). Recorded as a blocker for the merge, not a cut: the worker or the Revisor must fix the WebKit outside-tap close before Ícaro merges. `dispatch.md` is the Orquestrador's and was not touched.
