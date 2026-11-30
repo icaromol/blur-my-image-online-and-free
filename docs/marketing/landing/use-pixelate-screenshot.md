@@ -14,7 +14,7 @@
 - **Shared sections are short on purpose.** The full redaction explanation lives on the home page (`/#blur-is-not-redaction`). FAQ answers are written for screenshots.
 - **Detection:** decided: not an opener (D-033). The hero no longer says it. The answer is in the FAQ, once ("Does it find the text for me?"). If the owner wants it as an opener, the PM asks (Q-024).
 - **Left out on purpose:** phones, OS-specific screenshot tools, how to recover text, claims of automatic detection. Sources: `claims-check.md`.
-- **Before this goes live:** the "Check it yourself" steps on the home page must have been run on the live site (seo.md), and re-read when BMI-082 is built.
+- **Before this goes live:** the steps on `/privacy-check/` must have been run on the live site (seo.md), and re-read when BMI-082 is built.
 
 ---
 
@@ -72,9 +72,9 @@ Pixelate replaces the text with square blocks of averaged color. Gaussian smooth
 
 Image files you open, drop or paste never leave your device. A screenshot pasted from your clipboard is decoded, edited and exported by your browser. The exported file has no EXIF metadata and no watermark.
 
-Loading by link is the exception: "Links are fetched through our server. Files you open, drop or paste never leave your browser." An http:// link always goes through our proxy, and so does an https link whose server refuses direct access. The proxy doesn't keep a copy of the image. To keep the screenshot off our server, paste it or open the file instead.
+Loading by link is the exception. An http:// link always goes through our proxy, and so does an https link whose server refuses direct access. The proxy doesn't keep a copy of the image. To keep the screenshot off our server, paste it or open the file instead.
 
-To see it for yourself, open your browser's developer tools in a private window, select the Network tab, and paste a screenshot. No request should carry the image. The steps and their limits are on the home page under [Check it yourself](/#check-it-yourself).
+To see it for yourself, open your browser's developer tools in a private window, select the Network tab, and paste a screenshot. No request should carry the image. The steps and their limits are on the [full check page](/privacy-check/).
 
 ---
 

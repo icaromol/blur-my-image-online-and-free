@@ -85,25 +85,24 @@ Download as PNG, JPG or WebP at the original resolution.
 No account, no watermark, no paid version.
 The code is public under the MIT license. [View on GitHub](https://github.com/icaromol/blur-my-image-online-and-free)
 
-> **For BMI-085 (section 3, the stepper).** The heading keeps the id `#how-it-works`. The stepper is an ordered list (`<ol>`) drawn as Paste > Blur > Download, so it still reads as three steps without CSS. The long text of each step stays right under the stepper, as the three `<h3>` below, in normal flow (no accordion, no tabs), so crawlers and screen readers get it without JavaScript.
+> **For BMI-085 / BLU-235 (section 3).** The heading keeps the id `#how-it-works`. Three cells in an ordered list (`<ol>`), drawn as Paste > Blur > Download. Each cell shows its title, the one-line summary, and a "Read more" disclosure (`<details>`/`<summary>`) that opens the full text. The full text must be in the HTML when the page loads (a closed `<details>` is fine), so crawlers and screen readers get it without JavaScript. The old `<h3>` titles ("1. Load an image" and so on) are gone: the cell title is the heading, so nothing repeats.
 
 ## Blur part of an image in three steps
 
-1. **Paste.** Paste an image with Ctrl+V (Cmd+V on a Mac), drop a file, choose one or paste a link.
-2. **Blur.** Paint over what you want hidden, or blur the entire image.
-3. **Download.** Save it as PNG, JPG or WebP at the original resolution.
+1. **Paste.** A screenshot, a photo or a link.
 
-### 1. Load an image
+   Read more:
+   Press Ctrl+V (Cmd+V on a Mac), drop a file anywhere on the page, choose one in the drop zone, or paste a link. Whatever your browser can decode opens: PNG, JPEG, WebP, GIF (first frame only), AVIF and BMP in all current browsers.
 
-Choose a file in the drop zone, drop one anywhere on the page, paste with Ctrl+V (Cmd+V on a Mac), or paste a link. Whatever your browser can decode opens: PNG, JPEG, WebP, GIF (first frame only), AVIF and BMP in all current browsers.
+2. **Blur.** Hide one detail or the whole picture.
 
-### 2. Blur it
+   Read more:
+   **Blur entire image** applies the effect to every pixel. **Brush** paints it only where you drag. **Eraser** brings back the original pixels. Each stroke keeps the effect and intensity you had selected when you painted it, so one image can carry a light Gaussian blur on the background and pixelation on a face.
 
-**Blur entire image** applies the effect to every pixel. **Brush** paints it only where you drag. **Eraser** brings back the original pixels. Each stroke keeps the effect and intensity you had selected when you painted it, so one image can carry a light Gaussian blur on the background and pixelation on a face.
+3. **Download.** Your file, at its original size.
 
-### 3. Download it
-
-Pick PNG, JPG, JPEG or WebP (JPG and JPEG are the same format; the choice sets the extension). The file keeps the original resolution and is named `<name>-blurred.<ext>`. If the image is larger than your graphics card can handle, the editor scales it down and tells you before you start.
+   Read more:
+   Pick PNG, JPG, JPEG or WebP (JPG and JPEG are the same format; the choice sets the extension). The file keeps the original resolution and is named `<name>-blurred.<ext>`. If the image is larger than your graphics card can handle, the editor scales it down and tells you before you start.
 
 ## Use it your way
 
@@ -141,21 +140,19 @@ Intensity runs from 1 to 100 and is scaled to the image's shorter side, so a set
 
 ## What stays on your device
 
-Image files you open, drop or paste never leave your device. Your browser decodes, edits and exports them. There is no upload step and no server-side storage. The exported file has no EXIF metadata (camera model, timestamps and GPS coordinates are dropped) and no watermark.
+Image files you open, drop or paste never leave your device. Your browser decodes, edits and exports them. There is no upload step and no server-side storage. The exported file has no EXIF metadata and no watermark.
 
 ### The exception: links
 
-> Links are fetched through our server. Files you open, drop or paste never leave your browser.
-
-For an https link, your browser first asks the image's own server for the file. If that server allows it, the image comes straight to your browser. If it refuses, or the link is http://, the image passes once through a small proxy on our server, which streams the bytes back and doesn't keep a copy of the image. To keep a file off our server, save the image and open the file. The [privacy section of the README](https://github.com/icaromol/blur-my-image-online-and-free#privacy) has the full details.
+An https link loads straight into your browser when the image's own server allows it. If it refuses, or the link is http://, the image passes once through a small proxy on our server, which doesn't keep a copy. To keep a file off our server, open the file instead. The [privacy section of the README](https://github.com/icaromol/blur-my-image-online-and-free#privacy) has the full details.
 
 ### Check it yourself
 
-1. In a private window (extensions can add requests of their own), open your browser's developer tools and select the Network tab.
-2. Clear the list. Open an image from a file, paint on it and download it.
-3. Read the requests. None should carry your image. Look for requests that are not GET and for requests to other websites. Files from this site's own address can appear, and so can entries starting with `blob:`, which are your browser handing the finished file to your downloads.
+1. Open a private window, then your browser's developer tools and the Network tab.
+2. Open an image from a file, paint on it and download it.
+3. No request should carry your image. That covers only your session.
 
-A clean Network tab covers only what you did in that session. The page's security policy still allows requests to other https sites, so the check shows what the page did, not what it could do. The source is public on GitHub if you want to read how files are loaded and exported.
+[The full check, step by step, with what it cannot show](/privacy-check/)
 
 ## Blur is not redaction
 
