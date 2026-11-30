@@ -8,6 +8,7 @@ defineEmits<{ blurEntire: []; undo: []; redo: [] }>();
 
 const tool = defineModel<Tool>("tool", { required: true });
 const brushSize = defineModel<number>("brushSize", { required: true });
+const softness = defineModel<number>("softness", { required: true });
 </script>
 
 <template>
@@ -18,6 +19,15 @@ const brushSize = defineModel<number>("brushSize", { required: true });
     <div class="segmented">
       <button type="button" :aria-pressed="tool === 'brush'" aria-keyshortcuts="B" :title="t('toolbar.brushTitle', { key: 'B' })" @click="tool = 'brush'">
         {{ t("toolbar.brush") }}
+      </button>
+      <button
+        type="button"
+        :aria-pressed="tool === 'spray'"
+        aria-keyshortcuts="S"
+        :title="t('toolbar.sprayTitle', { key: 'S' })"
+        @click="tool = 'spray'"
+      >
+        {{ t("toolbar.spray") }}
       </button>
       <button
         type="button"
@@ -40,6 +50,19 @@ const brushSize = defineModel<number>("brushSize", { required: true });
         :max="MAX_BRUSH"
         aria-keyshortcuts="[ ]"
         :title="t('toolbar.brushSizeTitle', { smaller: '[', larger: ']' })"
+      />
+    </div>
+
+    <div v-if="tool === 'spray'" class="slider">
+      <span><label for="softness">{{ t("toolbar.softness") }}</label> <output for="softness">{{ n(softness) }}</output></span>
+      <input
+        id="softness"
+        v-model.number="softness"
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        :title="t('toolbar.softnessTitle')"
       />
     </div>
 

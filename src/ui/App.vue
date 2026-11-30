@@ -14,7 +14,7 @@ import ToolControls from "./ToolControls.vue";
 
 const { t, n } = useTranslation();
 const editor = useEditor();
-const { settings, tool, brushSize, format, hasImage, loading, error, notice, canUndo, canRedo } = editor;
+const { settings, tool, brushSize, softness, format, hasImage, loading, error, notice, canUndo, canRedo } = editor;
 const canvas = shallowRef<HTMLCanvasElement | null>(null);
 const dragging = ref(false);
 const errorText = computed(() => (error.value ? t(errorKey(error.value)) : ""));
@@ -39,6 +39,7 @@ function onPaste(event: ClipboardEvent) {
 function runCommand(command: Command) {
   switch (command) {
     case "brush":
+    case "spray":
     case "eraser":
       tool.value = command;
       break;
@@ -145,6 +146,7 @@ onBeforeUnmount(() => {
         <ToolControls
           v-model:tool="tool"
           v-model:brush-size="brushSize"
+          v-model:softness="softness"
           :disabled="!hasImage"
           :can-undo="canUndo"
           :can-redo="canRedo"

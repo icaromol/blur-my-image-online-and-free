@@ -60,6 +60,50 @@ describe("toOperations", () => {
     ).toEqual([true, true, false]);
   });
 
+  it("maps a spray action to an effect operation with its stroke", () => {
+    const s: Stroke = { diameter: 10, points: [{ x: 5, y: 5 }], softness: 0.6 };
+    const ops = toOperations([{ kind: "spray", settings: light, stroke: s }]);
+    expect(ops).toEqual([{ kind: "effect", settings: light, mask: [s] }]);
+  });
+
+  it("merges consecutive sprays with the same setting and softness", () => {
+    const a: Stroke = { diameter: 10, points: [{ x: 1, y: 0 }], softness: 0.6 };
+    const b: Stroke = { diameter: 10, points: [{ x: 2, y: 0 }], softness: 0.6 };
+    const ops = toOperations([
+      { kind: "spray", settings: light, stroke: a },
+      { kind: "spray", settings: { ...light }, stroke: b },
+    ]);
+    expect(ops).toEqual([{ kind: "effect", settings: light, mask: [a, b] }]);
+  });
+
+  it("keeps sprays with a different softness in separate operations", () => {
+    const ops = toOperations([
+      {
+        kind: "spray",
+        settings: light,
+        stroke: { diameter: 10, points: [{ x: 1, y: 0 }], softness: 0.3 },
+      },
+      {
+        kind: "spray",
+        settings: light,
+        stroke: { diameter: 10, points: [{ x: 2, y: 0 }], softness: 0.7 },
+      },
+    ]);
+    expect(ops).toHaveLength(2);
+  });
+
+  it("does not merge a soft spray with a hard brush", () => {
+    const ops = toOperations([
+      { kind: "brush", settings: light, stroke: stroke(1) },
+      {
+        kind: "spray",
+        settings: light,
+        stroke: { diameter: 10, points: [{ x: 2, y: 0 }], softness: 0.5 },
+      },
+    ]);
+    expect(ops).toHaveLength(2);
+  });
+
   it("groups consecutive eraser strokes into one restore operation", () => {
     const a = stroke(1);
     const b = stroke(2);
