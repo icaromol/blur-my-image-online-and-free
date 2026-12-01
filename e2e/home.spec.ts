@@ -48,6 +48,11 @@ test.describe("without JavaScript", () => {
     await expect(steps.nth(0)).toContainText("Paste");
     await expect(steps.nth(1)).toContainText("Blur");
     await expect(steps.nth(2)).toContainText("Download");
+    for (const name of ["Paste", "Blur", "Download"]) {
+      await expect(
+        page.getByRole("heading", { level: 3, name, exact: true }),
+      ).toBeVisible();
+    }
     await expect(page.locator("#how-it-works")).toHaveText(
       "Blur part of an image in three steps",
     );
