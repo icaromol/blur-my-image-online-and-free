@@ -6,6 +6,10 @@ Newest first. Each decision says what was decided, why, who decided and what it 
 
 Each question carries a recommendation and the default in force, so work doesn't wait on an answer. Ícaro overrides by saying so; no reply needed to keep the default.
 
+### Q-032 — Which creative effects join the backlog?
+
+In BLU-428 Ícaro asked to study other creative effects and add them to the backlog, and said he is choosing which ones there. Until he names them, nothing is added. Recommendation: let him pick in BLU-428, then PM adds each as its own `Idea` item in `Later` with the same shape as BMI-100 to BMI-108, nothing cut and nothing promised for v1. **Default in force: no new effect item is created until he names one.** Raised 2026-11-30 (BLU-430).
+
 ### Q-001 — Localized URLs for SEO?
 
 Default in force: **detection only** (built in BMI-041). `resolveLocale()` can take a URL source in front of it later.
@@ -59,6 +63,40 @@ Recommendation: before any Docker image is published or pulled by anyone else, a
 The URL is now `https://blurmyimage.vercel.app` (200), set by Ícaro as the project's main domain on 2026-11-22, per `-aa`; the earlier `https://blur-my-image.vercel.app` answers 307 to it (PM read both with a plain `GET`). The README, the repo website field and the bug form get it only when Ícaro says (D-016). Not blocking.
 
 ## Decisions
+
+### D-056 — The deferred parts of the editor menu request stay as separate items; nothing is cut (2026-11-30)
+
+**Decision:** Ícaro named four parts of the editor menu request as separate work, and each becomes its own backlog item instead of being folded into the reorganization (BMI-153): **BMI-154** the real Pincel applicator (the stroke enters and exits and varies with mouse speed), **BMI-155** "Blur entire image" as a checkbox that applies on the next click, **BMI-156** the same three applicators on the Eraser, and **BMI-157** brush and eraser size up to the full screen width. All four are `Should`, size TBD, status `Idea` in `Later`, to be groomed before they become `Ready`.
+**Why:** he asked for each of them, so they are real requested work, not ideas to drop. Making them separate items keeps BMI-153 a single, shippable presentation change and keeps every one of these visible.
+**Nothing is cut:** every part he named is recorded. Until each ships, BMI-153 keeps today's behavior: the Pincel box is disabled with a "coming soon" hint, the "Blur entire image" button keeps working, the Eraser stays as it is, and the size maximum stays `MAX_BRUSH = 400`.
+**Decided by:** Ícaro, directly (BLU-428, 2026-11-30), relayed to PM for registration in BLU-430.
+**Affects:** new BMI-154 to BMI-157 (`Idea`, `Later`), BMI-153's criteria 4, 6 and 7, `status.md`.
+
+### D-055 — The editor menu is reorganized: two tools, a separator, an Effect section and the applicator boxes (2026-11-30)
+
+**Decision:** On his direct request in BLU-428 on 2026-11-30, the editor menu is reorganized as **BMI-153**, a `Should`, `M`, lane ui → Dev UI item, `Ready`. The "APLICAR" caption is removed and Blur and Eraser become the two top tools; a visible separator line follows them; the "EFEITO" section (Gaussian / Pixelate / Motion, angle only on Motion) sits below the separator; and inside Blur, above the intensity, three horizontal applicator boxes appear — Sólido (today's brush), Pincel (disabled with a "coming soon" hint until BMI-154) and Spray (today's spray). The intensity moves into the Blur group. The brush size control and undo/redo stay reachable, and the "Blur entire image" button keeps working until BMI-155 changes it.
+**Why:** he wants the panel to read as two clear tools with the applicators and the effect in their own places, instead of today's mixed layout across `ToolControls.vue` and `EffectControls.vue`.
+**Nothing is cut:** it is presentation only; no engine behavior changes, the export equals the preview, and every control is kept. The parts he named as separate work are BMI-154 to BMI-157 (D-056).
+**Decided by:** Ícaro, directly (BLU-428, 2026-11-30), relayed to PM for registration in BLU-430.
+**Affects:** new BMI-153 (`Ready`, lane ui → Dev UI, `Should`, `M`), BMI-154 to BMI-157 (D-056), `status.md` "Now" and the log.
+
+### D-054 — The spray tool (soft radial-gradient mask) is approved and enters current work; the softness slider is in scope now (2026-11-30)
+
+**Decision:** Ícaro approved the spray-brush plan (plan revision 2 on BLU-390) and it enters the current work as **BMI-152**, a `Should`, `M`, lane ui → Dev UI item. The spray is a third tool next to Brush and Eraser that applies the current effect through a soft radial-gradient alpha mask: full in the centre, fading to zero at the edge. It is deterministic, so the full-resolution export equals the preview. The softness slider is part of this delivery, not deferred.
+**His answers (BLU-390, 2026-11-30):** D1, approve the plan. D2, the airbrush is a soft radial-gradient mask, not random particle scatter. D3, add the adjustable softness slider now; it is in scope, not deferred.
+**Why:** he asked for a spray whose effect fades towards the edge instead of a flat, hard-edged patch, and he chose the radial gradient and the adjustable softness.
+**Nothing is cut:** every criterion of the approved plan is kept, in BMI-152. The eraser stays as it is and no new effect is added, exactly as the approved plan's non-goals say.
+**Decided by:** Ícaro, directly (BLU-390, 2026-11-30).
+**Affects:** new BMI-152 (`Ready`, lane ui → Dev UI, `Should`, `M`), `status.md` "Now" and the log.
+
+### D-053 — The editor zoom (BMI-129) moves from after v1 into the current work, on Ícaro's direct request; nothing is cut (2026-11-30)
+
+**Decision:** On his direct request in BLU-389 on 2026-11-30, the editor zoom (**BMI-129**) moves from "after v1" (D-043 point 3) into the current work now. This is exactly BMI-129; the order is the only thing that changes, and the change comes from Ícaro himself.
+**Scope he asked for:** a `+` and a `−` control next to the undo and redo arrows; the zoom must not make the image grow past the monitor, so the viewport stays fixed and the user pans with Space+drag or with scrollbars; and the keyboard scheme, given the browser's own Ctrl+wheel zoom. He also asked which keyboard commands to use. The scheme in force, which holds if he does not answer: bare keys `+`/`=`/`-`/`_`/`0`/`1` only while the canvas has focus (never Ctrl/Cmd, which the browser reserves for page zoom), a plain wheel over the canvas to zoom, and Space held to pan. A different scheme would be one adjustment round before the merge, not a cut.
+**Nothing is cut:** every existing item, criterion and control stays. D-043's "after v1" placement of BMI-129 is superseded for this item only; BMI-127 (preview) stays after v1 as D-043 left it.
+**Why:** Ícaro asked for the zoom directly; it is what he wants in the editor now, not a scope reduction or an addition.
+**Decided by:** Ícaro, directly (BLU-389, 2026-11-30).
+**Affects:** BMI-129 (`Later` / `Idea` → `Ready`; lane ui → Dev UI; `Should`), D-043 point 3 (superseded for BMI-129 only), the engineering criteria on BLU-391, `status.md` "Now" and the log.
 
 ### D-052 — A sister open-source product does the redaction; the "Blur is not redaction" section will link to it; BMI-104 stays as it is (2026-11-28)
 
