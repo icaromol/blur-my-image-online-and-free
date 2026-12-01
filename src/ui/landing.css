@@ -715,6 +715,17 @@
 }
 
 /* Use-case pages. */
+.hero .brand {
+  justify-self: start;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero .brand:hover {
+  text-decoration: underline;
+}
+
 .hero .note {
   color: var(--text-muted);
 }
