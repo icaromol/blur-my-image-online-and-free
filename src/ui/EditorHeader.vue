@@ -4,13 +4,14 @@ import LanguageSelect from "./LanguageSelect.vue";
 import ThemeSelect from "./ThemeSelect.vue";
 
 const { t } = useTranslation();
+const emit = defineEmits<{ logoClick: [event: MouseEvent] }>();
 const repository = "https://github.com/icaromol/blur-my-image-online-and-free";
 </script>
 
 <template>
   <header class="top">
     <!-- biome-ignore lint/a11y/useAnchorContent: the mark is the content; aria-label names the link. -->
-    <a class="logo" href="/" aria-label="Blur My Image" />
+    <a class="logo" href="/" aria-label="Blur My Image" @click="emit('logoClick', $event)" />
     <ThemeSelect />
     <LanguageSelect />
     <!-- biome-ignore lint/a11y/useAnchorContent: the mark is the content; aria-label names the link, because a text child would be read twice next to the tip. -->

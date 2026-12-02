@@ -111,5 +111,11 @@
   },
   "canvas": {
     "label": "Image. Paint on it with the pointer. Shortcuts while it has focus: B blur, E eraser, [ and ] brush size, + and - zoom, 0 fit, 1 actual size, and hold Space to pan."
+  },
+  "leave": {
+    "title": "Leave the editor?",
+    "description": "Your work on this image will be lost. Keep editing to stay, or leave and discard it.",
+    "stay": "Keep editing",
+    "discard": "Leave and discard"
   }
 }
