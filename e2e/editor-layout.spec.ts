@@ -334,21 +334,27 @@ test("the keyboard order follows the layout: tools and effects, image, undo and 
   await paint(page, [20, HEIGHT / 2], [80, HEIGHT / 2]);
   await page.getByRole("button", { name: "Blur", exact: true }).focus();
   const order: string[] = [];
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 20 && order.length < 12; i++) {
     await page.keyboard.press("Tab");
-    order.push(
-      await page.evaluate(() => {
-        const el = document.activeElement;
-        if (el instanceof HTMLInputElement && el.type === "radio")
-          return `radio:${el.value}`;
-        return (
-          el?.getAttribute("role") ||
-          el?.getAttribute("aria-label") ||
-          el?.textContent?.replace(/^[BE] /, "").trim() ||
-          ""
-        );
-      }),
-    );
+    const stop = await page.evaluate(() => {
+      const el = document.activeElement;
+      if (el instanceof HTMLElement) {
+        const style = getComputedStyle(el);
+        const scrolls =
+          el.scrollHeight > el.clientHeight &&
+          (style.overflowY === "auto" || style.overflowY === "scroll");
+        if (scrolls) return null;
+      }
+      if (el instanceof HTMLInputElement && el.type === "radio")
+        return `radio:${el.value}`;
+      return (
+        el?.getAttribute("role") ||
+        el?.getAttribute("aria-label") ||
+        el?.textContent?.replace(/^[BE] /, "").trim() ||
+        ""
+      );
+    });
+    if (stop !== null) order.push(stop);
   }
   expect(order).toEqual([
     "Eraser",

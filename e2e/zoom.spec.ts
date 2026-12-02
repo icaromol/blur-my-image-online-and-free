@@ -195,10 +195,19 @@ test("the wheel zooms over the canvas and Ctrl+wheel is left alone", async ({
   await page.mouse.wheel(0, -100);
   await expect(percent(page)).toHaveText("100%");
 
+  const pageWidth = () => page.evaluate(() => window.innerWidth);
+  const width = await pageWidth();
+
   await page.keyboard.down("Control");
   await page.mouse.wheel(0, 100);
   await page.keyboard.up("Control");
   await expect(percent(page)).toHaveText("100%");
+
+  // Firefox zooms the whole page on Ctrl+wheel; leaving that zoom in place makes setViewportSize hang in later tests.
+  await page.keyboard.down("Control");
+  await page.mouse.wheel(0, -100);
+  await page.keyboard.up("Control");
+  await expect.poll(pageWidth).toBe(width);
 });
 
 test("fit recomputes when the window resizes", async ({ page }) => {
