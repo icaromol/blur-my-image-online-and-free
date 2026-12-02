@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.7.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.6.0...v0.7.0) (2026-12-02)
+
+
+### Features
+
+* **ui:** add the privacy-check page and shorten the home privacy section ([#53](https://github.com/icaromol/blur-my-image-online-and-free/issues/53)) ([43e06eb](https://github.com/icaromol/blur-my-image-online-and-free/commit/43e06eb0a87a6dc0921e887e7a784371c929e70e))
+* **ui:** add thumbnails to the what-people-hide links ([#52](https://github.com/icaromol/blur-my-image-online-and-free/issues/52)) ([0970e90](https://github.com/icaromol/blur-my-image-online-and-free/commit/0970e90b21cd0af79641cab132a338c7ef34a459))
+* **ui:** add zoom to the editor with fit, 100% and Space-drag pan ([#54](https://github.com/icaromol/blur-my-image-online-and-free/issues/54)) ([9f60f03](https://github.com/icaromol/blur-my-image-online-and-free/commit/9f60f033f61c678a270c3c51628b274918eb477e))
+
+
+### Bug Fixes
+
+* **ui:** restore the brand style on the 404 page ([#47](https://github.com/icaromol/blur-my-image-online-and-free/issues/47)) ([0edc7c4](https://github.com/icaromol/blur-my-image-online-and-free/commit/0edc7c48fa640b2bec4c4a200b4e33cafcf459c0))
+* **ui:** use h3 for the how-it-works step titles ([#48](https://github.com/icaromol/blur-my-image-online-and-free/issues/48)) ([519a2d3](https://github.com/icaromol/blur-my-image-online-and-free/commit/519a2d32000385c479e30779953a87a74f96fe3e))
+
 ## [0.6.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.5.0...v0.6.0) (2026-11-30)
 
 
