@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.8.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.7.0...v0.8.0) (2026-12-02)
+
+
+### Features
+
+* **ui:** center the editor controls under the image ([f7c1e3a](https://github.com/icaromol/blur-my-image-online-and-free/commit/f7c1e3a1e471d96041dc30c2b391b16a226d9603))
+* **ui:** confirm before leaving the editor with unsaved work ([#60](https://github.com/icaromol/blur-my-image-online-and-free/issues/60)) ([e1695a1](https://github.com/icaromol/blur-my-image-online-and-free/commit/e1695a1a627fbd96ec9388d1e11f6b8eaf3de60b))
+* **ui:** link the topbar logo to the home page ([1f9b173](https://github.com/icaromol/blur-my-image-online-and-free/commit/1f9b1738e6c5c76842cce1cd02e8e95a8c4b6dd8))
+* **ui:** reorganize the editor menu with Blur/Eraser tools and applicators ([#55](https://github.com/icaromol/blur-my-image-online-and-free/issues/55)) ([9aae234](https://github.com/icaromol/blur-my-image-online-and-free/commit/9aae23467c5a9f4321180efdee7ff82794b67029))
+
 ## [0.7.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.6.0...v0.7.0) (2026-12-02)
 
 
