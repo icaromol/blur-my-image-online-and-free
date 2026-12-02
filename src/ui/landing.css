@@ -993,3 +993,40 @@
     transition: rotate 0.15s;
   }
 }
+
+/* Privacy-check page: both languages are in the HTML and the head script picks one before paint. */
+html:not([data-copy-lang="pt-BR"]) [data-copy="pt-BR"] {
+  display: none;
+}
+
+html[data-copy-lang="pt-BR"] [data-copy="en"] {
+  display: none;
+}
+
+/* Long URLs in the check copy wrap instead of running past the edge at 320 px. */
+.privacy-check .copy code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.copy .table-wrap {
+  overflow-x: auto;
+}
+
+.copy table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+.copy th,
+.copy td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--hairline);
+  text-align: start;
+  vertical-align: top;
+}
+
+.copy thead th {
+  border-bottom-color: var(--border-strong);
+}

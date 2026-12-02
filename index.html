@@ -152,19 +152,18 @@
           <div class="device">
             <div class="main">
               <h2 id="what-stays-on-your-device">What stays on your device</h2>
-              <p>Image files you open, drop or paste never leave your device. Your browser decodes, edits and exports them. There is no upload step and no server-side storage. The exported file has no EXIF metadata (camera model, timestamps and GPS coordinates are dropped) and no watermark.</p>
+              <p>Image files you open, drop or paste never leave your device. Your browser decodes, edits and exports them. There is no upload step and no server-side storage. The exported file has no EXIF metadata and no watermark.</p>
               <h3 id="the-exception-links">The exception: links</h3>
-              <blockquote><p>Links are fetched through our server. Files you open, drop or paste never leave your browser.</p></blockquote>
-              <p>For an https link, your browser first asks the image's own server for the file. If that server allows it, the image comes straight to your browser. If it refuses, or the link is http://, the image passes once through a small proxy on our server, which streams the bytes back and doesn't keep a copy of the image. To keep a file off our server, save the image and open the file. The <a href="https://github.com/icaromol/blur-my-image-online-and-free#privacy">privacy section of the README</a> has the full details.</p>
+              <p>An https link loads straight into your browser when the image's own server allows it. If it refuses, or the link is http://, the image passes once through a small proxy on our server, which doesn't keep a copy. To keep a file off our server, open the file instead. The <a href="https://github.com/icaromol/blur-my-image-online-and-free#privacy">privacy section of the README</a> has the full details.</p>
             </div>
             <div class="check">
               <h3 id="check-it-yourself">Check it yourself</h3>
               <ol>
-                <li><span>In a private window (extensions can add requests of their own), open your browser's developer tools and select the Network tab.</span></li>
-                <li><span>Clear the list. Open an image from a file, paint on it and download it.</span></li>
-                <li><span>Read the requests. None should carry your image. Look for requests that are not GET and for requests to other websites. Files from this site's own address can appear, and so can entries starting with <code>blob:</code>, which are your browser handing the finished file to your downloads.</span></li>
+                <li><span>Open a private window, then your browser's developer tools and the Network tab.</span></li>
+                <li><span>Open an image from a file, paint on it and download it.</span></li>
+                <li><span>No request should carry your image. That covers only your session.</span></li>
               </ol>
-              <p>A clean Network tab covers only what you did in that session. The page's security policy still allows requests to other https sites, so the check shows what the page did, not what it could do. The source is public on GitHub if you want to read how files are loaded and exported.</p>
+              <p><a href="/privacy-check/">The full check, step by step, with what it cannot show</a></p>
             </div>
           </div>
         </section>
