@@ -31,6 +31,12 @@ const PAGES = [
 
 const PATHS = PAGES.map((p) => p.path);
 
+const THUMBNAILS = [
+  "case-text-in-screenshot.webp",
+  "case-license-plate.webp",
+  "case-face-in-photo.webp",
+];
+
 test("robots.txt keeps crawlers off the API", async ({ request }) => {
   const response = await request.get("/robots.txt");
   expect(response.status()).toBe(200);
@@ -49,6 +55,18 @@ test("the home links the three pages from its section and its footer", async ({
   for (const path of PATHS) {
     await expect(section.locator(`a[href="${path}"]`)).toHaveCount(1);
     await expect(footer.locator(`a[href="${path}"]`)).toHaveCount(1);
+  }
+  for (const file of THUMBNAILS) {
+    const img = section.locator(`img[src="/${file}"]`);
+    await expect(img).toHaveCount(1);
+    await expect(img).toHaveAttribute("loading", "lazy");
+    await expect(img).toHaveAttribute("width", "480");
+    await expect(img).toHaveAttribute("height", "270");
+    await expect(img).toHaveAttribute("alt", /\S/);
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
   }
 });
 

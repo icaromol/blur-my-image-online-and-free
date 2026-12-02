@@ -38,6 +38,7 @@ export default defineConfig({
         "blur-license-plate/index.html",
         "blur-text-in-screenshot/index.html",
         "blur-face-in-photo/index.html",
+        "privacy-check/index.html",
       ],
     },
   },
