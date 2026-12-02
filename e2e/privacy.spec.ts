@@ -41,7 +41,11 @@ test("a local image never leaves the page and the full flow stays within the CSP
   await page.getByRole("button", { name: "Eraser" }).click();
   await paint(page, [20, 50], [150, 60]);
   await page.locator("#app").getByText("Pixelate", { exact: true }).click();
-  await page.getByRole("button", { name: "Brush" }).click();
+  await page.getByRole("button", { name: "Blur", exact: true }).click();
+  await page
+    .getByRole("radiogroup", { name: "Applicator" })
+    .getByText("Solid", { exact: true })
+    .click();
   await paint(page, [20, 20], [150, 30]);
   for (const format of ["png", "jpg", "webp"]) {
     await page.getByLabel("Format").selectOption(format);

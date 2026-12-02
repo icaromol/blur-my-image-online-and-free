@@ -3,10 +3,9 @@ import { type EffectId, effectIds } from "../engine/effect-catalog";
 import { useTranslation } from "../i18n";
 import AppIcon from "./AppIcon.vue";
 import type { Tool } from "./editor";
-import { blurEntire, effectGaussian, effectMotion, effectPixelate, toolBrush, toolEraser, toolSpray } from "./icons";
+import { effectGaussian, effectMotion, effectPixelate, toolBrush, toolEraser } from "./icons";
 
 const { t } = useTranslation();
-defineEmits<{ blurEntire: [] }>();
 
 const tool = defineModel<Tool>("tool", { required: true });
 const effect = defineModel<EffectId>("effect", { required: true });
@@ -16,35 +15,25 @@ const effectIcons: Record<EffectId, string> = { gaussian: effectGaussian, pixela
 
 <template>
   <div class="tools">
-    <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset can't take the grid layout the caption needs on a phone. -->
-    <div class="group" role="group" aria-labelledby="rail-apply">
-      <p id="rail-apply" class="caption">{{ t("toolbar.apply") }}</p>
+    <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset can't take the grid layout the group needs on a phone. -->
+    <div class="group tools-group" role="group" :aria-label="t('toolbar.tools')">
       <div class="tool-cards">
-        <button type="button" class="tool-card" :aria-pressed="tool === 'brush'" :aria-label="t('toolbar.brush')" aria-keyshortcuts="B" :data-tip="t('toolbar.brushTitle', { key: 'B' })" @click="tool = 'brush'">
+        <button type="button" class="tool-card" :aria-pressed="tool === 'blur'" :aria-label="t('toolbar.blur')" aria-keyshortcuts="B" :data-tip="t('toolbar.blurTitle', { key: 'B' })" @click="tool = 'blur'">
           <kbd data-key="B" aria-hidden="true" />
           <AppIcon :icon="toolBrush" />
-          {{ t("toolbar.brush") }}
-        </button>
-        <button type="button" class="tool-card" :aria-pressed="tool === 'spray'" :aria-label="t('toolbar.spray')" aria-keyshortcuts="S" :data-tip="t('toolbar.sprayTitle', { key: 'S' })" @click="tool = 'spray'">
-          <kbd data-key="S" aria-hidden="true" />
-          <AppIcon :icon="toolSpray" />
-          {{ t("toolbar.spray") }}
+          {{ t("toolbar.blur") }}
         </button>
         <button type="button" class="tool-card" :aria-pressed="tool === 'eraser'" :aria-label="t('toolbar.eraser')" aria-keyshortcuts="E" :data-tip="t('toolbar.eraserTitle', { key: 'E' })" @click="tool = 'eraser'">
           <kbd data-key="E" aria-hidden="true" />
           <AppIcon :icon="toolEraser" />
           {{ t("toolbar.eraser") }}
         </button>
-        <button type="button" class="tool-card" :aria-label="t('toolbar.blurEntire')" :data-tip="t('toolbar.blurEntire')" @click="$emit('blurEntire')">
-          <AppIcon :icon="blurEntire" />
-          {{ t("toolbar.blurEntireShort") }}
-        </button>
       </div>
     </div>
 
     <div class="group" role="radiogroup" aria-labelledby="rail-effect">
       <p id="rail-effect" class="caption">{{ t("toolbar.effect") }}</p>
-      <div class="tool-cards">
+      <div class="tool-cards effect-cards">
         <label v-for="id in effectIds" :key="id" class="tool-card" :class="{ selected: effect === id }">
           <input v-model="effect" type="radio" name="effect" :value="id" />
           <AppIcon :icon="effectIcons[id]" />
@@ -184,6 +173,10 @@ kbd {
     gap: 8px;
   }
 
+  .tools-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .group + .group {
     padding-top: 12px;
   }
@@ -193,8 +186,12 @@ kbd {
     text-align: left;
   }
 
-  .tool-cards {
-    grid-template-columns: repeat(4, 1fr);
+  .tools-group .tool-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .effect-cards {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .tool-card {

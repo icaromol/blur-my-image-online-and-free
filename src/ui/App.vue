@@ -64,10 +64,13 @@ function onPaste(event: ClipboardEvent) {
 
 function runCommand(command: Command) {
   switch (command) {
-    case "brush":
+    case "solid":
     case "spray":
+      tool.value = "blur";
+      editor.applicator.value = command;
+      break;
     case "eraser":
-      tool.value = command;
+      tool.value = "eraser";
       break;
     case "smaller":
       editor.resizeBrush(0.8);

@@ -35,7 +35,10 @@ test.beforeEach(async ({ page }) => {
   await openImage(page, "checker");
   await setIntensity(page, 100);
   await page.getByRole("slider", { name: "Brush size" }).fill("40");
-  await page.getByRole("button", { name: "Spray" }).click();
+  await page
+    .getByRole("radiogroup", { name: "Applicator" })
+    .getByText("Spray", { exact: true })
+    .click();
 });
 
 test("spray blurs only where you paint", async ({ page }) => {
@@ -130,25 +133,22 @@ test("changing softness after a stroke leaves the painted stroke unchanged", asy
 });
 
 test("S selects Spray while the image has focus", async ({ page }) => {
-  await page.getByRole("button", { name: "Brush" }).click();
+  await page
+    .getByRole("radiogroup", { name: "Applicator" })
+    .getByText("Solid", { exact: true })
+    .click();
   await editorCanvas(page).focus();
   await page.keyboard.press("s");
-  await expect(page.getByRole("button", { name: "Spray" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(page.getByRole("radio", { name: "Spray" })).toBeChecked();
 });
 
 test("S does nothing while focus is outside the image", async ({ page }) => {
-  await page.getByRole("button", { name: "Brush" }).click();
+  await page
+    .getByRole("radiogroup", { name: "Applicator" })
+    .getByText("Solid", { exact: true })
+    .click();
   await page.getByRole("button", { name: "Blur entire image" }).focus();
   await page.keyboard.press("s");
-  await expect(page.getByRole("button", { name: "Brush" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await expect(page.getByRole("button", { name: "Spray" })).toHaveAttribute(
-    "aria-pressed",
-    "false",
-  );
+  await expect(page.getByRole("radio", { name: "Solid" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Spray" })).not.toBeChecked();
 });
