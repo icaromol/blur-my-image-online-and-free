@@ -51,6 +51,16 @@
     "redo": "Refazer",
     "redoTitle": "Refazer ({shortcut})"
   },
+  "zoom": {
+    "label": "Zoom",
+    "in": "Aumentar zoom",
+    "out": "Diminuir zoom",
+    "percent": "{value}%",
+    "fit": "Ajustar",
+    "fitLabel": "Ajustar à tela",
+    "actual": "100%",
+    "actualLabel": "100% (tamanho real)"
+  },
   "effects": {
     "gaussian": {
       "label": "Gaussiano"
@@ -99,6 +109,6 @@
     "unknown": "Algo deu errado. Tente de novo."
   },
   "canvas": {
-    "label": "Imagem. Pinte sobre ela com o mouse ou o dedo. Com a imagem em foco, use B para o pincel, E para a borracha e [ e ] para mudar o tamanho do pincel."
+    "label": "Imagem. Pinte sobre ela com o mouse ou o dedo. Com a imagem em foco, use B para o pincel, S para o spray, E para a borracha, [ e ] para o tamanho do pincel, + e - para o zoom, 0 para ajustar e 1 para o tamanho real, e segure Espaço para mover."
   }
 }

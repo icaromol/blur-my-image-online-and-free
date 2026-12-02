@@ -1,4 +1,4 @@
-import { computed, reactive, ref, shallowRef } from "vue";
+import { computed, reactive, ref, shallowRef, watch } from "vue";
 import type { EffectSettings } from "../engine/effect-catalog";
 import {
   History,
@@ -17,6 +17,15 @@ import {
 import type { ImageSize } from "../image-size";
 import { decodeImage } from "../input/decode";
 import { fetchImage } from "../input/url";
+import {
+  atMaxZoom,
+  atMinZoom,
+  fitZoom,
+  zoomIn as nextZoomIn,
+  zoomOut as nextZoomOut,
+  wheelZoom as wheelNextZoom,
+  zoomPercent,
+} from "./zoom";
 
 export type Tool = "brush" | "spray" | "eraser";
 
@@ -56,6 +65,18 @@ export function useEditor() {
   const loading = ref(false);
   const error = ref("");
   const notice = ref<DownscaleNotice | null>(null);
+
+  const imageSize = reactive<ImageSize>({ width: 0, height: 0 });
+  const viewportSize = reactive<ImageSize>({ width: 0, height: 0 });
+  const zoom = ref(1);
+  const fitting = ref(true);
+  const fitScale = computed(() => fitZoom(imageSize, viewportSize));
+  watch(fitScale, (scale) => {
+    if (fitting.value) zoom.value = scale;
+  });
+  const zoomPercentValue = computed(() => zoomPercent(zoom.value));
+  const canZoomIn = computed(() => !atMaxZoom(zoom.value));
+  const canZoomOut = computed(() => !atMinZoom(zoom.value));
 
   const canUndo = computed(() => revision.value >= 0 && history.canUndo);
   const canRedo = computed(() => revision.value >= 0 && history.canRedo);
@@ -130,6 +151,10 @@ export function useEditor() {
         return;
       }
       instance.setImage(bitmap);
+      imageSize.width = bitmap.width;
+      imageSize.height = bitmap.height;
+      fitting.value = true;
+      zoom.value = fitScale.value;
       notice.value = originalSize
         ? {
             original: originalSize,
@@ -223,6 +248,36 @@ export function useEditor() {
     );
   }
 
+  function setViewport(size: ImageSize): void {
+    viewportSize.width = size.width;
+    viewportSize.height = size.height;
+  }
+
+  function zoomIn(): void {
+    fitting.value = false;
+    zoom.value = nextZoomIn(zoom.value);
+  }
+
+  function zoomOut(): void {
+    fitting.value = false;
+    zoom.value = nextZoomOut(zoom.value);
+  }
+
+  function fitToScreen(): void {
+    fitting.value = true;
+    zoom.value = fitScale.value;
+  }
+
+  function actualSize(): void {
+    fitting.value = false;
+    zoom.value = 1;
+  }
+
+  function wheelZoom(deltaY: number): void {
+    fitting.value = false;
+    zoom.value = wheelNextZoom(zoom.value, deltaY);
+  }
+
   async function download(): Promise<void> {
     const instance = renderer.value;
     if (!instance || !hasImage.value) return;
@@ -261,6 +316,11 @@ export function useEditor() {
     loading,
     error,
     notice,
+    imageSize,
+    zoom,
+    zoomPercent: zoomPercentValue,
+    canZoomIn,
+    canZoomOut,
     canUndo,
     canRedo,
     start,
@@ -274,6 +334,12 @@ export function useEditor() {
     undo,
     redo,
     resizeBrush,
+    setViewport,
+    zoomIn,
+    zoomOut,
+    fitToScreen,
+    actualSize,
+    wheelZoom,
     download,
   };
 }

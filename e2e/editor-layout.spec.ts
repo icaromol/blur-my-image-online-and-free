@@ -307,14 +307,14 @@ for (const [locale, names] of [
   });
 }
 
-test("the keyboard order follows the layout: tools and effects, image, undo and redo, then the panel", async ({
+test("the keyboard order follows the layout: tools and effects, image, undo and redo, the zoom, then the panel", async ({
   page,
 }) => {
   await openImage(page, "edge");
   await paint(page, [20, HEIGHT / 2], [80, HEIGHT / 2]);
   await page.getByRole("button", { name: "Brush" }).focus();
   const order: string[] = [];
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 11; i++) {
     await page.keyboard.press("Tab");
     order.push(
       await page.evaluate(() => {
@@ -337,6 +337,10 @@ test("the keyboard order follows the layout: tools and effects, image, undo and 
     "radio:gaussian",
     "application",
     "Undo",
+    "Zoom out",
+    "Zoom in",
+    "Fit to screen",
+    "100% (actual size)",
     "",
   ]);
 });

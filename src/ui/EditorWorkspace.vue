@@ -9,12 +9,13 @@ import { brushSize as brushSizeIcon, effectGaussian, redo, undo } from "./icons"
 import SliderCard from "./SliderCard.vue";
 import type { CanvasCommand, Command } from "./shortcuts";
 import ToolRail from "./ToolRail.vue";
+import ZoomControls from "./ZoomControls.vue";
 
 const props = defineProps<{ editor: Editor; canvas: HTMLCanvasElement }>();
 defineEmits<{ command: [command: Command | CanvasCommand] }>();
 
 const { t, n } = useTranslation();
-const { settings, tool, brushSize, softness, format, canUndo, canRedo } = props.editor;
+const { settings, tool, brushSize, softness, format, canUndo, canRedo, imageSize, zoom } = props.editor;
 </script>
 
 <template>
@@ -29,10 +30,14 @@ const { settings, tool, brushSize, softness, format, canUndo, canRedo } = props.
         <EditorCanvas
           :canvas="canvas"
           :brush-size="brushSize"
+          :zoom="zoom"
+          :image-size="imageSize"
           @stroke-start="editor.beginStroke"
           @stroke-move="editor.extendStroke"
           @stroke-end="editor.endStroke"
           @command="$emit('command', $event)"
+          @viewport="editor.setViewport"
+          @zoom-wheel="editor.wheelZoom"
         />
         <div class="bar">
           <div class="history">
@@ -43,6 +48,7 @@ const { settings, tool, brushSize, softness, format, canUndo, canRedo } = props.
               <AppIcon :icon="redo" />
             </button>
           </div>
+          <ZoomControls :editor="editor" />
         </div>
       </div>
     </div>
@@ -117,14 +123,16 @@ const { settings, tool, brushSize, softness, format, canUndo, canRedo } = props.
 .frame {
   display: grid;
   gap: 12px;
-  justify-self: center;
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
 }
 
-/* Undo and redo sit at the left of the bar. The centre and the right end stay empty for the preview toggle (BMI-127) and the zoom (BMI-129), both after v1. */
+/* Undo, redo and the zoom sit at the left of the bar. The centre and the right end stay empty for the preview toggle (BMI-127). */
 .bar {
   display: flex;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .history {

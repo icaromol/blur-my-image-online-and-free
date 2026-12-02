@@ -55,9 +55,20 @@ describe("canvasCommandFor", () => {
     expect(canvasCommandFor(key("]"))).toBe("larger");
   });
 
+  it("maps the zoom keys, including the shifted variants", () => {
+    expect(canvasCommandFor(key("+", { shiftKey: true }))).toBe("zoomIn");
+    expect(canvasCommandFor(key("="))).toBe("zoomIn");
+    expect(canvasCommandFor(key("-"))).toBe("zoomOut");
+    expect(canvasCommandFor(key("_", { shiftKey: true }))).toBe("zoomOut");
+    expect(canvasCommandFor(key("0"))).toBe("fit");
+    expect(canvasCommandFor(key("1"))).toBe("actual");
+  });
+
   it("ignores modified keys and unrelated keys", () => {
     expect(canvasCommandFor(key("b", { ctrlKey: true }))).toBeNull();
     expect(canvasCommandFor(key("b", { altKey: true }))).toBeNull();
+    expect(canvasCommandFor(key("+", { ctrlKey: true }))).toBeNull();
+    expect(canvasCommandFor(key("B", { shiftKey: true }))).toBeNull();
     expect(canvasCommandFor(key("x"))).toBeNull();
   });
 });
