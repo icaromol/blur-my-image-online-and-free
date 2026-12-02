@@ -81,6 +81,18 @@ function runCommand(command: Command) {
     case "redo":
       editor.redo();
       break;
+    case "zoomIn":
+      editor.zoomIn();
+      break;
+    case "zoomOut":
+      editor.zoomOut();
+      break;
+    case "fit":
+      editor.fitToScreen();
+      break;
+    case "actual":
+      editor.actualSize();
+      break;
   }
 }
 

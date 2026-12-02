@@ -81,10 +81,10 @@ Measured in CI by size-limit on the brotli size of the build output (`pnpm size`
 
 | Budget | Limit |
 | --- | --- |
-| Initial JavaScript | 50 kB |
-| All JavaScript except the WebP encoder | 199 kB |
+| Initial JavaScript | 51 kB |
+| All JavaScript except the WebP encoder | 201 kB |
 
-The first budget (35 kB) was measured before i18n existed. Vue's runtime is about 26 kB brotli and vue-i18n's runtime about 16 kB, so no initial bundle with both fits in 35 kB; petite-vue-i18n would still land near 38 kB. Precompiling the messages took the initial bundle from 47 to 43 kB. On 2026-11-24 Ícaro raised the limits from 45 and 195 kB to 50 and 199 kB for the editor's layout (BMI-098: the icon set, the tool rail and the editor's top row), which measured 47.15 kB initial and 196.51 kB total with every control kept. The lazy chunk was measured twice: no gain the first time (46.73 vs 46.67), and with the top row 47.45 vs 49.22, still over 45 and with a total near 202 kB; Ícaro chose the simple build (D-047). The limits sit about 2.5 to 3 kB above the measured sizes, so any growth is a decision, not drift.
+The first budget (35 kB) was measured before i18n existed. Vue's runtime is about 26 kB brotli and vue-i18n's runtime about 16 kB, so no initial bundle with both fits in 35 kB; petite-vue-i18n would still land near 38 kB. Precompiling the messages took the initial bundle from 47 to 43 kB. On 2026-11-24 Ícaro raised the limits from 45 and 195 kB to 50 and 199 kB for the editor's layout (BMI-098: the icon set, the tool rail and the editor's top row), which measured 47.15 kB initial and 196.51 kB total with every control kept. The lazy chunk was measured twice: no gain the first time (46.73 vs 46.67), and with the top row 47.45 vs 49.22, still over 45 and with a total near 202 kB; Ícaro chose the simple build (D-047). On 2026-12-02 Ícaro raised the limits from 50 and 199 kB to 51 and 201 kB for the editor zoom (BMI-129: the `+`/`−` controls, the percentage, fit and 100%, and the fixed scroll viewport), which measured 50.15 kB initial and 200.25 kB total with every control kept. The limits sit about 0.8 to 1 kB above the measured sizes, so any growth is a decision, not drift.
 
 How the budget stays reachable:
 

@@ -1,5 +1,14 @@
 export type GlobalCommand = "undo" | "redo";
-export type CanvasCommand = "brush" | "spray" | "eraser" | "smaller" | "larger";
+export type CanvasCommand =
+  | "brush"
+  | "spray"
+  | "eraser"
+  | "smaller"
+  | "larger"
+  | "zoomIn"
+  | "zoomOut"
+  | "fit"
+  | "actual";
 export type Command = GlobalCommand | CanvasCommand;
 
 type Key = Pick<
@@ -43,8 +52,20 @@ export function globalCommandFor(event: Key): GlobalCommand | null {
 // Single-key shortcuts (Photoshop's keys) are only read while the image has focus, so they
 // never fire for screen reader or speech input users elsewhere on the page (WCAG 2.1.4).
 export function canvasCommandFor(event: Key): CanvasCommand | null {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
-    return null;
+  if (event.ctrlKey || event.metaKey || event.altKey) return null;
+  switch (event.key) {
+    case "+":
+    case "=":
+      return "zoomIn";
+    case "-":
+    case "_":
+      return "zoomOut";
+    case "0":
+      return "fit";
+    case "1":
+      return "actual";
+  }
+  if (event.shiftKey) return null;
   switch (event.key.toLowerCase()) {
     case "b":
       return "brush";
