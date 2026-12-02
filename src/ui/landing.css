@@ -499,6 +499,13 @@
   background: #fff;
 }
 
+.ways.cases img {
+  display: block;
+  width: clamp(6rem, 30vw, 7.5rem);
+  height: auto;
+  border: 1px solid var(--hairline);
+}
+
 .effects dl {
   display: grid;
   gap: var(--space-1) 0;
@@ -843,6 +850,10 @@
     align-items: start;
   }
 
+  .ways.cases li {
+    grid-template-columns: auto minmax(0, 16rem) 1fr;
+  }
+
   .effects {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -910,6 +921,10 @@
   .ways li {
     grid-template-columns: calc(var(--block) * 9) minmax(0, 5fr) minmax(0, 7fr);
     column-gap: var(--space-5);
+  }
+
+  .ways.cases li {
+    grid-template-columns: auto minmax(0, 5fr) minmax(0, 7fr);
   }
 
   .ways h3 {
