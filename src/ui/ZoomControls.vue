@@ -12,7 +12,7 @@ const { zoomPercent, canZoomIn, canZoomOut } = props.editor;
 <template>
   <!-- biome-ignore lint/a11y/useSemanticElements: a fieldset can't take the inline layout the bar needs. -->
   <div class="zoom" role="group" :aria-label="t('zoom.label')">
-    <div class="stepper">
+    <div class="zoom-stepper">
       <button type="button" class="icon-button" :disabled="!canZoomOut" :aria-label="t('zoom.out')" @click="editor.zoomOut">
         <AppIcon :icon="zoomOutIcon" />
       </button>
@@ -39,7 +39,7 @@ const { zoomPercent, canZoomIn, canZoomOut } = props.editor;
   flex-wrap: wrap;
 }
 
-.stepper {
+.zoom-stepper {
   display: inline-flex;
   align-items: center;
   gap: 2px;

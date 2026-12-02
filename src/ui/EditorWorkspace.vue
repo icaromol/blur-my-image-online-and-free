@@ -132,10 +132,10 @@ const { settings, tool, applicator, brushSize, softness, format, canUndo, canRed
   min-width: 0;
 }
 
-/* Undo, redo and the zoom sit at the left of the bar. The centre and the right end stay empty for the preview toggle (BMI-127). */
 .bar {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
 }
