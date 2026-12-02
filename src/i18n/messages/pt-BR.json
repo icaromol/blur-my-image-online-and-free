@@ -111,5 +111,11 @@
   },
   "canvas": {
     "label": "Imagem. Pinte sobre ela com o mouse ou o dedo. Com a imagem em foco, use B para o desfoque, E para a borracha, [ e ] para mudar o tamanho do pincel, + e - para o zoom, 0 para ajustar e 1 para o tamanho real, e segure Espaço para mover."
+  },
+  "leave": {
+    "title": "Sair do editor?",
+    "description": "O seu trabalho nesta imagem será perdido. Continue editando para ficar, ou saia e descarte.",
+    "stay": "Continuar editando",
+    "discard": "Sair e descartar"
   }
 }

@@ -7,6 +7,7 @@ import EditorMessages from "./EditorMessages.vue";
 import EditorWorkspace from "./EditorWorkspace.vue";
 import { useEditor } from "./editor";
 import ImageInput from "./ImageInput.vue";
+import LeaveConfirmDialog from "./LeaveConfirmDialog.vue";
 import { type Command, globalCommandFor } from "./shortcuts";
 
 const { t, locale } = useTranslation();
@@ -16,6 +17,8 @@ const { tool, hasImage, loading, error, notice } = editor;
 const canvas = shallowRef<HTMLCanvasElement | null>(null);
 const root = useTemplateRef<HTMLElement>("root");
 const dragging = ref(false);
+const leaveOpen = ref(false);
+const logo = ref<HTMLAnchorElement | null>(null);
 const errorText = computed(() => (error.value ? t(errorKey(error.value)) : ""));
 let dragDepth = 0;
 
@@ -36,6 +39,22 @@ async function reveal() {
 }
 
 let opening = 0;
+
+function onLogoClick(event: MouseEvent) {
+  if (!hasImage.value || !editor.canUndo.value) return;
+  event.preventDefault();
+  logo.value = event.currentTarget instanceof HTMLAnchorElement ? event.currentTarget : null;
+  leaveOpen.value = true;
+}
+
+function stayEditing() {
+  leaveOpen.value = false;
+  void nextTick().then(() => logo.value?.focus());
+}
+
+function leaveEditor() {
+  window.location.assign("/");
+}
 
 async function openFile(file: File) {
   const op = ++opening;
@@ -169,7 +188,7 @@ onBeforeUnmount(() => {
   <div ref="root" class="layout" :class="{ editing: hasImage }" :lang="locale">
     <!-- On the page the header sits above the hero, outside the app's column; with an image open it joins the editor. -->
     <Teleport to="#topbar" :disabled="hasImage">
-      <EditorHeader :lang="locale" />
+      <EditorHeader :lang="locale" @logo-click="onLogoClick" />
     </Teleport>
 
     <ImageInput v-if="!hasImage" :compact="false" :loading="loading" @file="openFile" @url="openUrl" @invalid="error = $event" />
@@ -184,6 +203,8 @@ onBeforeUnmount(() => {
         <ImageInput compact :loading="loading" @file="openFile" @url="openUrl" @invalid="error = $event" />
       </template>
     </EditorWorkspace>
+
+    <LeaveConfirmDialog v-if="leaveOpen" @stay="stayEditing" @leave="leaveEditor" />
 
     <p v-if="hostedAnalytics" class="privacy-line">{{ t("app.privacy") }}</p>
 
