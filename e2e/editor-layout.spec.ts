@@ -51,7 +51,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-const applyGroup = (page: Page) => page.getByRole("group", { name: "Apply" });
+const toolGroup = (page: Page) => page.getByRole("group", { name: "Tools" });
 const effectGroup = (page: Page) =>
   page.getByRole("radiogroup", { name: "Effect" });
 
@@ -59,24 +59,24 @@ test("the rail picks one tool at a time and keeps the selection in the accent", 
   page,
 }) => {
   await openImage(page, "edge");
-  const rail = applyGroup(page);
-  const brush = rail.getByRole("button", { name: "Brush" });
+  const rail = toolGroup(page);
+  const blur = rail.getByRole("button", { name: "Blur", exact: true });
   const eraser = rail.getByRole("button", { name: "Eraser" });
-  await expect(brush).toHaveAttribute("aria-pressed", "true");
+  await expect(blur).toHaveAttribute("aria-pressed", "true");
   await expect(eraser).toHaveAttribute("aria-pressed", "false");
-  const accent = await brush.evaluate(
+  const accent = await blur.evaluate(
     (el) => getComputedStyle(el).borderTopColor,
   );
   expect(accent).not.toBe("rgba(0, 0, 0, 0)");
 
   await eraser.click();
   await expect(eraser).toHaveAttribute("aria-pressed", "true");
-  await expect(brush).toHaveAttribute("aria-pressed", "false");
+  await expect(blur).toHaveAttribute("aria-pressed", "false");
   expect(
     await eraser.evaluate((el) => getComputedStyle(el).borderTopColor),
   ).toBe(accent);
 
-  await rail.getByRole("button", { name: "Blur entire image" }).click();
+  await page.getByRole("button", { name: "Blur entire image" }).click();
   await expect(eraser).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -92,7 +92,7 @@ test("the effects sit in the rail: one effect is selected next to the tool", asy
     effects.getByRole("radio", { name: "Gaussian" }),
   ).not.toBeChecked();
   await expect(
-    applyGroup(page).getByRole("button", { name: "Brush" }),
+    toolGroup(page).getByRole("button", { name: "Blur", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("slider", { name: "Angle" })).toHaveCount(0);
   await effects.getByText("Motion", { exact: true }).click();
@@ -101,13 +101,10 @@ test("the effects sit in the rail: one effect is selected next to the tool", asy
 
 test("every rail card shows an icon with its label", async ({ page }) => {
   await openImage(page, "edge");
-  const cards = applyGroup(page).getByRole("button");
-  await expect(cards).toHaveCount(4);
-  await expect(cards.nth(0)).toHaveAccessibleName(/^Brush$/);
-  await expect(cards.nth(1)).toHaveAccessibleName(/^Spray$/);
-  await expect(cards.nth(2)).toHaveAccessibleName(/^Eraser$/);
-  await expect(cards.nth(3)).toHaveAccessibleName(/^Blur entire image$/);
-  await expect(cards.nth(3)).toHaveText("Entire image");
+  const cards = toolGroup(page).getByRole("button");
+  await expect(cards).toHaveCount(2);
+  await expect(cards.nth(0)).toHaveAccessibleName(/^Blur$/);
+  await expect(cards.nth(1)).toHaveAccessibleName(/^Eraser$/);
   for (const card of await cards.all()) {
     await expect(card.locator("svg")).toHaveCount(1);
     await expect(card).not.toHaveText("");
@@ -116,6 +113,29 @@ test("every rail card shows an icon with its label", async ({ page }) => {
     await expect(label.locator("svg")).toHaveCount(1);
     await expect(label).not.toHaveText("");
   }
+});
+
+test("the applicators sit in Blur, above the intensity", async ({ page }) => {
+  await openImage(page, "edge");
+  const applicators = page.getByRole("radiogroup", { name: "Applicator" });
+  await expect(applicators.getByRole("radio")).toHaveCount(3);
+  await expect(applicators.getByRole("radio", { name: "Solid" })).toBeChecked();
+  await expect(
+    applicators.getByRole("radio", { name: "Brush" }),
+  ).not.toBeChecked();
+  await expect(
+    applicators.getByRole("radio", { name: "Spray" }),
+  ).not.toBeChecked();
+  await expect(applicators.getByRole("radio", { name: "Brush" })).toBeEnabled();
+  const applicatorBox = await box(applicators);
+  const intensity = await box(page.getByRole("slider", { name: "Intensity" }));
+  expect(intensity.y).toBeGreaterThan(applicatorBox.y);
+
+  await applicators.getByText("Brush", { exact: true }).click();
+  await expect(applicators.getByRole("radio", { name: "Brush" })).toBeChecked();
+
+  await page.getByRole("button", { name: "Eraser" }).click();
+  await expect(applicators).toHaveCount(0);
 });
 
 for (const [locale, names] of [
@@ -128,7 +148,7 @@ for (const [locale, names] of [
       github: "Blur My Image on GitHub",
       theme: "Theme",
       language: "Language",
-      entire: "Blur entire image",
+      eraser: "Eraser",
     },
   ],
   [
@@ -140,7 +160,7 @@ for (const [locale, names] of [
       github: "Blur My Image no GitHub",
       theme: "Tema",
       language: "Idioma",
-      entire: "Desfocar a imagem inteira",
+      eraser: "Borracha",
     },
   ],
 ] as const) {
@@ -280,7 +300,7 @@ for (const [locale, names] of [
     }) => {
       await page.setViewportSize(layouts.desktop);
       await openAnyLocale(page);
-      const card = page.getByRole("button", { name: names.entire });
+      const card = page.getByRole("button", { name: names.eraser });
       await card.hover();
       await expect.poll(async () => (await tooltipOf(card)).opacity).toBe("1");
       const edges = await tooltipEdges(card);
@@ -294,7 +314,7 @@ for (const [locale, names] of [
       }) => {
         await page.setViewportSize({ width, height: 844 });
         await openAnyLocale(page);
-        const card = page.getByRole("button", { name: names.entire });
+        const card = page.getByRole("button", { name: names.eraser });
         await card.focus();
         await expect
           .poll(async () => (await tooltipOf(card)).opacity)
@@ -312,9 +332,9 @@ test("the keyboard order follows the layout: tools and effects, image, undo and 
 }) => {
   await openImage(page, "edge");
   await paint(page, [20, HEIGHT / 2], [80, HEIGHT / 2]);
-  await page.getByRole("button", { name: "Brush" }).focus();
+  await page.getByRole("button", { name: "Blur", exact: true }).focus();
   const order: string[] = [];
-  for (let i = 0; i < 11; i++) {
+  for (let i = 0; i < 12; i++) {
     await page.keyboard.press("Tab");
     order.push(
       await page.evaluate(() => {
@@ -331,9 +351,7 @@ test("the keyboard order follows the layout: tools and effects, image, undo and 
     );
   }
   expect(order).toEqual([
-    "Spray",
     "Eraser",
-    "Blur entire image",
     "radio:gaussian",
     "application",
     "Undo",
@@ -341,6 +359,9 @@ test("the keyboard order follows the layout: tools and effects, image, undo and 
     "Zoom in",
     "Fit to screen",
     "100% (actual size)",
+    "radio:solid",
+    "",
+    "Blur entire image",
     "",
   ]);
 });
@@ -383,7 +404,7 @@ for (const [name, size] of Object.entries(layouts)) {
       page,
     }) => {
       await openImage(page, "edge");
-      const apply = await box(applyGroup(page));
+      const apply = await box(toolGroup(page));
       const effects = await box(effectGroup(page));
       const canvas = await box(page.locator("canvas"));
       const undo = await box(page.getByRole("button", { name: "Undo" }));
@@ -467,7 +488,7 @@ for (const [name, size] of Object.entries(layouts)) {
         page,
       }) => {
         await openImage(page, "edge");
-        const before = await box(applyGroup(page));
+        const before = await box(toolGroup(page));
         await show(page);
 
         const message = locate(page);
@@ -480,7 +501,7 @@ for (const [name, size] of Object.entries(layouts)) {
         expect(rect.y + rect.height).toBeLessThanOrEqual(canvas.y);
         expect(rect.x).toBeLessThan(area.x + 32);
         expect(rect.x + rect.width).toBeGreaterThan(area.x + area.width - 32);
-        expect(await box(applyGroup(page))).toEqual(before);
+        expect(await box(toolGroup(page))).toEqual(before);
       });
     }
   });

@@ -1,6 +1,6 @@
 export type GlobalCommand = "undo" | "redo";
 export type CanvasCommand =
-  | "brush"
+  | "solid"
   | "spray"
   | "eraser"
   | "smaller"
@@ -68,7 +68,7 @@ export function canvasCommandFor(event: Key): CanvasCommand | null {
   if (event.shiftKey) return null;
   switch (event.key.toLowerCase()) {
     case "b":
-      return "brush";
+      return "solid";
     case "s":
       return "spray";
     case "e":

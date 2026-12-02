@@ -31,15 +31,16 @@
     "effect": "Effect",
     "intensity": "Intensity",
     "angle": "Angle",
-    "apply": "Apply",
-    "blurEntireShort": "Entire image",
-    "blurEntire": "Blur entire image",
-    "brush": "Brush",
-    "brushTitle": "Brush ({key})",
-    "spray": "Spray",
-    "sprayTitle": "Spray ({key})",
+    "tools": "Tools",
+    "blur": "Blur",
+    "blurTitle": "Blur ({key})",
     "eraser": "Eraser",
     "eraserTitle": "Eraser ({key})",
+    "applicator": "Applicator",
+    "solid": "Solid",
+    "brush": "Brush",
+    "spray": "Spray",
+    "blurEntire": "Blur entire image",
     "brushSize": "Brush size",
     "brushSizeValue": "{size} px",
     "brushSizeTitle": "Smaller {smaller} / larger {larger}",
@@ -109,6 +110,6 @@
     "unknown": "Something went wrong. Try again."
   },
   "canvas": {
-    "label": "Image. Paint on it with the pointer. Shortcuts while it has focus: B brush, S spray, E eraser, [ and ] brush size, + and - zoom, 0 fit, 1 actual size, and hold Space to pan."
+    "label": "Image. Paint on it with the pointer. Shortcuts while it has focus: B blur, E eraser, [ and ] brush size, + and - zoom, 0 fit, 1 actual size, and hold Space to pan."
   }
 }

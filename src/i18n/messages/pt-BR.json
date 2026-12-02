@@ -31,15 +31,16 @@
     "effect": "Efeito",
     "intensity": "Intensidade",
     "angle": "Ângulo",
-    "apply": "Aplicar",
-    "blurEntireShort": "Imagem inteira",
-    "blurEntire": "Desfocar a imagem inteira",
-    "brush": "Pincel",
-    "brushTitle": "Pincel ({key})",
-    "spray": "Spray",
-    "sprayTitle": "Spray ({key})",
+    "tools": "Ferramentas",
+    "blur": "Desfoque",
+    "blurTitle": "Desfoque ({key})",
     "eraser": "Borracha",
     "eraserTitle": "Borracha ({key})",
+    "applicator": "Aplicador",
+    "solid": "Sólido",
+    "brush": "Pincel",
+    "spray": "Spray",
+    "blurEntire": "Desfocar a imagem inteira",
     "brushSize": "Tamanho do pincel",
     "brushSizeValue": "{size} px",
     "brushSizeTitle": "Menor {smaller} / maior {larger}",
@@ -109,6 +110,6 @@
     "unknown": "Algo deu errado. Tente de novo."
   },
   "canvas": {
-    "label": "Imagem. Pinte sobre ela com o mouse ou o dedo. Com a imagem em foco, use B para o pincel, S para o spray, E para a borracha, [ e ] para o tamanho do pincel, + e - para o zoom, 0 para ajustar e 1 para o tamanho real, e segure Espaço para mover."
+    "label": "Imagem. Pinte sobre ela com o mouse ou o dedo. Com a imagem em foco, use B para o desfoque, E para a borracha, [ e ] para mudar o tamanho do pincel, + e - para o zoom, 0 para ajustar e 1 para o tamanho real, e segure Espaço para mover."
   }
 }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useTranslation } from "../i18n";
 import AppIcon from "./AppIcon.vue";
+import ApplicatorControls from "./ApplicatorControls.vue";
 import EditorCanvas from "./EditorCanvas.vue";
 import EffectSettings from "./EffectSettings.vue";
 import ExportControls from "./ExportControls.vue";
@@ -15,13 +16,13 @@ const props = defineProps<{ editor: Editor; canvas: HTMLCanvasElement }>();
 defineEmits<{ command: [command: Command | CanvasCommand] }>();
 
 const { t, n } = useTranslation();
-const { settings, tool, brushSize, softness, format, canUndo, canRedo, imageSize, zoom } = props.editor;
+const { settings, tool, applicator, brushSize, softness, format, canUndo, canRedo, imageSize, zoom } = props.editor;
 </script>
 
 <template>
   <div class="workspace">
     <div class="rail">
-      <ToolRail v-model:tool="tool" v-model:effect="settings.effect" @blur-entire="editor.blurEntireImage" />
+      <ToolRail v-model:tool="tool" v-model:effect="settings.effect" />
     </div>
 
     <div class="stage">
@@ -55,7 +56,11 @@ const { settings, tool, brushSize, softness, format, canUndo, canRedo, imageSize
 
     <div class="panel">
       <div class="col">
-        <EffectSettings v-model:intensity="settings.intensity" v-model:angle="settings.angle" :effect="settings.effect" />
+        <EffectSettings v-model:angle="settings.angle" :effect="settings.effect" />
+        <ApplicatorControls v-if="tool === 'blur'" v-model:applicator="applicator" v-model:intensity="settings.intensity" />
+        <div class="box">
+          <button type="button" class="primary" @click="editor.blurEntireImage">{{ t("toolbar.blurEntire") }}</button>
+        </div>
         <div class="box">
           <SliderCard
             id="brush-size"
@@ -69,7 +74,7 @@ const { settings, tool, brushSize, softness, format, canUndo, canRedo, imageSize
             :title="t('toolbar.brushSizeTitle', { smaller: '[', larger: ']' })"
           />
         </div>
-        <div v-if="tool === 'spray'" class="box">
+        <div v-if="tool === 'blur' && applicator === 'spray'" class="box">
           <SliderCard
             id="softness"
             v-model="softness"

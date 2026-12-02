@@ -49,7 +49,7 @@ describe("globalCommandFor", () => {
 
 describe("canvasCommandFor", () => {
   it("maps the tool and brush size keys", () => {
-    expect(canvasCommandFor(key("b"))).toBe("brush");
+    expect(canvasCommandFor(key("b"))).toBe("solid");
     expect(canvasCommandFor(key("E"))).toBe("eraser");
     expect(canvasCommandFor(key("["))).toBe("smaller");
     expect(canvasCommandFor(key("]"))).toBe("larger");

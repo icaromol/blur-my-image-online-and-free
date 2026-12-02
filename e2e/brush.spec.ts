@@ -43,6 +43,24 @@ test("painting twice with the same setting doesn't compound", async ({
     expect(twice.pixel(x, HEIGHT / 2)).toEqual(once.pixel(x, HEIGHT / 2));
 });
 
+test("the Pincel applicator maps to Solid until the real brush lands", async ({
+  page,
+}) => {
+  await paint(page, [20, HEIGHT / 2], [80, HEIGHT / 2]);
+  const solid = await decode(page, await download(page));
+
+  await page.getByRole("button", { name: "Blur entire image" }).focus();
+  await page.keyboard.press("ControlOrMeta+z");
+  await page
+    .getByRole("radiogroup", { name: "Applicator" })
+    .getByText("Brush", { exact: true })
+    .click();
+  await paint(page, [20, HEIGHT / 2], [80, HEIGHT / 2]);
+  const pincel = await decode(page, await download(page));
+
+  expect(pincel.bytes.equals(solid.bytes)).toBe(true);
+});
+
 test("the eraser brings back the original pixels", async ({ page }) => {
   await page.getByRole("button", { name: "Blur entire image" }).click();
   await editorCanvas(page).focus();
@@ -76,7 +94,7 @@ test("undo and redo step through strokes", async ({ page }) => {
   expect(isOriginalChecker(gray(redone.pixel(...point)), ...point)).toBe(false);
 });
 
-test("[ and ] resize the brush and B picks the brush while the image has focus", async ({
+test("[ and ] resize the brush and B picks Blur with Solid while the image has focus", async ({
   page,
 }) => {
   const size = page.getByRole("slider", { name: "Brush size" });
@@ -88,10 +106,10 @@ test("[ and ] resize the brush and B picks the brush while the image has focus",
   await page.keyboard.press("[");
   await expect(size).toHaveValue("32");
   await page.keyboard.press("b");
-  await expect(page.getByRole("button", { name: "Brush" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(
+    page.getByRole("button", { name: "Blur", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("radio", { name: "Solid" })).toBeChecked();
 });
 
 test("single-key shortcuts do nothing while focus is outside the image", async ({
@@ -101,10 +119,10 @@ test("single-key shortcuts do nothing while focus is outside the image", async (
   await page.getByRole("button", { name: "Blur entire image" }).focus();
   await page.keyboard.press("e");
   await page.keyboard.press("]");
-  await expect(page.getByRole("button", { name: "Brush" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(
+    page.getByRole("button", { name: "Blur", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("radio", { name: "Solid" })).toBeChecked();
   await expect(size).toHaveValue("40");
 });
 

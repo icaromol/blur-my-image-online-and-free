@@ -27,7 +27,8 @@ import {
   zoomPercent,
 } from "./zoom";
 
-export type Tool = "brush" | "spray" | "eraser";
+export type Tool = "blur" | "eraser";
+export type Applicator = "solid" | "brush" | "spray";
 
 export const MIN_BRUSH = 4;
 export const MAX_BRUSH = 400;
@@ -55,7 +56,8 @@ export function useEditor() {
     intensity: 50,
     angle: 0,
   });
-  const tool = ref<Tool>("brush");
+  const tool = ref<Tool>("blur");
+  const applicator = ref<Applicator>("solid");
   const brushSize = ref(40);
   const softness = ref(50);
   const format = ref<ExportFormat>("png");
@@ -203,7 +205,9 @@ export function useEditor() {
   function beginStroke(point: Point, diameter: number): void {
     if (!hasImage.value) return;
     activeStroke = { diameter, points: [point] };
-    if (tool.value === "spray") {
+    if (tool.value === "eraser") {
+      history.push({ kind: "erase", stroke: activeStroke });
+    } else if (applicator.value === "spray") {
       activeStroke.softness = softness.value / 100;
       history.push({
         kind: "spray",
@@ -211,11 +215,11 @@ export function useEditor() {
         stroke: activeStroke,
       });
     } else {
-      history.push(
-        tool.value === "eraser"
-          ? { kind: "erase", stroke: activeStroke }
-          : { kind: "brush", settings: { ...settings }, stroke: activeStroke },
-      );
+      history.push({
+        kind: "brush",
+        settings: { ...settings },
+        stroke: activeStroke,
+      });
     }
     commit();
   }
@@ -308,6 +312,7 @@ export function useEditor() {
     renderer,
     settings,
     tool,
+    applicator,
     brushSize,
     softness,
     format,
