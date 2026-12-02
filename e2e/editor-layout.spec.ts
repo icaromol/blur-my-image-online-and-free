@@ -426,6 +426,61 @@ for (const [name, size] of Object.entries(layouts)) {
       else expect(download.y).toBeGreaterThan(undo.y);
     });
 
+    test("centers the history and zoom controls under the image on one axis", async ({
+      page,
+    }) => {
+      await openImage(page, "edge");
+      const bar = page.locator(".bar");
+      expect(
+        await bar.evaluate((el) => getComputedStyle(el).justifyContent),
+      ).toBe("center");
+
+      const canvas = await box(page.locator("canvas"));
+      const canvasCenter = canvas.x + canvas.width / 2;
+      const groups = await bar.locator(":scope > *").evaluateAll((els) =>
+        els.map((el) => {
+          const rect = el.getBoundingClientRect();
+          return { left: rect.left, right: rect.right };
+        }),
+      );
+      const contentLeft = Math.min(...groups.map((group) => group.left));
+      const contentRight = Math.max(...groups.map((group) => group.right));
+      expect(
+        Math.abs((contentLeft + contentRight) / 2 - canvasCenter),
+      ).toBeLessThanOrEqual(1);
+      if (name === "phone")
+        for (const group of groups)
+          expect(
+            Math.abs((group.left + group.right) / 2 - canvasCenter),
+          ).toBeLessThanOrEqual(1);
+
+      const centerY = async (control: Locator) => {
+        const rect = await box(control);
+        return rect.y + rect.height / 2;
+      };
+      const history = [
+        page.getByRole("button", { name: "Undo" }),
+        page.getByRole("button", { name: "Redo" }),
+      ];
+      const zoom = [
+        page.getByRole("button", { name: "Zoom out" }),
+        page.locator("#zoom-percent"),
+        page.getByRole("button", { name: "Zoom in" }),
+        page.getByRole("button", { name: "Fit to screen" }),
+        page.getByRole("button", { name: "100% (actual size)" }),
+      ];
+      const rows = name === "phone" ? [history, zoom] : [[...history, ...zoom]];
+      for (const row of rows) {
+        const [firstControl, ...rest] = row;
+        if (!firstControl) throw new Error("empty row");
+        const first = await centerY(firstControl);
+        for (const control of rest)
+          expect(
+            Math.abs((await centerY(control)) - first),
+          ).toBeLessThanOrEqual(1);
+      }
+    });
+
     test("the language and theme pickers stay on screen with an image open", async ({
       page,
     }) => {
