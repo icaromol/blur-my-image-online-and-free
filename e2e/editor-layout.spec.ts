@@ -288,7 +288,7 @@ for (const [locale, names] of [
           ),
         ).toMatch(/^".+" \/ ""$/);
       await expect(page.locator("#app header")).toMatchAriaSnapshot(`
-        - img "Blur My Image"
+        - link "Blur My Image"
         - button "${names.theme}"
         - combobox "${names.language}"
         - link "${names.github}"
@@ -615,7 +615,7 @@ test("the home has no logo in its hero, the header above it has one, and the h1 
   await expect(
     page
       .locator("#topbar")
-      .getByRole("img", { name: "Blur My Image", exact: true }),
+      .getByRole("link", { name: "Blur My Image", exact: true }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await openImage(page, "edge");
@@ -648,7 +648,7 @@ test("the editor's top row has the logo, the theme, the language and the GitHub 
   await openImage(page, "edge");
   const header = page.locator("#app header");
   await expect(
-    header.getByRole("img", { name: "Blur My Image", exact: true }),
+    header.getByRole("link", { name: "Blur My Image", exact: true }),
   ).toBeVisible();
   await expect(header.getByRole("button", { name: "Theme" })).toBeVisible();
   await expect(header.getByLabel("Language")).toBeVisible();
@@ -661,6 +661,18 @@ test("the editor's top row has the logo, the theme, the language and the GitHub 
     "https://github.com/icaromol/blur-my-image-online-and-free",
   );
   await expect(github).toHaveAttribute("rel", "noopener");
+});
+
+test("the logo in the editor links back to the home", async ({ page }) => {
+  await openImage(page, "edge");
+  await page
+    .locator("#app header")
+    .getByRole("link", { name: "Blur My Image", exact: true })
+    .click();
+  await expect(page).toHaveURL("/");
+  await expect(
+    page.getByRole("button", { name: "Choose an image" }),
+  ).toBeVisible();
 });
 
 test("the language offers EN and PT-BR as plain text, with no icon", async ({
@@ -677,7 +689,7 @@ test("the editor's logo is a static file drawn in the theme's text color", async
   await openImage(page, "edge");
   const logo = page
     .locator("#app header")
-    .getByRole("img", { name: "Blur My Image", exact: true });
+    .getByRole("link", { name: "Blur My Image", exact: true });
   const mask = await logo.evaluate(
     (el) =>
       getComputedStyle(el).maskImage || getComputedStyle(el).webkitMaskImage,

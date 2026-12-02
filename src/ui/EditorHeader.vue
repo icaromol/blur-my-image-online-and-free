@@ -9,7 +9,8 @@ const repository = "https://github.com/icaromol/blur-my-image-online-and-free";
 
 <template>
   <header class="top">
-    <div class="logo" role="img" aria-label="Blur My Image" />
+    <!-- biome-ignore lint/a11y/useAnchorContent: the mark is the content; aria-label names the link. -->
+    <a class="logo" href="/" aria-label="Blur My Image" />
     <ThemeSelect />
     <LanguageSelect />
     <!-- biome-ignore lint/a11y/useAnchorContent: the mark is the content; aria-label names the link, because a text child would be read twice next to the tip. -->
@@ -75,6 +76,12 @@ const repository = "https://github.com/icaromol/blur-my-image-online-and-free";
   .github {
     width: 44px;
     height: 44px;
+  }
+}
+
+@media (pointer: coarse) {
+  .logo {
+    min-height: 44px;
   }
 }
 

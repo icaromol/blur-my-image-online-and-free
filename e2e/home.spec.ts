@@ -499,7 +499,7 @@ test("the header keeps the editor layout: the logo on the left, the theme, the l
       x: -1,
       width: 0,
     };
-  const logo = await at("Blur My Image", "img");
+  const logo = await at("Blur My Image", "link");
   const theme = await at("Theme", "button");
   const language = await at("Language", "combobox");
   const github = await at("Blur My Image on GitHub", "link");
