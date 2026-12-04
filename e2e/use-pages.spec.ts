@@ -98,7 +98,9 @@ for (const { path, title, description, h1 } of PAGES) {
         await expect(page.locator("body")).not.toContainText(
           /Choices for the owner|Internal notes/,
         );
-        await expect(page.locator(".site-footer a")).toHaveCount(3);
+        await expect(
+          page.getByRole("navigation", { name: "Use cases" }).locator("a"),
+        ).toHaveCount(3);
       });
     });
 

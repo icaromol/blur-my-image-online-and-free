@@ -46,7 +46,12 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("body")).not.toContainText(
       /Notes for the PM|Internal notes/,
     );
-    await expect(page.locator(".site-footer a")).toHaveCount(3);
+    await expect(
+      page.getByRole("navigation", { name: "Use cases" }).locator("a"),
+    ).toHaveCount(3);
+    await expect(
+      page.getByRole("navigation", { name: "Privacy" }).locator("a"),
+    ).toHaveCount(2);
   });
 });
 

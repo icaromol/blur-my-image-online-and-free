@@ -39,6 +39,7 @@ export default defineConfig({
         "blur-text-in-screenshot/index.html",
         "blur-face-in-photo/index.html",
         "privacy-check/index.html",
+        "privacy-policy/index.html",
       ],
     },
   },
