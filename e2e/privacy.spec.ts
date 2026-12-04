@@ -104,8 +104,19 @@ test("the WebAssembly WebP encoder also runs under the CSP", async ({
   expect(errors).toEqual([]);
 });
 
-test("the default build shows no visit-count line", async ({ page }) => {
+test("the default build has no analytics and shows no visit-count line", async ({
+  page,
+}) => {
+  const analytics: string[] = [];
+  page.on("request", (request) => {
+    if (
+      /_vercel\/insights|vercel-scripts|google-analytics/.test(request.url())
+    ) {
+      analytics.push(request.url());
+    }
+  });
   await page.goto("/");
   await expect(page.getByLabel("Language")).toBeVisible();
   await expect(page.getByText("We only count visits")).toHaveCount(0);
+  expect(analytics).toEqual([]);
 });
