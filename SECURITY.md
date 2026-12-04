@@ -26,7 +26,7 @@ Only the production deployment and the `main` branch. The project is below 1.0.0
 - **The URL proxy (`/api/image`):** server-side request forgery (reaching private, loopback or link-local addresses, DNS rebinding, redirect or URL-parsing tricks), reading anything other than a public image, bypassing the size, type, port or timeout limits, and abusing it to attack other sites.
 - **Cross-site scripting** and any other way to run attacker-controlled script in the app, including through an image, a URL or the clipboard.
 - **Content Security Policy and security header bypasses** on the app's pages.
-- **Violations of the privacy promise in the [README](README.md#privacy):** an image, its URL or its metadata leaving the browser when it should not, tracking, or EXIF data surviving an export.
+- **Violations of the privacy promise in the [README](README.md#privacy):** an image, its URL or its metadata leaving the browser when it should not, tracking of images or personal data beyond the declared counts, or EXIF data surviving an export.
 - **Supply chain:** a compromised or malicious dependency, workflow or build step that reaches the shipped bundle.
 
 ## Out of scope

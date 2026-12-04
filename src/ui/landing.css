@@ -202,6 +202,11 @@
   line-height: 1.5;
 }
 
+.hero .effective-date {
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+
 /* The empty app's height per width, with the canvas mounted, taller of the two locales (pt-BR wraps most), measured at every pixel from 320 to 1100; kept so the copy doesn't jump when the app mounts. */
 #app {
   min-height: 29.7rem;
@@ -768,6 +773,10 @@
 .site-footer a {
   color: var(--accent);
   text-underline-offset: 0.18em;
+}
+
+.site-footer .footer-legal {
+  margin-top: var(--space-2);
 }
 
 /* Closing line. */

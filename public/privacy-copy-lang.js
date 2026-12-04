@@ -1,11 +1,12 @@
 (() => {
-  const EN_TITLE = "Check That Your Image Is Not Uploaded | Blur My Image";
-  const PT_TITLE = "Confira se sua imagem é enviada | Blur My Image";
-  const EN_DESCRIPTION =
-    "Open your browser's Network tab and see for yourself what Blur My Image sends. Steps for files, paste, drop and links, with what to expect.";
-  const PT_DESCRIPTION =
-    "Abra a aba Rede do navegador e veja o que o Blur My Image envia. Passos para arquivo, colar, arrastar e links, com o que esperar.";
   const root = document.documentElement;
+  const EN_TITLE = document.title;
+  const EN_DESCRIPTION =
+    document
+      .querySelector('meta[name="description"]')
+      ?.getAttribute("content") ?? "";
+  const PT_TITLE = root.dataset.titlePt ?? EN_TITLE;
+  const PT_DESCRIPTION = root.dataset.descriptionPt ?? EN_DESCRIPTION;
   const isPortuguese = (tag) =>
     typeof tag === "string" && tag.toLowerCase().split("-")[0] === "pt";
 
