@@ -140,7 +140,7 @@ A change is done when:
 - **PR title:** [Conventional Commits](https://www.conventionalcommits.org/), `type: description`, imperative, lowercase, no period. It becomes the squash commit and the changelog line.
 - **Merging:** squash merge only. Never edit `CHANGELOG.md` or the `version` in `package.json`; release-please does it from the titles.
 - **Comments:** none unless the reason is not obvious from the code. Explain why, never what.
-- **Dependencies:** pnpm with a frozen lockfile. New versions younger than 7 days are refused (`minimumReleaseAge`), and no dependency may run install scripts.
+- **Dependencies:** pnpm with a frozen lockfile. New versions younger than 7 days are refused (`minimumReleaseAge`), a package's trust evidence may not weaken between versions (`trustPolicy: no-downgrade`), transitive dependencies may not come from git URLs or tarballs (`blockExoticSubdeps`), and no dependency may run install scripts (`strictDepBuilds` with `allowBuilds`).
 
 ## CI
 
