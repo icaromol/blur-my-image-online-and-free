@@ -1,5 +1,13 @@
-# pnpm 12 fails the install when a dependency has a build script nobody reviewed.
-# esbuild comes in through @intlify/unplugin-vue-i18n and is only needed for .js/.ts
-# locale files; ours are JSON, so its binary download stays off.
+# Supply-chain settings. pnpm 12 rejects unknown keys, so a typo here fails the install.
+# Refuse versions published less than 7 days ago (minutes).
+minimumReleaseAge: 10080
+# Fail if a package's trust evidence (provenance, trusted publisher) is weaker than an earlier version's.
+trustPolicy: no-downgrade
+# Transitive dependencies may not come from git URLs or tarballs.
+blockExoticSubdeps: true
+# Fail the install if a dependency has an unreviewed build script.
+strictDepBuilds: true
+# No dependency is allowed to run install scripts. esbuild (via @intlify/unplugin-vue-i18n)
+# is denied explicitly; it is only needed for .js/.ts locale files and ours are JSON.
 allowBuilds:
   esbuild: false
