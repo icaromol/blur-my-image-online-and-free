@@ -6,6 +6,10 @@ Newest first. Each decision says what was decided, why, who decided and what it 
 
 Each question carries a recommendation and the default in force, so work doesn't wait on an answer. Ícaro overrides by saying so; no reply needed to keep the default.
 
+### Q-033 — Does the unsaved-work warning cover only the topbar logo, or every way out of the editor?
+
+Ícaro asked (BLU-230 comment of 2026-12-02; BMI-161, D-060) for a warning when the user clicks the topbar logo with unsaved work. The topbar also holds the GitHub link and the language selector, which navigate away from the editor too. Recommendation: only the logo for now, exactly as he asked (minimal, matches his words); extending the warning to the other exits can be a follow-up if he wants it. **Default in force: only the topbar logo warns.** Raised 2026-12-02 (BLU-576).
+
 ### Q-032 — Which creative effects join the backlog?
 
 In BLU-428 Ícaro asked to study other creative effects and add them to the backlog, and said he is choosing which ones there. Until he names them, nothing is added. Recommendation: let him pick in BLU-428, then PM adds each as its own `Idea` item in `Later` with the same shape as BMI-100 to BMI-108, nothing cut and nothing promised for v1. **Default in force: no new effect item is created until he names one.** Raised 2026-11-30 (BLU-430).
@@ -64,6 +68,32 @@ The URL is now `https://blurmyimage.vercel.app` (200), set by Ícaro as the proj
 
 ## Decisions
 
+### D-060 — Confirm before leaving the editor with unsaved work (2026-12-02)
+
+**Decision:** Ícaro asked in the BLU-230 comment of 2026-12-02 (relayed to PM in BLU-576): "Se já tiver trabalho feito em alguma imagem (qualquer alteração > 0) e o usuário clicar na logo da topbar para voltar à home, abrir um popup avisando que o trabalho será perdido: ação padrão = continuar editando (botão principal), ação de sair discreta/oculta para evitar clique acidental. Se só fez upload, sem trabalho, voltar normal." The work is **BMI-161**, a `Should`, `S`, lane ui → Dev UI item, `Ready`: when at least one change is applied (the operation list is not empty) and the user clicks the topbar logo, a dialog warns the work will be lost; the default/primary action continues editing, "leave and discard" is secondary and discreet, and an upload with no changes navigates straight home. `en` and `pt-BR`, with an e2e for both paths.
+**Why:** BMI-159 made the topbar logo a link to `/` (D-058); without a guard, a stray click discards painted work. He wants the safe action to be the easy one.
+**Nothing is cut:** it adds a guard to an existing navigation; no editor control changes and no existing behavior is removed.
+**Open question:** Q-033 (whether other ways out of the editor — the GitHub link, a language switch — also warn). Default in force: only the logo.
+**Decided by:** Ícaro, directly (BLU-230 comment of 2026-12-02, relayed via BLU-576).
+**Affects:** BMI-161 (`Ready`, lane ui → Dev UI, `Should`, `S`), `status.md` "Now" and the log. Nothing is `Done` until it merges to `main`.
+
+### D-059 — The editor's bottom bar controls are centered under the image (2026-12-02)
+
+**Decision:** Ícaro asked in BLU-551 to center the editor's bottom bar — Undo, Redo, Zoom and Fit — with every control aligned on the vertical centre and the whole group centered horizontally with the image. The work is **BMI-160**, a `Should`, `S`, lane ui → Dev UI item. In `src/ui/EditorWorkspace.vue` the `.bar` gains `justify-content: center` (and an obsolete preview-toggle comment is removed); in `src/ui/ZoomControls.vue` the wrapper's class changes from `stepper` to `zoom-stepper`, because the landing's global `.stepper` applied `margin-bottom: var(--space-6)` and pushed the group off the vertical axis; `e2e/editor-layout.spec.ts` gets a test that the content centre is within 1 px of the canvas centre and that undo/redo and the five zoom controls share one Y centre, across phone, tablet and desktop.
+**Why:** before this the bar hugged the left edge, misaligned with the centered image; he wants it to read as one group under the canvas.
+**Nothing is cut:** it is layout and one e2e test only; no control is removed and no behavior changes.
+**Decided by:** Ícaro, directly (BLU-551).
+**Affects:** BMI-160 (`Done`, lane ui → Dev UI, `Should`, `S`), `status.md` "Now" and the log. The code was committed as `d4c9afaa` on `feat/blu-551-buttons`; PR #59 was merged by Ícaro as squash `f7c1e3a` on 2026-12-02 (BLU-569).
+
+### D-058 — The editor topbar logo is a link to the home page (2026-12-02)
+
+**Decision:** Ícaro asked in BLU-429: "Na nossa topbar a logo deve ser link para a home/pagina inicial do blur my image". The logo in the editor's topbar (`src/ui/EditorHeader.vue`) becomes a link to the home page (`/`): it changes from `<div class="logo" role="img" aria-label="Blur My Image" />` to `<a class="logo" href="/" aria-label="Blur My Image" />`, keeping the visual, the theme-following mask and the layout. It is **BMI-159**, a `Should`, `S`, lane ui → Dev UI item. A navigation e2e test clicks the logo and checks the return to `/`.
+**The touch target:** the Revisor approved an extra, `@media (pointer: coarse) { .logo { min-height: 44px; } }`, so the logo link is at least 44 px tall on touch devices. It is approved and non-blocking.
+**Why:** the logo is the standard way back to the start of the site, and before this it was a non-interactive image.
+**Nothing is cut:** it is a link and a test only; the topbar's other controls (theme, language, GitHub) and the rest of the editor keep working as they are.
+**Decided by:** Ícaro, directly (BLU-429).
+**Affects:** new BMI-159 (`Review`, lane ui → Dev UI, `Should`, `S`), `status.md` "Now" and the log. The code is committed as `035ff45` on `feat/topbar-logo-link`, PR #58; `Done` only after Ícaro merges it to `main`.
+
 ### D-057 — Thumbnails on the three "What people hide with it" case links are approved as an intentional exception to the brand no-images rule (2026-12-01)
 
 **Decision:** Ícaro approved adding a thumbnail image to each of the three items in the home section "What people hide with it" (`index.html`, `#what-people-hide`). The work becomes **BMI-158**, a `Should`, `S`, lane ui → Dev UI item, `Ready`: one thumbnail per case link (a name or email in a screenshot, a license plate, a face in a photo), brand-consistent and optimized WebP, `loading="lazy"` with `width`/`height` and a meaningful `alt`, readable at a small size. The three items stay text links; each gains one image. Nothing else in the section changes.
@@ -110,11 +140,13 @@ The URL is now `https://blurmyimage.vercel.app` (200), set by Ícaro as the proj
 
 Ícaro asked in BLU-245 for a **separate open-source product, in its own Vercel application**, that protects confidential information in images: it recognizes passwords, keys and text that must be hidden and covers it with a bar (several cover types). It is outside this repo and this editor's scope; BLU-245 tracks building it.
 **What changes here:** the home's section `## Blur is not redaction` (`docs/marketing/landing/home.md`) today tells the reader to use a solid box in another editor. When the sister product has a name and a public URL, that section points to it (BMI-151). The FAQ "Can blurred text be read?" points to it too, if the Copywriter finds that it fits; that is a copy call, not new scope.
+
+**Condition met (2026-12-04):** Ícaro gave the name and the public URL — **shotmask**, https://shotmask.vercel.app/ (PM read HTTP 200) — so BMI-151 leaves `Blocked` and becomes `Ready`. Marketing writes the link first; the ui step waits for BMI-149's merge (BLU-613) because both write `index.html`. Nothing is cut.
 **What does not change:** BMI-104 (a solid box in this editor) stays in `Later` exactly as D-033 left it. No status change, nothing cut. The sister product is a different product; it does not replace BMI-104 and does not remove it.
 **Open, with default (Q-031):** does the sister product make BMI-104 unnecessary? Recommendation: no, keep BMI-104 in `Later` and revisit when the sister product ships. **Default in force: BMI-104 stays as is.** Ícaro overrides by saying so.
 **Why:** Ícaro's direction; the section should send readers to a tool that really hides text instead of to "another editor".
 **Decided by:** Ícaro, directly (BLU-245), relayed to PM in BLU-248.
-**Affects:** BMI-151 (new), BMI-104 (relation noted, no change), `home.md` section "Blur is not redaction" (no text changes until the product has name and URL).
+**Affects:** BMI-151 (new; `Blocked` → `Ready` on 2026-12-04 once the name and URL arrived), BMI-104 (relation noted, no change), `home.md` section "Blur is not redaction" (the link is written now, marketing first, then ui).
 
 ### D-051 — The privacy section of the home is shortened and the full check gets its own page (2026-11-28)
 
