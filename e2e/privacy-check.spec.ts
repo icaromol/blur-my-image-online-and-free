@@ -51,7 +51,7 @@ test.describe("without JavaScript", () => {
     ).toHaveCount(3);
     await expect(
       page.getByRole("navigation", { name: "Privacy" }).locator("a"),
-    ).toHaveCount(2);
+    ).toHaveCount(4);
   });
 });
 
@@ -89,12 +89,19 @@ test("the header switcher changes the copy without a reload", async ({
   await expect(enCopy(page).locator("h1")).toBeVisible();
 });
 
-test("the home links here and the link works", async ({ page }) => {
+test("the home links here from the section and the footer, and the link works", async ({
+  page,
+}) => {
   await page.goto("/");
   const link = page.getByRole("link", {
     name: "The full check, step by step, with what it cannot show",
   });
   await expect(link).toHaveAttribute("href", PATH);
+  await expect(
+    page.getByRole("navigation", { name: "Privacy" }).getByRole("link", {
+      name: "Check for yourself what Blur My Image sends",
+    }),
+  ).toHaveAttribute("href", PATH);
   await link.click();
   await expect(page).toHaveURL(new RegExp(`${PATH}$`));
   await expect(enCopy(page).locator("h1")).toHaveText(EN_H1);
