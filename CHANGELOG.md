@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.9.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.8.0...v0.9.0) (2026-12-05)
+
+
+### Features
+
+* **privacy:** add the privacy policy page and honest privacy copy in en and pt-BR ([#62](https://github.com/icaromol/blur-my-image-online-and-free/issues/62)) ([3ff2da6](https://github.com/icaromol/blur-my-image-online-and-free/commit/3ff2da6cb367befbf04c0067b9ef736264e56d49))
+
+
+### Bug Fixes
+
+* **ui:** link the privacy check from every page footer and load pt-BR copy on the home ([#65](https://github.com/icaromol/blur-my-image-online-and-free/issues/65)) ([cf2e439](https://github.com/icaromol/blur-my-image-online-and-free/commit/cf2e4392e7737ea2e5578eb9d4b0e6f4364a19f9))
+
 ## [0.8.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.7.0...v0.8.0) (2026-12-02)
 
 
