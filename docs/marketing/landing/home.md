@@ -17,7 +17,8 @@
 1. Someone runs the "Check it yourself" steps on the deployed site and confirms what the Network tab shows (seo.md asks for this before the check is stated).
 2. Confirm the repository is still public and MIT on the day.
 3. When BMI-082 (hosted metrics) is built, re-read "Check it yourself". It says no request should carry the image and avoids "no POST" for that reason.
-4. **The closing line needs a scroll to the editor (BMI-085).** `src/ui/App.vue`:97-102 registers `paste` and `drop` on `window`, so dropping or pasting with Ctrl+V works from anywhere on the page. From reading the code, the expected answer is that the image loads **off-screen**: there is no `scrollIntoView` or `scrollTo` anywhere in `src/ui`, and the `.layout` in `App.vue` stays in normal flow (the only fixed element is the drag overlay). The closing line goes live only together with a scroll to the editor, built in BMI-085. Without that scroll, the line waits. The same applies to the CTA notes of the three use pages, which rely on the same thing: `use-blur-license-plate.md`:129, `use-pixelate-screenshot.md`:131 and `use-blur-face.md`:132.
+4. **Check the shotmask link on the day (BMI-151).** `https://shotmask.vercel.app/` is live. Ícaro chose option C, so the copy carries no development status: it links shotmask as the sister project built to cover text, and keeps "keep the secret out of the image" as the action today. The copy does not claim that shotmask covers text today. If its covers ship, the wording can move to the present tense, and only Ícaro decides that.
+5. **The closing line needs a scroll to the editor (BMI-085).** `src/ui/App.vue`:97-102 registers `paste` and `drop` on `window`, so dropping or pasting with Ctrl+V works from anywhere on the page. From reading the code, the expected answer is that the image loads **off-screen**: there is no `scrollIntoView` or `scrollTo` anywhere in `src/ui`, and the `.layout` in `App.vue` stays in normal flow (the only fixed element is the drag overlay). The closing line goes live only together with a scroll to the editor, built in BMI-085. Without that scroll, the line waits. The same applies to the CTA notes of the three use pages, which rely on the same thing: `use-blur-license-plate.md`:129, `use-pixelate-screenshot.md`:131 and `use-blur-face.md`:132.
 
 ### For BMI-085: anchor ids to keep
 
@@ -158,7 +159,7 @@ An https link loads straight into your browser when the image's own server allow
 
 Blurred and pixelated text can sometimes be recovered. A [2016 study](https://crysp.petsymposium.org/popets/2016/popets-2016-0047.pdf) recovered pixelated and blurred text across typefaces, font sizes, grid sizes and noise levels; its authors concluded that pixelation and blur are not viable ways to redact text. Tools such as [Unredacter](https://bishopfox.com/blog/unredacter-tool-never-pixelation) rebuild pixelated text by rendering guesses in the same font and comparing them.
 
-For a password, a document number or anything that must stay secret, cover it with a solid box in another editor, or leave it out of the image. This editor has no solid box.
+For a password, a document number or anything that must stay secret, a blur is not enough. [shotmask](https://shotmask.vercel.app/) is a sister project built to cover that text with a solid box and remove the original pixels. Keep the secret out of the image.
 
 ## Questions
 
@@ -168,7 +169,7 @@ Not a file you open, drop or paste. A link is the exception: an http:// link alw
 
 ### Can blurred or pixelated text be read again?
 
-Sometimes. A 2016 study recovered pixelated and blurred text, and tools such as Unredacter rebuild pixelated text. For anything that must stay secret, cover it with a solid box in another editor, or leave it out of the image. [Why, with sources](#blur-is-not-redaction).
+Sometimes. A 2016 study recovered pixelated and blurred text, and tools such as Unredacter rebuild pixelated text. For anything that must stay secret, a blur is not enough. [shotmask](https://shotmask.vercel.app/), a sister project, is built to cover text with a solid box. Keep the secret out of the image. [Why, with sources](#blur-is-not-redaction).
 
 ### Will it make my image smaller?
 
@@ -203,6 +204,13 @@ To start, drop an image anywhere on this page or press Ctrl+V (Cmd+V on a Mac).
 - [Blur a license plate in a photo](/blur-license-plate/)
 - [Blur or pixelate text in a screenshot](/blur-text-in-screenshot/)
 - [Blur a face in a photo](/blur-face-in-photo/)
+
+### pt-BR strings for "Blur is not redaction" (BMI-151)
+
+Same rule: the static home copy is English only (Q-002). These strings are for any localized surface Dev UI builds.
+
+- Section, second paragraph: `Para uma senha, um número de documento ou qualquer coisa que precise continuar secreta, um desfoque não basta. O [shotmask](https://shotmask.vercel.app/) é um projeto irmão feito para cobrir esse texto com uma caixa sólida e remover os pixels originais. Deixe o segredo fora da imagem.`
+- FAQ "Can blurred or pixelated text be read again?": `Às vezes. Um estudo de 2016 recuperou texto pixelado e desfocado, e ferramentas como o Unredacter reconstroem texto pixelado. Para qualquer coisa que precise continuar secreta, um desfoque não basta. O [shotmask](https://shotmask.vercel.app/), um projeto irmão, é feito para cobrir o texto com uma caixa sólida. Deixe o segredo fora da imagem. [Por quê, com fontes](#blur-is-not-redaction).`
 
 ---
 
@@ -283,3 +291,19 @@ Choice 4: the link text on the GitHub card (the card's CTA).
 | A (used, approved) | To start, drop an image anywhere on this page or press Ctrl+V (Cmd+V on a Mac). | Tells the reader they can start from where they are, with the two fastest ways in. |
 | B | Drop an image anywhere on this page to start. | One action only; drops the paste route P1 uses most. |
 | C | Copy a screenshot and press Ctrl+V (Cmd+V on a Mac) to start. | Written for P1 alone; says nothing to someone with a photo file. |
+
+**BMI-151 (the shotmask link).** D-052 and BMI-151 ask the "Blur is not redaction" section, and the FAQ "Can blurred text be read again?", to point to the sister product instead of "a solid box in another editor". The link is `https://shotmask.vercel.app/`.
+
+**What shotmask can do today, per its own landing (read 2026-12-05).** "In development: loading an image and marking regions work today. Detection, covers and export come next." Its README still says "spec, nothing built yet". So the copy does not claim that shotmask covers text today. **Dropped for lack of proof:** any sentence that shotmask finds or covers text now. It cannot yet.
+
+**Decided: the status sentences (option C, Ícaro, 2026-12-05).** Ícaro chose option C: drop the development status. The section now ends "...remove the original pixels. Keep the secret out of the image." The literal option C text ("shotmask covers the text with a solid box and removes the original pixels") was not used: it claims shotmask covers text today, which its own landing contradicts. The copy keeps "built to cover", which states the purpose without the false present-tense claim, and keeps "keep the secret out of the image" as the action a reader can take today. When shotmask's covers ship, the present tense can go in, and only Ícaro decides that.
+
+| Option | Section ending | Reason |
+| --- | --- | --- |
+| A (before option C) | It is in development. Loading an image and marking regions work today. Detection, covers and export come next. Until then, leave the secret out of the image. | True today; the reader knew what they would find and what to do now. |
+| B | It is in development. Until then, leave the secret out of the image. | Shorter, but hides how far along shotmask is; honest only if it ships soon. |
+| C (chosen) | [shotmask](https://shotmask.vercel.app/) is a sister project built to cover that text with a solid box and remove the original pixels. Keep the secret out of the image. | Drops the status as Ícaro asked. "Built to cover" stays honest; the literal "covers" was dropped because it is false until the covers are built. |
+
+**Open choice: the link text.** "shotmask" is used in the sentence so the link sits on the product name. Alternative: "the sister project shotmask" as the link text, which says what it is before the click. Recommendation: keep "shotmask"; the sentence already calls it a sister project.
+
+**Not on this page.** The FAQ answer is one sentence shorter than the section on purpose: it points to the section for the sources. Do not add the study details twice.
