@@ -53,7 +53,7 @@ test.describe("without JavaScript", () => {
     ).toHaveCount(3);
     await expect(
       page.getByRole("navigation", { name: "Privacy" }).locator("a"),
-    ).toHaveCount(2);
+    ).toHaveCount(4);
   });
 });
 
@@ -65,7 +65,9 @@ test("the English browser shows the English copy", async ({ page }) => {
   await expect(ptCopy(page).locator("h1")).toBeHidden();
   await expect(page).toHaveTitle(EN_TITLE);
   await expect(
-    page.getByRole("navigation", { name: "Privacy" }).getByRole("link"),
+    page
+      .getByRole("navigation", { name: "Privacy" })
+      .getByRole("link", { name: "Privacy policy" }),
   ).toHaveText("Privacy policy");
 });
 
@@ -78,7 +80,9 @@ test("the Portuguese browser shows the Portuguese copy", async ({ page }) => {
   await expect(enCopy(page).locator("h1")).toBeHidden();
   await expect(page).toHaveTitle(PT_TITLE);
   await expect(
-    page.getByRole("navigation", { name: "Privacy" }).getByRole("link"),
+    page
+      .getByRole("navigation", { name: "Privacy" })
+      .getByRole("link", { name: "Política de privacidade" }),
   ).toHaveText("Política de privacidade");
   await expect(page.locator("#app > [lang]")).toHaveAttribute("lang", "pt-BR");
 });
@@ -117,11 +121,39 @@ test("the footer links here from every page", async ({ page }) => {
     await page.goto(path);
     const link = page
       .getByRole("navigation", { name: "Privacy" })
-      .getByRole("link");
+      .getByRole("link", { name: "Privacy policy" });
     await expect(link).toHaveAttribute("href", PATH);
     await expect(link).toHaveText("Privacy policy");
   }
 });
+
+for (const locale of ["en", "pt-BR"] as const) {
+  test(`the footer links to the check from every page in ${locale}`, async ({
+    page,
+  }) => {
+    await page.addInitScript((l) => localStorage.setItem("locale", l), locale);
+    const name =
+      locale === "en"
+        ? "Check for yourself what Blur My Image sends"
+        : "Confira você mesmo o que o Blur My Image envia";
+    for (const path of [
+      "/",
+      "/blur-license-plate/",
+      "/blur-text-in-screenshot/",
+      "/blur-face-in-photo/",
+      "/privacy-check/",
+      "/privacy-policy/",
+    ]) {
+      await page.goto(path);
+      const link = page
+        .getByRole("navigation", { name: "Privacy" })
+        .getByRole("link", { name });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", "/privacy-check/");
+      await expect(link).toHaveText(name);
+    }
+  });
+}
 
 for (const scheme of ["light", "dark"] as const) {
   test(`has no WCAG 2.2 AA violations in the ${scheme} theme`, async ({
