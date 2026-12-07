@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { nextTick } from "vue";
 
 const mocks = vi.hoisted(() => ({
   decodeImage: vi.fn(),
@@ -170,6 +171,52 @@ describe("opening images", () => {
     expect(editor.fileName.value).toBe("big.png");
     expect(editor.notice.value).toEqual(notice);
     expect(mocks.renderer.setImage).toHaveBeenCalledOnce();
+  });
+});
+
+describe("brush size", () => {
+  const large = {
+    bitmap: { width: 4000, height: 3000, close: vi.fn() },
+  };
+
+  beforeEach(() => mocks.decodeImage.mockResolvedValue(large));
+
+  it("follows the visible width and never passes the image width", async () => {
+    const editor = useEditor();
+    editor.setViewport({ width: 800, height: 600 });
+    await editor.open(blob, "photo.png");
+
+    expect(editor.maxBrush.value).toBe(4000);
+    editor.actualSize();
+    expect(editor.maxBrush.value).toBe(800);
+    editor.zoom.value = 0.5;
+    expect(editor.maxBrush.value).toBe(1600);
+  });
+
+  it("clamps the size to the maximum when the zoom makes the screen narrower", async () => {
+    const editor = useEditor();
+    editor.setViewport({ width: 800, height: 600 });
+    await editor.open(blob, "photo.png");
+    editor.brushSize.value = 4000;
+
+    editor.actualSize();
+    await nextTick();
+    expect(editor.brushSize.value).toBe(800);
+  });
+
+  it("keeps the keyboard shortcuts between the minimum and the new maximum", async () => {
+    const editor = useEditor();
+    editor.setViewport({ width: 800, height: 600 });
+    await editor.open(blob, "photo.png");
+    editor.actualSize();
+
+    editor.brushSize.value = 800;
+    editor.resizeBrush(1.25);
+    expect(editor.brushSize.value).toBe(800);
+
+    editor.brushSize.value = 5;
+    editor.resizeBrush(0.8);
+    expect(editor.brushSize.value).toBe(4);
   });
 });
 

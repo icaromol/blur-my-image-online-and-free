@@ -5,7 +5,7 @@ import ApplicatorControls from "./ApplicatorControls.vue";
 import EditorCanvas from "./EditorCanvas.vue";
 import EffectSettings from "./EffectSettings.vue";
 import ExportControls from "./ExportControls.vue";
-import { type Editor, MAX_BRUSH, MIN_BRUSH } from "./editor";
+import { type Editor, MIN_BRUSH } from "./editor";
 import { brushSize as brushSizeIcon, effectGaussian, redo, undo } from "./icons";
 import SliderCard from "./SliderCard.vue";
 import type { CanvasCommand, Command } from "./shortcuts";
@@ -16,7 +16,7 @@ const props = defineProps<{ editor: Editor; canvas: HTMLCanvasElement }>();
 defineEmits<{ command: [command: Command | CanvasCommand] }>();
 
 const { t, n } = useTranslation();
-const { settings, tool, applicator, brushSize, softness, format, canUndo, canRedo, imageSize, zoom } = props.editor;
+const { settings, tool, applicator, brushSize, maxBrush, softness, format, canUndo, canRedo, imageSize, zoom } = props.editor;
 </script>
 
 <template>
@@ -69,7 +69,7 @@ const { settings, tool, applicator, brushSize, softness, format, canUndo, canRed
             :label="t('toolbar.brushSize')"
             :value="t('toolbar.brushSizeValue', { size: n(brushSize) })"
             :min="MIN_BRUSH"
-            :max="MAX_BRUSH"
+            :max="maxBrush"
             keyshortcuts="[ ]"
             :title="t('toolbar.brushSizeTitle', { smaller: '[', larger: ']' })"
           />

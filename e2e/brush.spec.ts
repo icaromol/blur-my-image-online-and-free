@@ -7,6 +7,7 @@ import {
   paint,
   type Rgba,
   setIntensity,
+  WIDTH,
 } from "./helpers";
 
 const gray = (rgba: Rgba) => rgba[0];
@@ -29,6 +30,40 @@ test("the brush blurs only where you paint", async ({ page }) => {
   expect(painted).toBeGreaterThan(40);
   expect(painted).toBeLessThan(215);
   expect(isOriginalChecker(gray(image.pixel(180, 10)), 180, 10)).toBe(true);
+});
+
+test("the brush reaches the full image width and the stroke covers it", async ({
+  page,
+}) => {
+  const size = page.getByRole("slider", { name: "Brush size" });
+  await expect(size).toHaveAttribute("max", String(WIDTH));
+  await size.fill(String(WIDTH));
+  await editorCanvas(page).focus();
+  await page.keyboard.press("]");
+  await expect(size).toHaveValue(String(WIDTH));
+
+  await paint(page, [WIDTH / 2, HEIGHT / 2], [WIDTH / 2, HEIGHT / 2]);
+  const image = await decode(page, await download(page));
+  for (const x of [3, WIDTH / 2, WIDTH - 4])
+    expect(
+      isOriginalChecker(gray(image.pixel(x, HEIGHT / 2)), x, HEIGHT / 2),
+    ).toBe(false);
+});
+
+test("a full-width brush is clipped at the image edge", async ({ page }) => {
+  await page.getByRole("slider", { name: "Brush size" }).fill(String(WIDTH));
+  await paint(page, [0, HEIGHT / 2], [0, HEIGHT / 2]);
+  const image = await decode(page, await download(page));
+  expect(
+    isOriginalChecker(gray(image.pixel(50, HEIGHT / 2)), 50, HEIGHT / 2),
+  ).toBe(false);
+  expect(
+    isOriginalChecker(
+      gray(image.pixel(WIDTH - 20, HEIGHT / 2)),
+      WIDTH - 20,
+      HEIGHT / 2,
+    ),
+  ).toBe(true);
 });
 
 test("painting twice with the same setting doesn't compound", async ({
