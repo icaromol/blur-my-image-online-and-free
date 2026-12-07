@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.9.0...v0.10.0) (2026-12-07)
+
+
+### Features
+
+* **ui:** add the real Pincel brush with speed-based strength and taper ([#72](https://github.com/icaromol/blur-my-image-online-and-free/issues/72)) ([d00bb34](https://github.com/icaromol/blur-my-image-online-and-free/commit/d00bb34bb820c3adbfc44f749d99b941d1ba685f))
+* **ui:** link the redaction section to shotmask ([#69](https://github.com/icaromol/blur-my-image-online-and-free/issues/69)) ([255cece](https://github.com/icaromol/blur-my-image-online-and-free/commit/255cece0a7aef758daa408297a20c45d54a18b11))
+
 ## [0.9.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.8.0...v0.9.0) (2026-12-05)
 
 
