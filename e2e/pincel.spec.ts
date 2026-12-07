@@ -82,13 +82,13 @@ test("a Pincel stroke fades in at the start and out at the end", async ({
 test("a slower Pincel stroke lays down more effect than a faster one", async ({
   page,
 }) => {
-  await stroke(page, [20, 25], [180, 25], 25);
-  await stroke(page, [20, 75], [180, 75], 0, 4);
+  await stroke(page, [20, 25], [180, 25], 50);
+  await stroke(page, [20, 75], [180, 75], 0, 2);
   const image = await decode(page, await download(page));
 
   const slow = meanDeviation(image, range(70, 130), 25);
   const fast = meanDeviation(image, range(70, 130), 75);
-  expect(slow).toBeGreaterThan(fast + 30);
+  expect(slow).toBeGreaterThan(fast + 40);
 });
 
 test("a click paints one Pincel dab", async ({ page }) => {
