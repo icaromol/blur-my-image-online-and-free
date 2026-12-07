@@ -6,6 +6,10 @@ Newest first. Each decision says what was decided, why, who decided and what it 
 
 Each question carries a recommendation and the default in force, so work doesn't wait on an answer. Ícaro overrides by saying so; no reply needed to keep the default.
 
+### Q-034 — Should the brush grow back when the user zooms out?
+
+BMI-157 makes the brush's maximum follow the viewport (viewport width ÷ zoom). As built, a `watch` clamps the brush down when the maximum shrinks (zoom in) and does not restore it when the maximum grows again (zoom out): a user who zooms in loses a large brush and must drag the slider again after zooming out. The Revisor flagged this as non-blocking note 2 in BLU-697. Recommendation: remember the last user-chosen size and restore it on zoom out when the constraint allows, because losing the size is surprising; it is a small, separate follow-up, not part of BMI-157. **Default in force: keep the current behavior (shrink on zoom in, no restore on zoom out).** Raised 2026-12-07 (BLU-699).
+
 ### Q-033 — Does the unsaved-work warning cover only the topbar logo, or every way out of the editor?
 
 Ícaro asked (BLU-230 comment of 2026-12-02; BMI-161, D-060) for a warning when the user clicks the topbar logo with unsaved work. The topbar also holds the GitHub link and the language selector, which navigate away from the editor too. Recommendation: only the logo for now, exactly as he asked (minimal, matches his words); extending the warning to the other exits can be a follow-up if he wants it. **Default in force: only the topbar logo warns.** Raised 2026-12-02 (BLU-576).
