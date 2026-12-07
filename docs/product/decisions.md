@@ -68,6 +68,16 @@ The URL is now `https://blurmyimage.vercel.app` (200), set by Ícaro as the proj
 
 ## Decisions
 
+### D-061 — BMI-154 to BMI-157 are approved and enter the current work as `Ready` (2026-12-05)
+
+**Decision:** Ícaro answered **"sim para tudo"** in BLU-611 on 2026-12-05T04:51:40Z (direct, from the board) to the dispatcher's list that named exactly four items: **BMI-154** (the real Pincel applicator), **BMI-155** ("Blur entire image" as a checkbox), **BMI-156** (the Eraser gets the same three applicators) and **BMI-157** (brush and eraser size up to the full screen width). All four move from `Idea`/`Later` into the current work as `Ready`; this is a direct scope addition by Ícaro, nothing is cut and nothing is deferred. They were already recorded as separate work in D-056; this decision approves them and sets their size, dependencies and order.
+**The four items:** BMI-154 (`Should`, `M`, lane ui → Dev UI) the real Pincel: the stroke enters and exits the canvas with a taper and its strength varies with the pointer speed, replacing the `map_to_solid` stand-in; BMI-155 (`Should`, `S`, lane ui → Dev UI) the whole-image action becomes a checkbox that applies the effect on the next click; BMI-156 (`Should`, `M`, lane ui → Dev UI) the Eraser gets Sólido / Pincel / Spray like Blur; BMI-157 (`Should`, `S`, lane ui → Dev UI) the brush and eraser size maximum rises from `MAX_BRUSH = 400` to the full screen width.
+**Order and dependencies:** BMI-157 → BMI-155 → BMI-154 → BMI-156. BMI-154 must land before BMI-156, because the Eraser's Pincel reuses the real Pincel engine; until then it behaves like Sólido. BMI-157 and BMI-155 are UI-only and independent; BMI-154 and BMI-156 may touch the engine (`src/engine/history.ts`, `renderer.ts`, possibly `soft-stroke.ts`) and the editor. All four write `src/ui/editor.ts` and/or `src/ui/EditorWorkspace.vue`, so they run one at a time in the ui lane (D-046's two-writer exception needs no shared file; these share files). No team shared-file lock (`package.json`, `pnpm-lock.yaml`, `vite.config.ts`, `playwright.config.ts`, `src/main.ts`, `README.md`) is expected; none of the four needs a new dependency.
+**Why:** he asked for each of them in BLU-428 and now approved them as the next editor work; they are real requested work, not ideas to drop.
+**Decided by:** Ícaro, directly (BLU-611, "sim para tudo", 2026-12-05T04:51:40Z).
+**Affects:** BMI-154 to BMI-157 (`Idea`/`Later` → `Ready`, sizes and dependencies set), D-056 (followed by this decision), `status.md` "Now" and the log. Nothing is `Done` until each merges to `main`.
+**Order note (2026-12-07, BLU-693):** the order above (BMI-157 → BMI-155 → BMI-154 → BMI-156) is the plan, not a lock. Ícaro dispatched **BMI-154 first** by explicit request (BLU-693), so BMI-154 is `Review` on PR #72 while BMI-155 and BMI-157 stay `Ready`; BMI-156 is `Blocked` on BMI-154's merge and starts only after that. The dependency (BMI-154 before BMI-156) holds; only the sequence changed, and nothing is cut or deferred.
+
 ### D-060 — Confirm before leaving the editor with unsaved work (2026-12-02)
 
 **Decision:** Ícaro asked in the BLU-230 comment of 2026-12-02 (relayed to PM in BLU-576): "Se já tiver trabalho feito em alguma imagem (qualquer alteração > 0) e o usuário clicar na logo da topbar para voltar à home, abrir um popup avisando que o trabalho será perdido: ação padrão = continuar editando (botão principal), ação de sair discreta/oculta para evitar clique acidental. Se só fez upload, sem trabalho, voltar normal." The work is **BMI-161**, a `Should`, `S`, lane ui → Dev UI item, `Ready`: when at least one change is applied (the operation list is not empty) and the user clicks the topbar logo, a dialog warns the work will be lost; the default/primary action continues editing, "leave and discard" is secondary and discreet, and an upload with no changes navigates straight home. `en` and `pt-BR`, with an e2e for both paths.
@@ -109,6 +119,8 @@ The URL is now `https://blurmyimage.vercel.app` (200), set by Ícaro as the proj
 **Nothing is cut:** every part he named is recorded. Until each ships, BMI-153 keeps today's behavior: the Pincel box is enabled and behaves like Sólido (`map_to_solid`) until the real Pincel engine (BMI-154), the "Blur entire image" button keeps working, the Eraser stays as it is, and the size maximum stays `MAX_BRUSH = 400`. (Corrected 2026-12-02, BLU-555: the earlier text said Pincel was disabled with a "coming soon" hint, which the shipped code on PR #55 contradicts — the three applicators `solid`, `brush` and `spray` are all selectable, and `brush` maps to the same solid stroke as `solid`.)
 **Decided by:** Ícaro, directly (BLU-428, 2026-11-30), relayed to PM for registration in BLU-430.
 **Affects:** new BMI-154 to BMI-157 (`Idea`, `Later`), BMI-153's criteria 4, 6 and 7, `status.md`.
+**Followed by D-061 (2026-12-05):** Ícaro approved all four in BLU-611 ("sim para tudo"); they are now `Ready` in the current work, with size, dependencies and order set there. Nothing is cut.
+**The Pincel mechanism (clarified 2026-12-07, BLU-693):** `map_to_solid` was only the stand-in that BMI-153 shipped. The real Pincel (BMI-154) uses **speed-based strength** (slower movement lays down more effect) and a **taper at the stroke's start and end**, not a solid round mask. BMI-154 is `Review` on PR #72 (`8affaab`); `map_to_solid` stays on `main` only until that PR merges.
 
 ### D-055 — The editor menu is reorganized: two tools, a separator, an Effect section and the applicator boxes (2026-11-30)
 
@@ -142,6 +154,7 @@ The URL is now `https://blurmyimage.vercel.app` (200), set by Ícaro as the proj
 **What changes here:** the home's section `## Blur is not redaction` (`docs/marketing/landing/home.md`) today tells the reader to use a solid box in another editor. When the sister product has a name and a public URL, that section points to it (BMI-151). The FAQ "Can blurred text be read?" points to it too, if the Copywriter finds that it fits; that is a copy call, not new scope.
 
 **Condition met (2026-12-04):** Ícaro gave the name and the public URL — **shotmask**, https://shotmask.vercel.app/ (PM read HTTP 200) — so BMI-151 leaves `Blocked` and becomes `Ready`. Marketing writes the link first; the ui step waits for BMI-149's merge (BLU-613) because both write `index.html`. Nothing is cut.
+**Done (2026-12-07):** the section and the FAQ now point to shotmask in `en` and `pt-BR` on `main`. The copy landed in PR #66 (`614932e`, `docs/marketing/landing/home.md`) and the `index.html` change in PR #69 (`255cece0a7aef758daa408297a20c45d54a18b11`, merged by Ícaro at 2026-12-07T10:11:41Z); the production home carries the link. BMI-151 is `Done`.
 **What does not change:** BMI-104 (a solid box in this editor) stays in `Later` exactly as D-033 left it. No status change, nothing cut. The sister product is a different product; it does not replace BMI-104 and does not remove it.
 **Open, with default (Q-031):** does the sister product make BMI-104 unnecessary? Recommendation: no, keep BMI-104 in `Later` and revisit when the sister product ships. **Default in force: BMI-104 stays as is.** Ícaro overrides by saying so.
 **Why:** Ícaro's direction; the section should send readers to a tool that really hides text instead of to "another editor".
@@ -198,6 +211,8 @@ Recommendation: the worker first measures what moving the editor's panels into t
 After this decision, BMI-099 (the pages) keeps its own budget criterion: if it doesn't fit 50 / 199, its worker stops with the numbers and the budget comes back to Ícaro.
 
 **Affects:** `package.json` (`size-limit`) and `docs/quality.md` "Performance", both in BMI-098's change; BMI-098 (its budget criterion is met by the new limits), BMI-099 (its budget criterion now measures against 50 / 199), `status.md` "Blocked" 16 and 21.
+
+**Update (2026-12-07, BLU-693):** the "All JS except the WebP encoder" limit rises from **201 to 202 kB** (the "Initial JS" limit stays 51 kB) in `package.json` on the BMI-154 branch (`8affaab`, PR #72), to fit the real Pincel engine. Ícaro approved the bump on card `51206050` (relayed via the Orquestrador in BLU-693). This is the same kind of measured, approved budget change as the original decision; nothing is dropped to fit. BMI-154's and BMI-156's gate criteria now cite 51 / 202 kB.
 
 ### D-046 — Parallel work: two code writers in the ui lane, and the builds don't wait for Ícaro's review of the renders (2026-11-24)
 
