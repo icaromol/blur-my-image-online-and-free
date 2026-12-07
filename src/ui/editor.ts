@@ -7,6 +7,7 @@ import {
   toOperations,
 } from "../engine/history";
 import { loadRenderer, type Renderer } from "../engine/load-renderer";
+import { speedStrength } from "../engine/pincel";
 import { errorCode } from "../errors";
 import { downloadBlob, exportFileName } from "../export/download";
 import {
@@ -84,6 +85,7 @@ export function useEditor() {
   const canRedo = computed(() => revision.value >= 0 && history.canRedo);
 
   let activeStroke: Stroke | null = null;
+  let lastSample: { point: Point; time: number } | null = null;
   let frame = 0;
 
   // The renderer chunk loads after first paint. An image opened before it arrives waits
@@ -166,6 +168,7 @@ export function useEditor() {
         : null;
       history.clear();
       activeStroke = null;
+      lastSample = null;
       fileName.value = name;
       hasImage.value = true;
       commit();
@@ -202,15 +205,24 @@ export function useEditor() {
     commit();
   }
 
-  function beginStroke(point: Point, diameter: number): void {
+  function beginStroke(point: Point, diameter: number, time = 0): void {
     if (!hasImage.value) return;
     activeStroke = { diameter, points: [point] };
+    lastSample = { point, time };
     if (tool.value === "eraser") {
       history.push({ kind: "erase", stroke: activeStroke });
     } else if (applicator.value === "spray") {
       activeStroke.softness = softness.value / 100;
       history.push({
         kind: "spray",
+        settings: { ...settings },
+        stroke: activeStroke,
+      });
+    } else if (applicator.value === "brush") {
+      activeStroke.pincel = true;
+      activeStroke.strength = [1];
+      history.push({
+        kind: "brush",
         settings: { ...settings },
         stroke: activeStroke,
       });
@@ -224,8 +236,15 @@ export function useEditor() {
     commit();
   }
 
-  function extendStroke(point: Point): void {
+  function extendStroke(point: Point, time = 0): void {
     if (!activeStroke) return;
+    if (activeStroke.pincel && activeStroke.strength) {
+      const previous = lastSample?.point ?? activeStroke.points.at(-1) ?? point;
+      const distance = Math.hypot(point.x - previous.x, point.y - previous.y);
+      const elapsed = lastSample ? time - lastSample.time : 0;
+      activeStroke.strength.push(speedStrength(distance, elapsed));
+      lastSample = { point, time };
+    }
     activeStroke.points.push(point);
     scheduleRender();
   }
@@ -233,6 +252,7 @@ export function useEditor() {
   function endStroke(): void {
     if (!activeStroke) return;
     activeStroke = null;
+    lastSample = null;
     renderNow();
   }
 
