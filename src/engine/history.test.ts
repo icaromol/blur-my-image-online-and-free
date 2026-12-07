@@ -104,6 +104,20 @@ describe("toOperations", () => {
     expect(ops).toHaveLength(2);
   });
 
+  it("does not merge a Pincel stroke with a solid brush stroke", () => {
+    const pincel: Stroke = {
+      diameter: 10,
+      points: [{ x: 1, y: 0 }],
+      pincel: true,
+      strength: [1],
+    };
+    const ops = toOperations([
+      { kind: "brush", settings: light, stroke: stroke(1) },
+      { kind: "brush", settings: light, stroke: pincel },
+    ]);
+    expect(ops).toHaveLength(2);
+  });
+
   it("groups consecutive eraser strokes into one restore operation", () => {
     const a = stroke(1);
     const b = stroke(2);

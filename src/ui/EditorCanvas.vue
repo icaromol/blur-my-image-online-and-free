@@ -13,8 +13,8 @@ const props = defineProps<{
   imageSize: ImageSize;
 }>();
 const emit = defineEmits<{
-  strokeStart: [point: Point, diameter: number];
-  strokeMove: [point: Point];
+  strokeStart: [point: Point, diameter: number, time: number];
+  strokeMove: [point: Point, time: number];
   strokeEnd: [];
   command: [command: CanvasCommand];
   viewport: [size: ImageSize];
@@ -85,7 +85,7 @@ function onDown(event: PointerEvent) {
   if (pointerId !== null) return;
   pointerId = event.pointerId;
   props.canvas.setPointerCapture(event.pointerId);
-  emit("strokeStart", toImage(event), props.brushSize);
+  emit("strokeStart", toImage(event), props.brushSize, event.timeStamp);
 }
 
 function onMove(event: PointerEvent) {
@@ -100,7 +100,7 @@ function onMove(event: PointerEvent) {
   }
   if (event.pointerId !== pointerId) return;
   for (const coalesced of event.getCoalescedEvents?.() ?? [event])
-    emit("strokeMove", toImage(coalesced));
+    emit("strokeMove", toImage(coalesced), coalesced.timeStamp);
 }
 
 function onKeydown(event: KeyboardEvent) {
