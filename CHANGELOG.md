@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.10.0...v0.11.0) (2026-12-08)
+
+
+### Features
+
+* **ui:** let the brush and eraser size reach the full screen width ([#74](https://github.com/icaromol/blur-my-image-online-and-free/issues/74)) ([f12bd0a](https://github.com/icaromol/blur-my-image-online-and-free/commit/f12bd0aa04233ccf57c2145de0743322e0666109))
+
 ## [0.10.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.9.0...v0.10.0) (2026-12-07)
 
 
