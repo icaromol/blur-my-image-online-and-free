@@ -8,7 +8,7 @@ Each question carries a recommendation and the default in force, so work doesn't
 
 ### Q-034 — Should the brush grow back when the user zooms out?
 
-BMI-157 makes the brush's maximum follow the viewport (viewport width ÷ zoom). As built, a `watch` clamps the brush down when the maximum shrinks (zoom in) and does not restore it when the maximum grows again (zoom out): a user who zooms in loses a large brush and must drag the slider again after zooming out. The Revisor flagged this as non-blocking note 2 in BLU-697. Recommendation: remember the last user-chosen size and restore it on zoom out when the constraint allows, because losing the size is surprising; it is a small, separate follow-up, not part of BMI-157. **Default in force: keep the current behavior (shrink on zoom in, no restore on zoom out).** Raised 2026-12-07 (BLU-699).
+BMI-157 makes the brush's maximum follow the viewport (viewport width ÷ zoom). As built, a `watch` clamps the brush down when the maximum shrinks (zoom in) and does not restore it when the maximum grows again (zoom out): a user who zooms in loses a large brush and must drag the slider again after zooming out. The Revisor flagged this as non-blocking note 2 in BLU-697. Recommendation: remember the last user-chosen size and restore it on zoom out when the constraint allows, because losing the size is surprising; it is a small, separate follow-up, not part of BMI-157. **Default in force: keep the current behavior (shrink on zoom in, no restore on zoom out).** Raised 2026-12-07 (BLU-699). **Answered 2026-12-07 (BLU-611 mission `211503a0`, direct):** keep the current behavior — the brush shrinks on zoom in and is not restored on zoom out; no follow-up item is opened. Recorded in D-062.
 
 ### Q-033 — Does the unsaved-work warning cover only the topbar logo, or every way out of the editor?
 
@@ -72,6 +72,14 @@ The URL is now `https://blurmyimage.vercel.app` (200), set by Ícaro as the proj
 
 ## Decisions
 
+### D-062 — Mission: finish the whole backlog; BMI-145, BMI-147, BMI-149, BMI-066, BMI-157, BMI-162, BMI-163 and Q-034 are pre-approved (2026-12-07)
+
+**Decision:** Ícaro gave PM a standing mission on 2026-12-07 (BLU-611 comment `211503a0`, direct, from the board): "concluir TODO o backlog do Blur My Image sem perguntas, escolhendo sempre a melhor opção e registrando cada decisão e porquê." He pre-approved **BMI-147, BMI-149, BMI-066, BMI-145 (v1), BMI-157, BMI-163, Q-034 (default: current behavior) and BMI-162**, and set two constraints: merges are the Git agent's (BLU-703 covers the open PRs) and at most two agents run at once. At the end he wants a full report of what ran and which decisions were made.
+**Why:** he wants the remaining backlog carried to the end without waiting on him for each step; the pre-approval replaces the usual per-item yes, and the "best option" rule means PM records a `D-###` for each call instead of asking.
+**Nothing is cut:** every item keeps its ID and scope. Pre-approval is permission to move and build, not to shrink. Any real scope change still waits for his direct yes.
+**Decided by:** Ícaro, directly (BLU-611, `211503a0`, 2026-12-07T16:12:16Z).
+**Affects:** BMI-145 (`Done`, PR #70), BMI-154 (`Done`, PR #72, unblocking BMI-156), BMI-156/162/163 (`Ready`), BMI-157 (`Review`, PR #74), Q-034 (closed, default confirmed), `status.md` "Now" and the log.
+
 ### D-061 — BMI-154 to BMI-157 are approved and enter the current work as `Ready` (2026-12-05)
 
 **Decision:** Ícaro answered **"sim para tudo"** in BLU-611 on 2026-12-05T04:51:40Z (direct, from the board) to the dispatcher's list that named exactly four items: **BMI-154** (the real Pincel applicator), **BMI-155** ("Blur entire image" as a checkbox), **BMI-156** (the Eraser gets the same three applicators) and **BMI-157** (brush and eraser size up to the full screen width). All four move from `Idea`/`Later` into the current work as `Ready`; this is a direct scope addition by Ícaro, nothing is cut and nothing is deferred. They were already recorded as separate work in D-056; this decision approves them and sets their size, dependencies and order.
@@ -80,7 +88,7 @@ The URL is now `https://blurmyimage.vercel.app` (200), set by Ícaro as the proj
 **Why:** he asked for each of them in BLU-428 and now approved them as the next editor work; they are real requested work, not ideas to drop.
 **Decided by:** Ícaro, directly (BLU-611, "sim para tudo", 2026-12-05T04:51:40Z).
 **Affects:** BMI-154 to BMI-157 (`Idea`/`Later` → `Ready`, sizes and dependencies set), D-056 (followed by this decision), `status.md` "Now" and the log. Nothing is `Done` until each merges to `main`.
-**Order note (2026-12-07, BLU-693):** the order above (BMI-157 → BMI-155 → BMI-154 → BMI-156) is the plan, not a lock. Ícaro dispatched **BMI-154 first** by explicit request (BLU-693), so BMI-154 is `Review` on PR #72 while BMI-155 and BMI-157 stay `Ready`; BMI-156 is `Blocked` on BMI-154's merge and starts only after that. The dependency (BMI-154 before BMI-156) holds; only the sequence changed, and nothing is cut or deferred.
+**Order note (2026-12-07, BLU-693):** the order above (BMI-157 → BMI-155 → BMI-154 → BMI-156) is the plan, not a lock. Ícaro dispatched **BMI-154 first** by explicit request (BLU-693), so BMI-154 is `Review` on PR #72 while BMI-155 and BMI-157 stay `Ready`; BMI-156 is `Blocked` on BMI-154's merge and starts only after that. The dependency (BMI-154 before BMI-156) holds; only the sequence changed, and nothing is cut or deferred. **Update (2026-12-07, BLU-708):** BMI-154 merged as `d00bb34`, so BMI-156 is now `Ready`; BMI-157 is `Review` on PR #74 and BMI-155 is `Ready`.
 
 ### D-060 — Confirm before leaving the editor with unsaved work (2026-12-02)
 
@@ -124,7 +132,7 @@ The URL is now `https://blurmyimage.vercel.app` (200), set by Ícaro as the proj
 **Decided by:** Ícaro, directly (BLU-428, 2026-11-30), relayed to PM for registration in BLU-430.
 **Affects:** new BMI-154 to BMI-157 (`Idea`, `Later`), BMI-153's criteria 4, 6 and 7, `status.md`.
 **Followed by D-061 (2026-12-05):** Ícaro approved all four in BLU-611 ("sim para tudo"); they are now `Ready` in the current work, with size, dependencies and order set there. Nothing is cut.
-**The Pincel mechanism (clarified 2026-12-07, BLU-693):** `map_to_solid` was only the stand-in that BMI-153 shipped. The real Pincel (BMI-154) uses **speed-based strength** (slower movement lays down more effect) and a **taper at the stroke's start and end**, not a solid round mask. BMI-154 is `Review` on PR #72 (`8affaab`); `map_to_solid` stays on `main` only until that PR merges.
+**The Pincel mechanism (clarified 2026-12-07, BLU-693):** `map_to_solid` was only the stand-in that BMI-153 shipped. The real Pincel (BMI-154) uses **speed-based strength** (slower movement lays down more effect) and a **taper at the stroke's start and end**, not a solid round mask. BMI-154 merged as `d00bb34` (PR #72, 2026-12-07), so the real Pincel replaces `map_to_solid` on `main`.
 
 ### D-055 — The editor menu is reorganized: two tools, a separator, an Effect section and the applicator boxes (2026-11-30)
 
