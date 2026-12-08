@@ -11,6 +11,10 @@ export interface Stroke {
   points: Point[];
   // 0 or absent is a hard edge; 1 is fully feathered.
   softness?: number;
+  // A Pincel stroke: soft dabs whose alpha comes from the pointer speed and a taper.
+  pincel?: boolean;
+  // One speed strength per point, parallel to `points`; only for a Pincel stroke.
+  strength?: number[];
 }
 
 export type Action =
@@ -21,6 +25,10 @@ export type Action =
 
 function strokeSoftness(stroke: Stroke | undefined): number {
   return stroke?.softness ?? 0;
+}
+
+function strokePincel(stroke: Stroke | undefined): boolean {
+  return stroke?.pincel ?? false;
 }
 
 export type Mask = "whole" | readonly Stroke[];
@@ -46,7 +54,8 @@ export function toOperations(actions: readonly Action[]): Operation[] {
         last?.kind === "effect" &&
         last.mask !== "whole" &&
         sameSettings(last.settings, action.settings) &&
-        strokeSoftness(last.mask.at(-1)) === strokeSoftness(action.stroke)
+        strokeSoftness(last.mask.at(-1)) === strokeSoftness(action.stroke) &&
+        strokePincel(last.mask.at(-1)) === strokePincel(action.stroke)
       ) {
         operations[operations.length - 1] = {
           ...last,

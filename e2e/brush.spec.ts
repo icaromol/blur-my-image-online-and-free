@@ -43,24 +43,6 @@ test("painting twice with the same setting doesn't compound", async ({
     expect(twice.pixel(x, HEIGHT / 2)).toEqual(once.pixel(x, HEIGHT / 2));
 });
 
-test("the Pincel applicator maps to Solid until the real brush lands", async ({
-  page,
-}) => {
-  await paint(page, [20, HEIGHT / 2], [80, HEIGHT / 2]);
-  const solid = await decode(page, await download(page));
-
-  await page.getByRole("button", { name: "Blur entire image" }).focus();
-  await page.keyboard.press("ControlOrMeta+z");
-  await page
-    .getByRole("radiogroup", { name: "Applicator" })
-    .getByText("Brush", { exact: true })
-    .click();
-  await paint(page, [20, HEIGHT / 2], [80, HEIGHT / 2]);
-  const pincel = await decode(page, await download(page));
-
-  expect(pincel.bytes.equals(solid.bytes)).toBe(true);
-});
-
 test("the eraser brings back the original pixels", async ({ page }) => {
   await page.getByRole("button", { name: "Blur entire image" }).click();
   await editorCanvas(page).focus();

@@ -14,6 +14,7 @@ import {
 import type { ImageSize } from "../image-size";
 import { effectFilters } from "./effects";
 import type { Operation, Stroke } from "./history";
+import { PINCEL_SOFTNESS, pincelDabs } from "./pincel";
 import { clampSoftness, dabPositions, gradientProfile } from "./soft-stroke";
 
 interface Targets {
@@ -204,6 +205,11 @@ export class Renderer {
 
   private drawMask(operation: Operation): void {
     if (!this.targets || operation.mask === "whole") return;
+    // The taper depends on where the stroke ends, so a Pincel stroke is stamped again whole
+    // on every extension instead of appending dabs.
+    const redraw = operation.mask.some((stroke) => stroke.pincel);
+    if (redraw)
+      for (const stroke of operation.mask) this.drawnPoints.set(stroke, 0);
     const container = new Container();
     const graphics = new Graphics();
     let hasGraphics = false;
@@ -211,7 +217,9 @@ export class Renderer {
       const drawn = this.drawnPoints.get(stroke) ?? 0;
       if (drawn >= stroke.points.length) continue;
       const softness = clampSoftness(stroke.softness ?? 0);
-      if (softness > 0) {
+      if (stroke.pincel) {
+        this.stampPincelStroke(container, stroke);
+      } else if (softness > 0) {
         this.stampSoftStroke(container, stroke, drawn, softness);
       } else {
         drawStroke(graphics, stroke, drawn);
@@ -223,9 +231,27 @@ export class Renderer {
     this.app.renderer.render({
       container,
       target: this.targets.mask,
-      clear: false,
+      clear: redraw,
+      clearColor: [0, 0, 0, 0],
     });
     container.destroy({ children: true });
+  }
+
+  private stampPincelStroke(container: Container, stroke: Stroke): void {
+    const texture = this.dabTexture(PINCEL_SOFTNESS);
+    for (const dab of pincelDabs(
+      stroke.points,
+      stroke.strength ?? [],
+      stroke.diameter,
+    )) {
+      const sprite = new Sprite(texture);
+      sprite.anchor.set(0.5);
+      sprite.width = stroke.diameter;
+      sprite.height = stroke.diameter;
+      sprite.position.set(dab.x, dab.y);
+      sprite.alpha = dab.alpha;
+      container.addChild(sprite);
+    }
   }
 
   private stampSoftStroke(
