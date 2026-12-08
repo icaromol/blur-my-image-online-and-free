@@ -32,7 +32,7 @@ export type Tool = "blur" | "eraser";
 export type Applicator = "solid" | "brush" | "spray";
 
 export const MIN_BRUSH = 4;
-export const MAX_BRUSH = 400;
+const UNLOADED_MAX_BRUSH = 400;
 
 export interface DownscaleNotice {
   original: ImageSize;
@@ -80,6 +80,20 @@ export function useEditor() {
   const zoomPercentValue = computed(() => zoomPercent(zoom.value));
   const canZoomIn = computed(() => !atMaxZoom(zoom.value));
   const canZoomOut = computed(() => !atMinZoom(zoom.value));
+
+  // The brush is in source-image pixels, so the widest stroke that still fits the screen
+  // is the visible width divided by the zoom. It never goes past the image width.
+  const maxBrush = computed(() => {
+    if (imageSize.width <= 0) return UNLOADED_MAX_BRUSH;
+    if (viewportSize.width <= 0 || zoom.value <= 0) return imageSize.width;
+    return Math.max(
+      MIN_BRUSH,
+      Math.min(imageSize.width, Math.round(viewportSize.width / zoom.value)),
+    );
+  });
+  watch(maxBrush, (max) => {
+    if (brushSize.value > max) brushSize.value = max;
+  });
 
   const canUndo = computed(() => revision.value >= 0 && history.canUndo);
   const canRedo = computed(() => revision.value >= 0 && history.canRedo);
@@ -268,7 +282,7 @@ export function useEditor() {
 
   function resizeBrush(factor: number): void {
     brushSize.value = Math.round(
-      Math.min(MAX_BRUSH, Math.max(MIN_BRUSH, brushSize.value * factor)),
+      Math.min(maxBrush.value, Math.max(MIN_BRUSH, brushSize.value * factor)),
     );
   }
 
@@ -334,6 +348,7 @@ export function useEditor() {
     tool,
     applicator,
     brushSize,
+    maxBrush,
     softness,
     format,
     fileName,
