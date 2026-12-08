@@ -52,7 +52,7 @@ test("the brush reaches the full image width and the stroke covers it", async ({
 
 test("a full-width brush is clipped at the image edge", async ({ page }) => {
   await page.getByRole("slider", { name: "Brush size" }).fill(String(WIDTH));
-  await paint(page, [0, HEIGHT / 2], [0, HEIGHT / 2]);
+  await paint(page, [1, HEIGHT / 2], [1, HEIGHT / 2]);
   const image = await decode(page, await download(page));
   expect(
     isOriginalChecker(gray(image.pixel(50, HEIGHT / 2)), 50, HEIGHT / 2),
