@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.11.1](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.11.0...v0.11.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **ui:** keep the minimum brush size before the viewport is measured ([#79](https://github.com/icaromol/blur-my-image-online-and-free/issues/79)) ([f194704](https://github.com/icaromol/blur-my-image-online-and-free/commit/f194704338c36c6365925f930e763beb2441166a))
+
+
+### Performance Improvements
+
+* **engine:** make the Pincel stroke redraw incremental instead of O(n²) ([#77](https://github.com/icaromol/blur-my-image-online-and-free/issues/77)) ([bd62496](https://github.com/icaromol/blur-my-image-online-and-free/commit/bd6249637c1d33b665775e7752f7ca91a09920be))
+
 ## [0.11.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.10.0...v0.11.0) (2026-12-08)
 
 
