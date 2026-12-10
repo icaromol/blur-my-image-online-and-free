@@ -193,6 +193,16 @@ describe("brush size", () => {
     expect(editor.maxBrush.value).toBe(1600);
   });
 
+  it("keeps the minimum brush size before the viewport is measured", async () => {
+    mocks.decodeImage.mockResolvedValueOnce({
+      bitmap: { width: 2, height: 2, close: vi.fn() },
+    });
+    const editor = useEditor();
+    await editor.open(blob, "tiny.png");
+
+    expect(editor.maxBrush.value).toBe(4);
+  });
+
   it("clamps the size to the maximum when the zoom makes the screen narrower", async () => {
     const editor = useEditor();
     editor.setViewport({ width: 800, height: 600 });

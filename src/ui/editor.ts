@@ -85,7 +85,8 @@ export function useEditor() {
   // is the visible width divided by the zoom. It never goes past the image width.
   const maxBrush = computed(() => {
     if (imageSize.width <= 0) return UNLOADED_MAX_BRUSH;
-    if (viewportSize.width <= 0 || zoom.value <= 0) return imageSize.width;
+    if (viewportSize.width <= 0 || zoom.value <= 0)
+      return Math.max(MIN_BRUSH, imageSize.width);
     return Math.max(
       MIN_BRUSH,
       Math.min(imageSize.width, Math.round(viewportSize.width / zoom.value)),
