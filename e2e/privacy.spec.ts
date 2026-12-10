@@ -1,5 +1,5 @@
 import { expect, type Request, test } from "@playwright/test";
-import { download, openImage, paint } from "./helpers";
+import { applyWholeImage, download, openImage, paint } from "./helpers";
 
 interface Violation {
   directive: string;
@@ -37,7 +37,7 @@ test("a local image never leaves the page and the full flow stays within the CSP
 
   await openImage(page, "checker");
   await page.locator("#app").getByText("Motion", { exact: true }).click();
-  await page.getByRole("button", { name: "Blur entire image" }).click();
+  await applyWholeImage(page);
   await page.getByRole("button", { name: "Eraser" }).click();
   await paint(page, [20, 50], [150, 60]);
   await page.locator("#app").getByText("Pixelate", { exact: true }).click();

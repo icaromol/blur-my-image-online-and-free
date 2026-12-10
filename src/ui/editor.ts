@@ -59,6 +59,7 @@ export function useEditor() {
   });
   const tool = ref<Tool>("blur");
   const applicator = ref<Applicator>("solid");
+  const wholeImageArmed = ref(false);
   const brushSize = ref(40);
   const softness = ref(50);
   const format = ref<ExportFormat>("png");
@@ -184,6 +185,7 @@ export function useEditor() {
       history.clear();
       activeStroke = null;
       lastSample = null;
+      wholeImageArmed.value = false;
       fileName.value = name;
       hasImage.value = true;
       commit();
@@ -222,6 +224,11 @@ export function useEditor() {
 
   function beginStroke(point: Point, diameter: number, time = 0): void {
     if (!hasImage.value) return;
+    if (wholeImageArmed.value) {
+      wholeImageArmed.value = false;
+      blurEntireImage();
+      return;
+    }
     activeStroke = { diameter, points: [point] };
     lastSample = { point, time };
     if (tool.value === "eraser") {
@@ -348,6 +355,7 @@ export function useEditor() {
     settings,
     tool,
     applicator,
+    wholeImageArmed,
     brushSize,
     maxBrush,
     softness,

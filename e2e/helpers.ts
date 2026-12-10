@@ -57,9 +57,17 @@ export async function openImage(
     mimeType: "image/png",
     buffer: await makePng(page, pattern),
   });
-  await expect(
-    page.getByRole("button", { name: "Blur entire image" }),
-  ).toBeEnabled();
+  await expect(wholeImageCheckbox(page)).toBeEnabled();
+}
+
+export function wholeImageCheckbox(page: Page) {
+  return page.getByRole("checkbox", { name: "Blur entire image" });
+}
+
+// Arms the whole-image action and clicks the canvas to apply it.
+export async function applyWholeImage(page: Page) {
+  await wholeImageCheckbox(page).check();
+  await page.locator("canvas").click();
 }
 
 export async function setIntensity(page: Page, value: number) {

@@ -16,7 +16,7 @@ const props = defineProps<{ editor: Editor; canvas: HTMLCanvasElement }>();
 defineEmits<{ command: [command: Command | CanvasCommand] }>();
 
 const { t, n } = useTranslation();
-const { settings, tool, applicator, brushSize, maxBrush, softness, format, canUndo, canRedo, imageSize, zoom } = props.editor;
+const { settings, tool, applicator, wholeImageArmed, brushSize, maxBrush, softness, format, canUndo, canRedo, hasImage, imageSize, zoom } = props.editor;
 </script>
 
 <template>
@@ -59,7 +59,15 @@ const { settings, tool, applicator, brushSize, maxBrush, softness, format, canUn
         <EffectSettings v-model:angle="settings.angle" :effect="settings.effect" />
         <ApplicatorControls v-if="tool === 'blur'" v-model:applicator="applicator" v-model:intensity="settings.intensity" />
         <div class="box">
-          <button type="button" class="primary" @click="editor.blurEntireImage">{{ t("toolbar.blurEntire") }}</button>
+          <label class="whole-image">
+            <input
+              v-model="wholeImageArmed"
+              type="checkbox"
+              :aria-label="t('toolbar.blurEntire')"
+              :disabled="!hasImage"
+            />
+            <span>{{ t("toolbar.blurEntire") }}</span>
+          </label>
         </div>
         <div class="box">
           <SliderCard
@@ -100,6 +108,24 @@ const { settings, tool, applicator, brushSize, maxBrush, softness, format, canUn
 </template>
 
 <style scoped>
+.whole-image {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.whole-image input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.whole-image input:disabled {
+  cursor: not-allowed;
+}
+
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

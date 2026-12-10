@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import {
+  applyWholeImage,
   decode,
   download,
   HEIGHT,
@@ -79,7 +80,7 @@ test("painting twice with the same setting doesn't compound", async ({
 });
 
 test("the eraser brings back the original pixels", async ({ page }) => {
-  await page.getByRole("button", { name: "Blur entire image" }).click();
+  await applyWholeImage(page);
   await editorCanvas(page).focus();
   await page.keyboard.press("e");
   await expect(page.getByRole("button", { name: "Eraser" })).toHaveAttribute(
@@ -100,7 +101,7 @@ test("undo and redo step through strokes", async ({ page }) => {
   const point: [number, number] = [50, HEIGHT / 2];
 
   // Ctrl/Cmd shortcuts work with focus anywhere outside text fields.
-  await page.getByRole("button", { name: "Blur entire image" }).focus();
+  await page.getByRole("checkbox", { name: "Blur entire image" }).focus();
   await page.keyboard.press("ControlOrMeta+z");
   const undone = await decode(page, await download(page));
   expect(isOriginalChecker(gray(undone.pixel(...point)), ...point)).toBe(true);
@@ -133,7 +134,7 @@ test("single-key shortcuts do nothing while focus is outside the image", async (
   page,
 }) => {
   const size = page.getByRole("slider", { name: "Brush size" });
-  await page.getByRole("button", { name: "Blur entire image" }).focus();
+  await page.getByRole("checkbox", { name: "Blur entire image" }).focus();
   await page.keyboard.press("e");
   await page.keyboard.press("]");
   await expect(

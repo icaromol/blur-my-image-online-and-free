@@ -261,7 +261,7 @@ test("dropping an image with the page scrolled to the bottom brings the editor i
   }, png);
   await expect(page.locator("canvas")).toBeInViewport();
   await expect(
-    page.getByRole("button", { name: "Blur entire image" }),
+    page.getByRole("checkbox", { name: "Blur entire image" }),
   ).toBeInViewport();
 });
 
