@@ -67,7 +67,7 @@ test("undo and redo treat one spray stroke as one action", async ({ page }) => {
   await paint(page, [20, HEIGHT / 2], [80, HEIGHT / 2]);
   const point: [number, number] = [50, HEIGHT / 2];
 
-  await page.getByRole("button", { name: "Blur entire image" }).focus();
+  await page.getByRole("checkbox", { name: "Blur entire image" }).focus();
   await page.keyboard.press("ControlOrMeta+z");
   const undone = await decode(page, await download(page));
   expect(isOriginalChecker(gray(undone.pixel(...point)), ...point)).toBe(true);
@@ -97,7 +97,7 @@ test("a lower softness keeps the full blur closer to the stroke edge", async ({
   await paint(page, [20, HEIGHT / 2], [80, HEIGHT / 2]);
   const hard = await decode(page, await download(page));
 
-  await page.getByRole("button", { name: "Blur entire image" }).focus();
+  await page.getByRole("checkbox", { name: "Blur entire image" }).focus();
   await page.keyboard.press("ControlOrMeta+z");
   await setSoftness(page, 100);
   await paint(page, [20, HEIGHT / 2], [80, HEIGHT / 2]);
@@ -147,7 +147,7 @@ test("S does nothing while focus is outside the image", async ({ page }) => {
     .getByRole("radiogroup", { name: "Applicator" })
     .getByText("Solid", { exact: true })
     .click();
-  await page.getByRole("button", { name: "Blur entire image" }).focus();
+  await page.getByRole("checkbox", { name: "Blur entire image" }).focus();
   await page.keyboard.press("s");
   await expect(page.getByRole("radio", { name: "Solid" })).toBeChecked();
   await expect(page.getByRole("radio", { name: "Spray" })).not.toBeChecked();

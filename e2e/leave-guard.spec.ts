@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { openImage } from "./helpers";
+import { applyWholeImage, openImage } from "./helpers";
 
 const logo = (page: Page) =>
   page.getByRole("link", { name: "Blur My Image", exact: true });
@@ -12,7 +12,7 @@ const discard = (page: Page) =>
 
 async function edit(page: Page) {
   await openImage(page, "edge");
-  await page.getByRole("button", { name: "Blur entire image" }).click();
+  await applyWholeImage(page);
 }
 
 test.beforeEach(async ({ page }) => {

@@ -19,7 +19,7 @@ async function openSized(page: Page, width: number, height: number) {
     buffer: await makePng(page, "edge", width, height),
   });
   await expect(
-    page.getByRole("button", { name: "Blur entire image" }),
+    page.getByRole("checkbox", { name: "Blur entire image" }),
   ).toBeEnabled();
 }
 

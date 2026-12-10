@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import {
+  applyWholeImage,
   decode,
   download,
   HEIGHT,
@@ -72,7 +73,7 @@ function isContextLost(page: Page) {
 async function openBlurred(page: Page) {
   await openImage(page, "edge");
   await setIntensity(page, 100);
-  await page.getByRole("button", { name: "Blur entire image" }).click();
+  await applyWholeImage(page);
 }
 
 test.beforeEach(async ({ page }) => {
@@ -174,13 +175,12 @@ test("an operation applied after the restore builds on the restored edits", asyn
 }) => {
   await openImage(page, "edge");
   await setIntensity(page, 30);
-  const blur = page.getByRole("button", { name: "Blur entire image" });
-  await blur.click();
+  await applyWholeImage(page);
   const once = await decode(page, await download(page));
 
   await loseContext(page);
   await restoreContext(page);
-  await blur.click();
+  await applyWholeImage(page);
   const twice = await decode(page, await download(page));
 
   const x = WIDTH / 2 + 4;
@@ -212,7 +212,7 @@ test("an edit made while the context is lost is drawn when it returns", async ({
   await setIntensity(page, 100);
 
   await loseContext(page);
-  await page.getByRole("button", { name: "Blur entire image" }).click();
+  await applyWholeImage(page);
   await restoreContext(page);
 
   const image = await decode(page, await download(page));

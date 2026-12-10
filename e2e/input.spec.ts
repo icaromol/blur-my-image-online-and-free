@@ -2,7 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { makePng } from "./helpers";
 
 const blurButton = (page: Page) =>
-  page.getByRole("button", { name: "Blur entire image" });
+  page.getByRole("checkbox", { name: "Blur entire image" });
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");

@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { download, openImage } from "./helpers";
+import { applyWholeImage, download, openImage } from "./helpers";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const PATH = "/privacy-check/";
@@ -110,7 +110,7 @@ test("the home links here from the section and the footer, and the link works", 
 test("loads an image and downloads it", async ({ page }) => {
   await page.goto(PATH);
   await openImage(page, "edge", "photo.png");
-  await page.getByRole("button", { name: "Blur entire image" }).click();
+  await applyWholeImage(page);
   const file = await download(page);
   expect(file.suggestedFilename()).toBe("photo-blurred.png");
 });
