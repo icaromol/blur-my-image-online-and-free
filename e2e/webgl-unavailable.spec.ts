@@ -59,11 +59,12 @@ async function expectNothingUsable(
   downloads: string[],
 ) {
   await expect(page.getByRole("alert")).toHaveText(text.alert);
-  for (const name of [text.blur, text.download]) {
-    await expect(
-      page.getByRole("button", { name, disabled: false }),
-    ).toHaveCount(0);
-  }
+  await expect(
+    page.getByRole("checkbox", { name: text.blur, disabled: false }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: text.download, disabled: false }),
+  ).toHaveCount(0);
   await expect(
     page
       .getByRole("radiogroup", { name: text.effect })

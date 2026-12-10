@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { download, makePng, openImage } from "./helpers";
+import { applyWholeImage, download, makePng, openImage } from "./helpers";
 
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const SUFFIX = "| Blur My Image";
@@ -107,7 +107,7 @@ for (const { path, title, description, h1 } of PAGES) {
     test("loads an image and downloads it", async ({ page }) => {
       await page.goto(path);
       await openImage(page, "edge", "photo.png");
-      await page.getByRole("button", { name: "Blur entire image" }).click();
+      await applyWholeImage(page);
       const file = await download(page);
       expect(file.suggestedFilename()).toBe("photo-blurred.png");
     });

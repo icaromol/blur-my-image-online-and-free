@@ -76,7 +76,7 @@ test("the rail picks one tool at a time and keeps the selection in the accent", 
     await eraser.evaluate((el) => getComputedStyle(el).borderTopColor),
   ).toBe(accent);
 
-  await page.getByRole("button", { name: "Blur entire image" }).click();
+  await page.getByRole("checkbox", { name: "Blur entire image" }).click();
   await expect(eraser).toHaveAttribute("aria-pressed", "true");
 });
 

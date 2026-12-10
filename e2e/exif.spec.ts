@@ -120,7 +120,7 @@ async function openFixture(page: Page) {
     buffer: fixture,
   });
   await expect(
-    page.getByRole("button", { name: "Blur entire image" }),
+    page.getByRole("checkbox", { name: "Blur entire image" }),
   ).toBeEnabled();
 }
 
