@@ -14,7 +14,14 @@ import {
 import type { ImageSize } from "../image-size";
 import { effectFilters } from "./effects";
 import type { Operation, Stroke } from "./history";
-import { PINCEL_SOFTNESS, pincelDabs } from "./pincel";
+import {
+  PINCEL_SOFTNESS,
+  type PincelDab,
+  pincelDabs,
+  pincelDabsSplit,
+  pincelLength,
+  pincelStableLength,
+} from "./pincel";
 import { clampSoftness, dabPositions, gradientProfile } from "./soft-stroke";
 
 interface Targets {
@@ -43,6 +50,11 @@ export class Renderer {
   private rendered: readonly Operation[] = [];
   private drawnPoints = new WeakMap<Stroke, number>();
   private readonly dabTextures = new Map<number, Texture>();
+  // Settled part of the current Pincel mask, kept across frames so only the moving end taper
+  // is restamped. Null until a Pincel stroke grows past its stable length.
+  private pincelBody: RenderTexture | null = null;
+  private pincelActiveStroke: Stroke | null = null;
+  private pincelStableCount = 0;
 
   private constructor(private readonly app: Application<WebGLRenderer>) {
     app.stage.addChild(this.display);
@@ -156,6 +168,7 @@ export class Renderer {
   private renderAll(operations: readonly Operation[]): void {
     if (!this.targets || !this.original) return;
     this.drawnPoints = new WeakMap();
+    this.resetPincelMask();
     this.draw(new Sprite(this.original), this.targets.result);
     for (const operation of operations) this.apply(operation);
   }
@@ -175,6 +188,8 @@ export class Renderer {
       filter.destroy();
     }
     if (operation.mask !== "whole") {
+      if (operation.mask.some((stroke) => stroke.pincel))
+        this.resetPincelMask();
       this.app.renderer.render({
         container: new Container(),
         target: targets.mask,
@@ -205,11 +220,12 @@ export class Renderer {
 
   private drawMask(operation: Operation): void {
     if (!this.targets || operation.mask === "whole") return;
-    // The taper depends on where the stroke ends, so a Pincel stroke is stamped again whole
-    // on every extension instead of appending dabs.
-    const redraw = operation.mask.some((stroke) => stroke.pincel);
-    if (redraw)
-      for (const stroke of operation.mask) this.drawnPoints.set(stroke, 0);
+    // Strokes only merge into one mask when they share the Pincel flag, so a mask is all
+    // Pincel or none.
+    if (operation.mask.some((stroke) => stroke.pincel)) {
+      this.drawPincelMask(operation.mask);
+      return;
+    }
     const container = new Container();
     const graphics = new Graphics();
     let hasGraphics = false;
@@ -217,9 +233,7 @@ export class Renderer {
       const drawn = this.drawnPoints.get(stroke) ?? 0;
       if (drawn >= stroke.points.length) continue;
       const softness = clampSoftness(stroke.softness ?? 0);
-      if (stroke.pincel) {
-        this.stampPincelStroke(container, stroke);
-      } else if (softness > 0) {
+      if (softness > 0) {
         this.stampSoftStroke(container, stroke, drawn, softness);
       } else {
         drawStroke(graphics, stroke, drawn);
@@ -231,27 +245,146 @@ export class Renderer {
     this.app.renderer.render({
       container,
       target: this.targets.mask,
-      clear: redraw,
+      clear: false,
       clearColor: [0, 0, 0, 0],
     });
     container.destroy({ children: true });
   }
 
-  private stampPincelStroke(container: Container, stroke: Stroke): void {
+  // A Pincel stroke's end taper depends on where the stroke ends, so the whole stroke used to
+  // be restamped on every extension: O(n²) in the number of points. The settled dabs are kept
+  // in a body texture and only the moving tail is restamped, so each frame costs O(1) sprites
+  // while the exported pixels stay identical.
+  private drawPincelMask(strokes: readonly Stroke[]): void {
+    const targets = this.targets;
+    if (!targets) return;
+    const last = strokes[strokes.length - 1];
+    if (!last) return;
+    if (pincelLength(last.points) < pincelStableLength(last.diameter)) {
+      this.resetPincelMask();
+      const container = new Container();
+      for (const stroke of strokes)
+        this.stampPincelDabs(
+          container,
+          pincelDabs(stroke.points, stroke.strength ?? [], stroke.diameter),
+          stroke.diameter,
+        );
+      this.renderMask(container);
+      return;
+    }
+    if (!this.pincelBody) {
+      this.pincelBody = RenderTexture.create({
+        width: targets.mask.width,
+        height: targets.mask.height,
+      });
+      this.pincelActiveStroke = null;
+    }
+    if (this.pincelActiveStroke !== last) {
+      if (this.pincelActiveStroke) {
+        const previous = this.pincelActiveStroke;
+        this.stampPincelDabsIntoBody(
+          pincelDabsSplit(
+            previous.points,
+            previous.strength ?? [],
+            previous.diameter,
+          ).tail,
+          previous.diameter,
+        );
+      } else {
+        this.clearPincelBody();
+        for (let i = 0; i < strokes.length - 1; i++) {
+          const stroke = strokes[i];
+          if (stroke)
+            this.stampPincelDabsIntoBody(
+              pincelDabs(stroke.points, stroke.strength ?? [], stroke.diameter),
+              stroke.diameter,
+            );
+        }
+      }
+      this.pincelActiveStroke = last;
+      this.pincelStableCount = 0;
+    }
+    const { stable, tail } = pincelDabsSplit(
+      last.points,
+      last.strength ?? [],
+      last.diameter,
+    );
+    if (stable.length > this.pincelStableCount) {
+      this.stampPincelDabsIntoBody(
+        stable.slice(this.pincelStableCount),
+        last.diameter,
+      );
+      this.pincelStableCount = stable.length;
+    }
+    const container = new Container();
+    container.addChild(new Sprite(this.pincelBody));
+    this.stampPincelDabs(container, tail, last.diameter);
+    this.renderMask(container);
+  }
+
+  private stampPincelDabs(
+    container: Container,
+    dabs: readonly PincelDab[],
+    diameter: number,
+  ): void {
     const texture = this.dabTexture(PINCEL_SOFTNESS);
-    for (const dab of pincelDabs(
-      stroke.points,
-      stroke.strength ?? [],
-      stroke.diameter,
-    )) {
+    for (const dab of dabs) {
       const sprite = new Sprite(texture);
       sprite.anchor.set(0.5);
-      sprite.width = stroke.diameter;
-      sprite.height = stroke.diameter;
+      sprite.width = diameter;
+      sprite.height = diameter;
       sprite.position.set(dab.x, dab.y);
       sprite.alpha = dab.alpha;
       container.addChild(sprite);
     }
+  }
+
+  private stampPincelDabsIntoBody(
+    dabs: readonly PincelDab[],
+    diameter: number,
+  ): void {
+    if (!this.pincelBody || dabs.length === 0) return;
+    const container = new Container();
+    this.stampPincelDabs(container, dabs, diameter);
+    this.app.renderer.render({
+      container,
+      target: this.pincelBody,
+      clear: false,
+      clearColor: [0, 0, 0, 0],
+    });
+    container.destroy({ children: true });
+  }
+
+  private renderMask(container: Container): void {
+    if (!this.targets) {
+      container.destroy({ children: true });
+      return;
+    }
+    this.app.renderer.render({
+      container,
+      target: this.targets.mask,
+      clear: true,
+      clearColor: [0, 0, 0, 0],
+    });
+    container.destroy({ children: true });
+  }
+
+  private resetPincelMask(): void {
+    this.pincelActiveStroke = null;
+    this.pincelStableCount = 0;
+    this.clearPincelBody();
+  }
+
+  private clearPincelBody(): void {
+    if (!this.pincelBody) return;
+    const empty = new Container();
+    this.app.renderer.render({
+      container: empty,
+      target: this.pincelBody,
+      clear: true,
+      clearColor: [0, 0, 0, 0],
+    });
+    empty.destroy();
   }
 
   private stampSoftStroke(
@@ -316,6 +449,10 @@ export class Renderer {
   private releaseImage(): void {
     if (this.targets)
       for (const texture of Object.values(this.targets)) texture.destroy(true);
+    this.pincelBody?.destroy(true);
+    this.pincelBody = null;
+    this.pincelActiveStroke = null;
+    this.pincelStableCount = 0;
     for (const texture of this.dabTextures.values()) texture.destroy(true);
     this.dabTextures.clear();
     this.targets = null;

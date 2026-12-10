@@ -3,6 +3,9 @@ import {
   PINCEL_DAB_ALPHA,
   PINCEL_MIN_STRENGTH,
   pincelDabs,
+  pincelDabsSplit,
+  pincelLength,
+  pincelStableLength,
   speedStrength,
 } from "./pincel";
 
@@ -87,5 +90,77 @@ describe("pincel dabs", () => {
     );
     expect(dabs).toHaveLength(1);
     expect(dabs[0]?.alpha).toBeGreaterThan(0);
+  });
+});
+
+// A stroke sampled point by point along a straight line, as the pointer would.
+const grown = (length: number, steps: number) =>
+  Array.from({ length: steps + 1 }, (_, i) => ({
+    x: (length * i) / steps,
+    y: 0,
+  }));
+
+describe("pincel dab split", () => {
+  it("splits exactly the same dabs the full stroke would stamp", () => {
+    const points = grown(300, 40);
+    const strengths = points.map(() => 0.8);
+    const full = pincelDabs(points, strengths, 20);
+    const { stable, tail } = pincelDabsSplit(points, strengths, 20);
+    expect([...stable, ...tail]).toEqual(full);
+    expect(stable.length + tail.length).toBe(full.length);
+  });
+
+  it("keeps the moving end taper separate from the settled dabs", () => {
+    const points = grown(400, 40);
+    const strengths = points.map(() => 1);
+    const { stable, tail } = pincelDabsSplit(points, strengths, 20);
+    expect(tail.length).toBeGreaterThan(0);
+    expect(stable.length).toBeGreaterThan(tail.length * 3);
+    // The settled dabs are the ones whose alpha no longer depends on the stroke length.
+    const full = pincelDabs(points, strengths, 20);
+    for (let i = 0; i < stable.length; i++) {
+      expect(stable[i]?.alpha).toBeCloseTo(full[i]?.alpha ?? Number.NaN);
+    }
+  });
+
+  it("reports length and the length above which the dabs settle", () => {
+    expect(pincelLength(line(120))).toBeCloseTo(120);
+    expect(pincelStableLength(20)).toBeGreaterThan(2 * 20 * 0.35);
+  });
+
+  // Incremental benchmark for BMI-162: restamping only the settled dabs and the tip must touch
+  // far fewer dabs than restamping the whole stroke every frame, and land on the same result.
+  it("restamps O(n) dabs over a growing stroke instead of O(n²)", () => {
+    const all = grown(1200, 60);
+    const strengths = all.map(() => 1);
+    const diameter = 24;
+    const stableLength = pincelStableLength(diameter);
+    let oldDabs = 0;
+    let newDabs = 0;
+    let committed: ReturnType<typeof pincelDabsSplit>["stable"] = [];
+    for (let frame = 1; frame <= all.length; frame++) {
+      const points = all.slice(0, frame);
+      const full = pincelDabs(points, strengths, diameter);
+      oldDabs += full.length;
+      if (pincelLength(points) < stableLength) {
+        // Below the threshold the renderer does a full redraw (a few dabs).
+        newDabs += full.length;
+        committed = [];
+        continue;
+      }
+      const { stable, tail } = pincelDabsSplit(points, strengths, diameter);
+      // The settled dabs a frame already committed stay a prefix of the next frame's.
+      expect(stable.slice(0, committed.length)).toEqual(committed);
+      newDabs += stable.length - committed.length + tail.length;
+      committed = stable;
+      expect(tail.length).toBeLessThan(8);
+    }
+    // The last frame's stable dabs plus its tail are exactly what the full stroke stamps.
+    const final = pincelDabsSplit(all, strengths, diameter);
+    expect(committed).toEqual(final.stable);
+    expect([...final.stable, ...final.tail]).toEqual(
+      pincelDabs(all, strengths, diameter),
+    );
+    expect(newDabs).toBeLessThan(oldDabs / 4);
   });
 });
