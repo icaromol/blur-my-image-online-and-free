@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.12.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.11.0...v0.12.0) (2026-12-14)
+
+
+### Features
+
+* **brand:** add the glyph templates shared with Svgify ([#83](https://github.com/icaromol/blur-my-image-online-and-free/issues/83)) ([6098621](https://github.com/icaromol/blur-my-image-online-and-free/commit/60986214fd9146ef7d16422397310442a5939aa7))
+* **ui:** turn Blur entire image into a checkbox ([#80](https://github.com/icaromol/blur-my-image-online-and-free/issues/80)) ([1648336](https://github.com/icaromol/blur-my-image-online-and-free/commit/1648336a128057e3c375395da13f1d0a6568b703))
+
+
+### Bug Fixes
+
+* **ui:** keep the minimum brush size before the viewport is measured ([#79](https://github.com/icaromol/blur-my-image-online-and-free/issues/79)) ([f194704](https://github.com/icaromol/blur-my-image-online-and-free/commit/f194704338c36c6365925f930e763beb2441166a))
+
+
+### Performance Improvements
+
+* **engine:** make the Pincel stroke redraw incremental instead of O(n²) ([#77](https://github.com/icaromol/blur-my-image-online-and-free/issues/77)) ([bd62496](https://github.com/icaromol/blur-my-image-online-and-free/commit/bd6249637c1d33b665775e7752f7ca91a09920be))
+
 ## [0.11.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.10.0...v0.11.0) (2026-12-08)
 
 
