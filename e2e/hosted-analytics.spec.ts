@@ -1,5 +1,5 @@
 import { expect, type Request, test } from "@playwright/test";
-import { openImage } from "./helpers";
+import { applyWholeImage, openImage } from "./helpers";
 
 const SCRIPT = "/_vercel/insights/script.js";
 
@@ -24,7 +24,7 @@ test("the hosted build adds only the analytics script and sends nothing about th
 
   await page.goto("/");
   await openImage(page, "checker");
-  await page.getByRole("button", { name: "Blur entire image" }).click();
+  await applyWholeImage(page);
   await expect
     .poll(() => requests.some((r) => r.url().endsWith(SCRIPT)))
     .toBe(true);

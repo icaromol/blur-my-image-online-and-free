@@ -23,7 +23,7 @@ test.describe("browser in pt-BR", () => {
       buffer: await makePng(page, "edge"),
     });
     await expect(
-      page.getByRole("button", { name: "Desfocar a imagem inteira" }),
+      page.getByRole("checkbox", { name: "Desfocar a imagem inteira" }),
     ).toBeEnabled();
     await expect(page.getByText("Gaussiano", { exact: true })).toBeVisible();
   });

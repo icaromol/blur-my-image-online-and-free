@@ -226,6 +226,8 @@ After this decision, BMI-099 (the pages) keeps its own budget criterion: if it d
 
 **Update (2026-12-07, BLU-693):** the "All JS except the WebP encoder" limit rises from **201 to 202 kB** (the "Initial JS" limit stays 51 kB) in `package.json` on the BMI-154 branch (`8affaab`, PR #72), to fit the real Pincel engine. Ícaro approved the bump on card `51206050` (relayed via the Orquestrador in BLU-693). This is the same kind of measured, approved budget change as the original decision; nothing is dropped to fit. BMI-154's and BMI-156's gate criteria now cite 51 / 202 kB.
 
+**Update (2026-12-14, BLU-763):** the "Initial JS" limit rises from **51 to 52 kB** in `package.json` on the BMI-155 branch (PR #80): the checkbox change measured 51003 B against the 51000 B limit. Ícaro approved the bump in chat ("Aprovados 52 kb"). Same kind of measured, approved change as the original decision; nothing is dropped to fit. The "All JS except the WebP encoder" limit is unchanged.
+
 ### D-046 — Parallel work: two code writers in the ui lane, and the builds don't wait for Ícaro's review of the renders (2026-11-24)
 
 **Direction**, Ícaro's, in BLU-21 at 05:30:35Z, read there by PM (BLU-160): *"Isso e pense como pode ser feito trabalho paralelo pra concluirmos mais rapido com subagentes! Talvez estamos precisando de mais "braços"? novos agentes de pura execução?"* ("That, and think about how the work can run in parallel so we finish faster with subagents! Maybe we need more 'arms'? New pure-execution agents?")

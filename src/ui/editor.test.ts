@@ -230,6 +230,47 @@ describe("brush size", () => {
   });
 });
 
+describe("the whole-image checkbox", () => {
+  beforeEach(() => mocks.decodeImage.mockResolvedValue(decoded()));
+
+  it("applies the whole image on the next canvas click and disarms", async () => {
+    const editor = useEditor();
+    await editor.open(blob, "edge.png");
+    editor.settings.intensity = 80;
+    editor.wholeImageArmed.value = true;
+
+    editor.beginStroke({ x: 5, y: 5 }, 10);
+
+    const operations = mocks.renderer.render.mock.lastCall?.[0] ?? [];
+    expect(operations.at(-1)?.mask).toBe("whole");
+    expect(operations.at(-1)?.settings.intensity).toBe(80);
+    expect(editor.wholeImageArmed.value).toBe(false);
+    editor.endStroke();
+    expect(mocks.renderer.render.mock.lastCall?.[0]).toHaveLength(1);
+  });
+
+  it("paints a stroke on the next canvas click when it is unchecked", async () => {
+    const editor = useEditor();
+    await editor.open(blob, "edge.png");
+
+    editor.beginStroke({ x: 5, y: 5 }, 10);
+
+    const operations = mocks.renderer.render.mock.lastCall?.[0] ?? [];
+    expect(operations.at(-1)?.mask).not.toBe("whole");
+    editor.endStroke();
+  });
+
+  it("returns to unchecked when a new image opens", async () => {
+    const editor = useEditor();
+    await editor.open(blob, "first.png");
+    editor.wholeImageArmed.value = true;
+
+    await editor.open(blob, "second.png");
+
+    expect(editor.wholeImageArmed.value).toBe(false);
+  });
+});
+
 describe("download", () => {
   it("names the file and picks the format as they were when it started", async () => {
     mocks.decodeImage.mockResolvedValue(decoded());

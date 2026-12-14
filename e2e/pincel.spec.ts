@@ -121,7 +121,7 @@ test("undo and redo treat one Pincel stroke as one operation", async ({
   await stroke(page, [20, HEIGHT / 2], [180, HEIGHT / 2], 20);
   const point: [number, number] = [100, HEIGHT / 2];
 
-  await page.getByRole("button", { name: "Blur entire image" }).focus();
+  await page.getByRole("checkbox", { name: "Blur entire image" }).focus();
   await page.keyboard.press("ControlOrMeta+z");
   const undone = await decode(page, await download(page));
   expect(undone.pixel(...point)).toEqual([
