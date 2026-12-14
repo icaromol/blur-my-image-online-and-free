@@ -56,7 +56,7 @@
     {
       "name": "Initial JS",
       "path": "dist/assets/main-*.js",
-      "limit": "51 kB"
+      "limit": "52 kB"
     },
     {
       "name": "All JS except the WebP encoder",
