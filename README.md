@@ -2,7 +2,7 @@
 
 Blur an image in your browser. Load it, blur all of it or paint over the parts you want hidden, download it. Free, no account, no watermark. Image files you open, drop or paste never leave your device.
 
-> **Status: pre-release.** v1 is built and under review. It is not deployed yet. This README is the spec for v1.
+> **Live:** https://blurmyimage.vercel.app. See the [latest release](https://github.com/icaromol/blur-my-image-online-and-free/releases/latest) for the current version. This README describes what the app does.
 
 ## What it does
 
